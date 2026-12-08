@@ -4,23 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>家脉 · 家庭健康树（测试版）</title>
+<meta name="claude:search" content="A family health tree test prototype in Chinese, English, Spanish and Hindi. Family members upload health records, one member checks them, and everyone sees each person's results by body system on a body diagram with red, orange, yellow and green risk levels. Slate-blue design matching a sibling family-story site.">
 <style>
-:root{--pine:#1d5c46;--pine2:#2a7a5f;--bg:#f6f4ee;--card:#ffffff;--ink:#20302a;--muted:#6b7a72;--line:#ddd8cc;--amber:#b97e14;--red:#b3372c;--soft:#eef4f0;--radius:18px}
+:root{--on:#ffffff;--pine:#3e5c7a;--pine2:#2c4560;--bg:#fdfbf7;--card:#ffffff;--ink:#171310;--muted:#5f5044;--line:#e2d8c3;--amber:#a8520a;--red:#b3261e;--soft:#eaf0f5;--radius:16px;--t-high:#b3261e;--t-high-fill:#d64534;--t-high-soft:#fbe4e1;--t-mid:#a8520a;--t-mid-fill:#f08a24;--t-mid-soft:#fdebd9;--t-low:#6f5600;--t-low-fill:#f5cb2e;--t-low-soft:#fff5cf;--t-ok:#2e6b47;--t-ok-fill:#bfe3cb;--t-ok-soft:#e6f3ea;--t-none:#7d8a96}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.65}
-header.site{background:var(--pine);color:#fff;padding:22px 18px 16px;text-align:center}
-header.site h1{margin:0;font-size:34px;letter-spacing:2px}
-header.site p{margin:4px 0 0;opacity:.92;font-size:17px}
-.langsw{margin:0 0 10px}
-.langsw button{background:transparent;border:1.5px solid #fff;color:#fff;padding:6px 18px;font-size:16px;border-radius:999px;margin:2px}
-.langsw button.on{background:#fff;color:var(--pine);font-weight:700}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.6;padding-bottom:72px}
+body.big{font-size:22px}body.big .small{font-size:19px}body.big h2{font-size:28px}
+header.site{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px 10px}
+.brand{display:flex;align-items:baseline;gap:8px;font-family:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;color:var(--pine2)}
+.brand small{font-size:15px;color:var(--muted)}
+.hero{background:linear-gradient(160deg,#eef3f7,#c9d6e3);padding:24px 18px 26px;border-radius:16px;margin:2px 0 14px}
+.hero .in{max-width:860px;margin:0 auto}
+.hero h2.ht{font-family:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;font-size:34px;line-height:1.3;color:var(--ink);margin:0 0 6px}
+.hero p{margin:0;font-size:18px;color:var(--ink)}
+header.site h1{margin:0;font-size:28px;letter-spacing:1px;font-weight:700}
+
+.langsw{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.langsw button{background:var(--card);border:1.5px solid var(--line);color:var(--ink);padding:5px 16px;font-size:16px;font-weight:700;border-radius:999px;margin:0}
+.langsw button.on{background:var(--pine);border-color:var(--pine);color:#fff}
 main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(30,60,45,.06)}
-h2{font-size:24px;margin:6px 0 10px;color:var(--pine)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(40,60,90,.06)}
+h2{font-size:24px;margin:6px 0 10px;color:var(--pine2);font-family:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif}
 h3{font-size:21px;margin:14px 0 6px}
 .small{font-size:16px;color:var(--muted)}
 button,.btn{display:inline-block;border:none;cursor:pointer;border-radius:999px;padding:12px 22px;font-size:19px;background:var(--pine);color:#fff;margin:4px 4px 4px 0}
-button.ghost,.btn.ghost{background:#fff;color:var(--pine);border:2px solid var(--pine)}
+button.ghost,.btn.ghost{background:var(--card);color:var(--pine);border:2px solid var(--pine)}
 button.soft{background:var(--soft);color:var(--pine)}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,select,textarea{font-size:19px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;width:100%;margin:4px 0 10px;background:#fff}
@@ -28,23 +36,24 @@ label{font-size:17px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
 .flag{font-weight:700}
-.f-bad{color:var(--red)}.f-warn{color:var(--amber)}.f-ok{color:var(--pine2)}
-.f-edge{color:#8a6d1a;background:#fdf3d7;border-radius:8px;padding:0 6px}
+.f-bad{color:var(--red)}.f-warn{color:var(--amber)}.f-ok{color:var(--t-ok)}.f-low{color:var(--t-low);background:var(--t-low-soft);border-radius:8px;padding:0 6px}
+.f-edge{color:var(--t-low);background:var(--t-low-soft);border-radius:8px;padding:0 6px}
 .legend span{margin-right:10px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:18px}
-td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.tabs button{background:#fff;color:var(--pine);border:2px solid var(--pine)}
-.tabs button.on{background:var(--pine);color:#fff}
+td,th{overflow-wrap:anywhere;padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:4px 2px 6px;margin:0;gap:0}
+.tabs button{flex:1;min-width:0;background:transparent;color:var(--muted);border:none;border-radius:14px;padding:4px 1px;margin:0;font-size:12px;line-height:1.3}
+.tabs button i{display:block;font-style:normal;font-size:21px;line-height:1.2}
+.tabs button.on{background:var(--soft);color:var(--pine2);font-weight:800}
 .tree-gen{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
-.node{background:#fff;border:2px solid var(--pine2);border-radius:16px;padding:12px 16px;min-width:150px;text-align:center;cursor:pointer}
+.node{background:var(--card);border:2px solid var(--pine);border-radius:16px;padding:12px 16px;min-width:150px;text-align:center;cursor:pointer}
 .node.grey{border-style:dashed;border-color:#b9beb9;color:var(--muted);cursor:default}
 .node .badges{font-size:15px;color:var(--muted)}
 .level{border-radius:14px;padding:12px 14px;margin:10px 0}
-.level.high{background:#fbeae8;border:1.5px solid #d9a49e}
-.level.mid{background:#fdf3e0;border:1.5px solid #dfc493}
-.level.low{background:#eaf4ec;border:1.5px solid #a9cbb2}
-.notice{background:#fff8e6;border:1.5px solid #dfc493;border-radius:12px;padding:10px 14px;font-size:17px}
+.level.high{background:var(--t-high-soft);border:1.5px solid var(--t-high-fill)}
+.level.mid{background:var(--t-mid-soft);border:1.5px solid var(--t-mid-fill)}
+.level.low{background:var(--t-low-soft);border:1.5px solid var(--t-low-fill)}
+.notice{background:#f2ebda;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px}
 .hidden{display:none}
 .kicker{color:var(--pine2);font-weight:700;letter-spacing:1px;font-size:16px}
 ul{margin:6px 0 6px 20px;padding:0}
@@ -55,7 +64,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:20px}
 .figbox{flex:0 1 228px;margin:0 auto;text-align:center}
 .figbox svg{width:100%;max-width:228px;height:auto;display:block;margin:0 auto}
 .chips{flex:1 1 180px;min-width:172px;display:flex;flex-direction:column;gap:8px;padding-top:6px}
-.chip{position:relative;border-radius:999px;padding:7px 14px;border:1.5px solid var(--line);background:#fff;font-size:17px}
+.chip{position:relative;border-radius:999px;padding:7px 14px;border:1.5px solid var(--line);background:var(--card);font-size:17px}
 .chip::before{content:"";position:absolute;left:-15px;top:50%;width:13px;border-top:2px solid #ccd2c9}
 .chip .cdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:1.5px solid rgba(0,0,0,.16);vertical-align:baseline}
 .chip.bad,.labrow.bad{background:#fbeae8;border-color:#d9a49e}
@@ -64,7 +73,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:20px}
 .chip.ok,.labrow.ok{background:#eaf4ec;border-color:#a9cbb2}
 .chip.none,.labrow.none{background:#f1f1ee;border-color:#cfcfc8;color:var(--muted)}
 .newbadge{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:0 8px;font-size:14px;font-weight:700;vertical-align:middle;margin-left:6px}
-.labrow{border-radius:14px;padding:10px 14px;border:1.5px solid var(--line);background:#fff;margin:8px 0}
+.labrow{border-radius:14px;padding:10px 14px;border:1.5px solid var(--line);background:var(--card);margin:8px 0}
 .labrow .tname{font-weight:700;font-size:20px}
 .labrow .tword{font-weight:700}
 .labrow p{margin:2px 0}
@@ -74,13 +83,50 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:20px}
 .dk-row{border-top:1px solid var(--line);padding-top:6px}
 .checkline{display:inline-block;font-size:18px;margin:4px 10px 4px 0}
 .bigbtn{font-size:21px;padding:14px 28px}
+
+.ttag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px 2px 4px;font-size:15px;font-weight:700;border:1.5px solid;vertical-align:2px;white-space:nowrap;margin:2px}
+.ttag .tsym{display:inline-flex;width:19px;height:19px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.t-high{background:var(--t-high-soft);color:var(--t-high);border-color:var(--t-high-fill)}.t-high .tsym{background:var(--t-high-fill)}
+.t-mid{background:var(--t-mid-soft);color:var(--t-mid);border-color:var(--t-mid-fill)}.t-mid .tsym{background:var(--t-mid-fill)}
+.t-low{background:var(--t-low-soft);color:var(--t-low);border-color:var(--t-low-fill)}.t-low .tsym{background:var(--t-low-fill);color:#2b2200}
+.t-ok{background:var(--t-ok-soft);color:var(--t-ok);border-color:#7fbf98}.t-ok .tsym{background:#3e8e5e}
+.t-none{background:#fff;color:var(--t-none);border:1.5px dashed #a8b3be}.t-none .tsym{border:1.5px dashed #a8b3be;color:var(--t-none)}
+.tlegend{text-align:center;margin-top:4px}.tlegend .ttag{font-size:13px}
+.sumcard{border:1.5px solid;border-radius:16px;padding:14px 16px;margin:6px 0 10px}
+.sumcard .big{font-size:21px;font-weight:800;line-height:1.4}.sumcard .sub{font-size:17px;color:var(--ink);margin-top:4px}
+.sumcard .listen{font-size:16px;padding:6px 16px;margin-top:10px}
+.figbox{max-width:340px;margin:0 auto}.figbox svg{width:100%;height:auto;display:block}
+.trow{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.trow:first-child{border-top:none}
+.tnum,.tno{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.n-high{background:var(--t-high-fill)}.n-mid{background:var(--t-mid-fill)}.n-low{background:var(--t-low-fill);color:#2b2200}.n-ok{background:#3e8e5e}
+.trow .tn{font-size:20px;font-weight:800}.trow .tv{font-size:16px;color:var(--muted)}.trow .tv b{color:var(--ink)}.chev{color:var(--pine);font-size:24px}
+.newb{display:inline-block;font-size:13px;font-weight:800;color:var(--pine2);background:var(--soft);border:1.5px solid var(--pine);border-radius:999px;padding:0 8px;margin-left:4px;vertical-align:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border-radius:14px;padding:10px 6px 8px;text-align:center;border:1.5px solid;position:relative;cursor:pointer}
+.tile .tno{position:absolute;top:6px;left:6px;width:22px;height:22px;font-size:12px}
+.tile .tch{display:inline-flex;width:40px;height:40px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-size:20px;font-weight:800;font-family:"Noto Serif SC","Songti SC",serif}
+.tile .tt{font-size:16px;font-weight:800;margin-top:4px;color:var(--ink)}.tile .tw{font-size:13px;font-weight:700}
+.fold{margin:12px 0;border:1.5px dashed #a8b3be;border-radius:14px;padding:10px 14px;color:var(--t-none);font-size:17px}
+.fold summary{cursor:pointer}.fold b{color:var(--pine2)}
+
+.hbtn{padding:4px 12px;font-size:15px;margin:0 0 0 6px}
+button,.btn{color:var(--on)}
+input,select,textarea{background:var(--card);color:var(--ink)}
+header.site,.tabs{background:var(--card)}
+body.dark{--pine:#8fb0d1;--pine2:#b9cfe6;--bg:#121a23;--card:#1b2531;--ink:#eef1f4;--muted:#b4bcc6;--line:#334253;--soft:#24364a;--on:#0f1d2b;
+ --t-high:#ff9d94;--t-high-soft:#47211e;--t-mid:#ffb877;--t-mid-soft:#45301a;--t-low:#f3d66b;--t-low-soft:#3f3712;--t-ok:#9fd9b4;--t-ok-soft:#1d3a2a;--t-none:#9aa6b2}
+body.dark .hero{background:linear-gradient(160deg,#1e2c3c,#2c4259)}
+body.dark .notice{background:#2a2620}
+body.dark .tile .tch,body.dark .t-none{background:transparent}
+body.dark .figbox svg{background:#e9eef3;border-radius:16px}
+body.dark table td,body.dark table th{border-color:var(--line)}
 </style>
 </head>
 <body>
 <header class="site">
+<div class="brand"><h1 id="site-h1">家脉</h1><small id="site-en">Family Health Tree</small><span style="margin-left:auto"></span><button id="bigbtn" class="ghost hbtn" onclick="toggleBig()">字更大</button><button id="darkbtn" class="ghost hbtn" onclick="toggleDark()">深色</button></div>
 <div class="langsw"><button data-l="zh" onclick="setLang('zh')">中文</button><button data-l="en" onclick="setLang('en')">English</button><button data-l="es" onclick="setLang('es')">Español</button><button data-l="hi" onclick="setLang('hi')">हिन्दी</button></div>
-<h1 id="site-h1">家脉</h1>
-<p id="site-sub">一个家庭，一起种一棵健康树 · 名称暂定，可更换 · 测试版</p>
 </header>
 <main id="app"></main>
 <footer id="site-foot">家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。</footer>
@@ -332,7 +378,7 @@ en:{
 "橙 二级预防":"Orange · Secondary prevention",
 "黄 接近切点（一级预防）":"Yellow · Near the cutoff (primary prevention)",
 "绿 正常":"Green · Normal",
-"颜色旁边永远有文字和数值。数值还在正常范围内、但离切点很近的，标黄「接近切点」，提醒留意——切点和「接近」的范围由医疗团队定。":"Colour always comes with words and numbers. A value still in the normal range but close to the cutoff is marked yellow, “near the cutoff”, as a reminder to watch it — the cutoff, and how close counts as “near”, are set by the medical team.",
+"颜色旁边永远有文字和数值。人体图、风险分层和下面的表格用同一套等级；数值离切点很近的标黄「接近切点」。切点和「接近」的范围由医疗团队定。":"Colour always comes with words and numbers. A value still in the normal range but close to the cutoff is marked yellow, “near the cutoff”, as a reminder to watch it — the cutoff, and how close counts as “near”, are set by the medical team.",
 "五维最新值":"Latest values (five dimensions)",
 "按系统看":"By system",
 "指标":"Measure",
@@ -555,7 +601,7 @@ es:{
 "橙 二级预防":"Naranja · Prevención secundaria",
 "黄 接近切点（一级预防）":"Amarillo · Cerca del límite (prevención primaria)",
 "绿 正常":"Verde · Normal",
-"颜色旁边永远有文字和数值。数值还在正常范围内、但离切点很近的，标黄「接近切点」，提醒留意——切点和「接近」的范围由医疗团队定。":"El color siempre va acompañado de palabras y números. Un valor aún dentro de lo normal pero cerca del límite se marca en amarillo, «cerca del límite», como aviso para vigilarlo; el límite y qué cuenta como «cerca» los define el equipo médico.",
+"颜色旁边永远有文字和数值。人体图、风险分层和下面的表格用同一套等级；数值离切点很近的标黄「接近切点」。切点和「接近」的范围由医疗团队定。":"El color siempre va acompañado de palabras y números. Un valor aún dentro de lo normal pero cerca del límite se marca en amarillo, «cerca del límite», como aviso para vigilarlo; el límite y qué cuenta como «cerca» los define el equipo médico.",
 "五维最新值":"Últimos valores (cinco dimensiones)",
 "按系统看":"Por sistema",
 "指标":"Indicador",
@@ -778,7 +824,7 @@ hi:{
 "橙 二级预防":"नारंगी · द्वितीयक रोकथाम",
 "黄 接近切点（一级预防）":"पीला · सीमा के पास (प्राथमिक रोकथाम)",
 "绿 正常":"हरा · सामान्य",
-"颜色旁边永远有文字和数值。数值还在正常范围内、但离切点很近的，标黄「接近切点」，提醒留意——切点和「接近」的范围由医疗团队定。":"रंग हमेशा शब्दों और संख्याओं के साथ आता है। कोई मान जो अभी सामान्य सीमा में है लेकिन सीमा के पास है, उसे पीले रंग से «सीमा के पास» चिह्नित किया जाता है, ताकि उस पर ध्यान रहे — सीमा, और «पास» कितना माना जाए, यह चिकित्सा टीम तय करती है।",
+"颜色旁边永远有文字和数值。人体图、风险分层和下面的表格用同一套等级；数值离切点很近的标黄「接近切点」。切点和「接近」的范围由医疗团队定。":"रंग हमेशा शब्दों और संख्याओं के साथ आता है। कोई मान जो अभी सामान्य सीमा में है लेकिन सीमा के पास है, उसे पीले रंग से «सीमा के पास» चिह्नित किया जाता है, ताकि उस पर ध्यान रहे — सीमा, और «पास» कितना माना जाए, यह चिकित्सा टीम तय करती है।",
 "五维最新值":"नवीनतम मान (पाँच आयाम)",
 "按系统看":"तंत्र के अनुसार",
 "指标":"माप",
@@ -801,7 +847,7 @@ hi:{
 
 // ---------- 演示种子数据 ----------
 function seed(){
-  const R=(member,dim,system,name,value,unit,ref,flag,date)=>({member,dim,system,name,value,unit,ref,flag,date,source:"PDF",by:"家人",checked:true});
+  const R=(member,dim,system,name,value,unit,ref,flag,date)=>({member,dim,system,name,value,unit,ref,flag,date,source:"PDF",by:"家人",checked:true,seedRec:true});
   const members=[
     {id:"p1",label:"患者1",sex:"男",age:88,gen:1,joined:true},
     {id:"p2",label:"患者2",sex:"女",age:89,gen:1,joined:true},
@@ -1032,11 +1078,16 @@ const ADVICE={
 };
 
 
+
+try{ const ADD={"en": {"一家人，一起种一棵健康树": "One family, one health tree", "把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒": "Every family member's health records in one tree: see changes · get a summary · get reminders", "字更大": "Bigger text", "字变小": "Smaller text", "深色": "Dark", "浅色": "Light", "需要医生管：": "Needs a doctor: ", "要防进展：": "Keep from getting worse: ", "注意生活方式：": "Watch lifestyle: ", "目前没有需要留意的系统": "No body system needs attention right now", "听一听": "Listen", "身体图": "Body diagram", "点身体上的编号或下面的一行，就能看那个系统的历史。": "Tap a number on the body or a row below to see that system's history.", "全身的情况": "Whole-body systems", "（身体上画不出位置的系统）": "(systems with no single place on the body)", "个系统暂无记录": "systems have no records yet", "高危区 · 医生管理": "High risk · doctor-managed", "二级预防": "Secondary prevention", "一级预防": "Primary prevention", "正常": "Normal", "仅记录": "Record only", "暂无记录": "No records yet", "高危": "High risk", "新": "New", "核对人调整": "Adjusted by checker", "接近切点": "Near cutoff", "血糖与代谢": "Blood sugar & metabolism", "骨骼与肌肉": "Bones & muscles"}, "es": {"一家人，一起种一棵健康树": "Una familia, un árbol de salud", "字更大": "Letra grande", "字变小": "Letra normal", "深色": "Oscuro", "浅色": "Claro", "需要医生管：": "Necesita médico: ", "要防进展：": "Evitar que empeore: ", "注意生活方式：": "Cuidar el estilo de vida: ", "目前没有需要留意的系统": "Ningún sistema necesita atención ahora", "听一听": "Escuchar", "全身的情况": "Sistemas de todo el cuerpo", "高危区 · 医生管理": "Alto riesgo · manejo médico", "二级预防": "Prevención secundaria", "一级预防": "Prevención primaria", "正常": "Normal", "暂无记录": "Sin registros", "高危": "Alto riesgo", "新": "Nuevo", "接近切点": "Cerca del límite", "血糖与代谢": "Azúcar y metabolismo", "骨骼与肌肉": "Huesos y músculos"}, "hi": {"字更大": "बड़े अक्षर", "深色": "गहरा", "浅色": "हल्का", "听一听": "सुनें", "高危": "उच्च जोखिम", "正常": "सामान्य", "暂无记录": "अभी कोई रिकॉर्ड नहीं", "新": "नया"}}; Object.keys(ADD).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD[l]); }); }catch(e){}
 // ---------- 状态 ----------
 const KEY="jiamai-test-v1";
 let S;
 try{ S=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(e){ S=seed(); }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ /* 存储不可用（如隐私模式/内嵌浏览器限制）时也不能中断页面流程 */ } }
+// v2 迁移：旧版本存下的记录一律视为「已有记录」，不算「新」；之后新加的记录才盖时间戳
+try{ if(!S.v2){ (S.records||[]).forEach(r=>{ if(!r.addedAt) r.seedRec=true; }); S.v2=true; save(); } }catch(e){}
+function save(){ try{ (S.records||[]).forEach(r=>{ if(!r.seedRec&&!r.addedAt) r.addedAt=Date.now(); }); }catch(e){}
+ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ /* 存储不可用（如隐私模式/内嵌浏览器限制）时也不能中断页面流程 */ } }
 let view={tab:"home",person:null,sysFilter:null,sysTab:null,freqMember:null,scrollSys:false,deskSys:0};
 
 // ---------- 账号（测试版，只存在本机） ----------
@@ -1048,27 +1099,84 @@ let regChoice=null;
 function saveAcct(){ try{ localStorage.setItem(ACCT_KEY,JSON.stringify(ACCT)); }catch(e){} }
 
 function member(id){ return S.members.find(m=>m.id===id); }
+// ================= 统一预警（单一数据源）=================
+// 每条记录只有一个等级 tier：high 高危区 / mid 二级预防 / low 一级预防 / ok 正常 / info 仅记录。
+// 等级来源：① 核对人设定（r.tierSet）优先；② 否则按下面的「字典规则」由数值自动建议。
+// 「情况」文字只用于显示；只有没有数值范围的报告结论（如超声、Holter 结论）才按结论用词初判，并标明「报告结论初判」。
+// 切点为示例，由医疗团队（康腾）提供并确认。
+const TIER_ORDER={high:4,mid:3,low:2,ok:1,info:0};
+const TIER_WORD={high:"高危区 · 医生管理",mid:"二级预防",low:"一级预防",ok:"正常",info:"仅记录",none:"暂无记录"};
+const TIER_SHORT={high:"高危",mid:"二级预防",low:"一级预防",ok:"正常",info:"仅记录",none:"暂无记录"};
+const TIER_SYM={high:"▲",mid:"◆",low:"●",ok:"✓",info:"·",none:"–"};
+const BAND=0.10; // 略超出参考范围：超出不到范围宽度的 10% 算一级预防。「接近切点」只由字典逐项规则给出（医疗团队决定哪些指标需要）
+// 字典规则：按指标名匹配；返回 [等级, 原因] 或 null（交给通用规则）
+const TIER_RULES=[
+  [/糖化血红蛋白/, v=> v>=6.5?["high","≥6.5%"] : v>=5.7?["mid","5.7–6.4%"] : v>=5.4?["low","接近切点"] : ["ok",""]],
+  [/空腹血糖/,     v=> v>=7.0?["high","≥7.0"] : v>=6.1?["mid","6.1–6.9"] : v>=5.6?["low","5.6–6.0"] : null],
+  [/低密度脂蛋白/, v=> v>=4.9?["high","≥4.9"] : v>=3.4?["mid","≥3.4"] : v>=3.0?["low","接近切点"] : ["ok",""]],
+  [/总胆固醇/,     v=> v>=7.8?["high","≥7.8"] : v>=5.2?["mid","≥5.2"] : v>=4.7?["low","接近切点"] : ["ok",""]],
+  [/同型半胱氨酸/, v=> v>15?["mid",">15"] : v>=13.5?["low","接近切点（15）"] : ["ok",""]],
+  [/^总?25-羟维生素D$/, v=> v<12?["mid","<12 缺乏"] : v<30?["low","12–29 不足"] : v<37?["low","接近切点"] : ["ok",""]],
+  [/骨密度 T值/,   v=> v<=-2.5?["high","T ≤ −2.5"] : v<=-1.0?["mid","−2.5 < T ≤ −1.0"] : ["ok",""]]
+];
+// 没有数值范围的报告结论：按结论用词初判（核对人可改）
+const CONCLUSION_RULES=[
+  [/心房颤动|中-大量反流|起搏器|显著异常|极高危/,"high"],
+  [/稍增大/,"low"],
+  [/增大|少-中量反流|T波改变|强阳性|极高/,"mid"],
+  [/正常/,"ok"]
+];
+function autoTier(r){
+  const v=parseNum(r.value);
+  for(const [re,fn] of TIER_RULES){ if(re.test(r.name)&&v!==null){ const x=fn(v); if(x) return x; } }
+  const rg=parseRange(r.ref);
+  if(rg&&v!==null){
+    const w=rg[1]-rg[0];
+    if(v<rg[0]||v>rg[1]){
+      const off=v<rg[0]? rg[0]-v : v-rg[1];
+      if(r.dim==="身体成分"||off<=w*BAND) return ["low","略超出参考范围"];
+      return ["mid","超出参考范围"];
+    }
+    return ["ok",""];
+  }
+  const f=String(r.flag||"");
+  for(const [re,tier] of CONCLUSION_RULES){ if(re.test(f)) return [tier,"报告结论初判"]; }
+  if(/偏高|偏低|升高|降低|不足|超出/.test(f)) return [r.dim==="身体成分"?"low":"mid","报告结论初判"];
+  return ["info",""];
+}
+function tierOf(r){ return r.tierSet || autoTier(r)[0]; }
+function tierWhy(r){ return r.tierSet? t("核对人调整") : t(autoTier(r)[1]); }
+function tierCls(r){ return {high:"f-bad",mid:"f-warn",low:"f-low",ok:"f-ok",info:""}[tierOf(r)]||""; }
+function tierText(r){ const tr=tierOf(r); if(tr==="info") return r.flag&&r.flag!=="—"? r.flag : ""; const why=tierWhy(r);
+  return TIER_SYM[tr]+" "+t(TIER_SHORT[tr])+(r.flag&&r.flag!=="—"&&r.flag!==t(TIER_SHORT[tr])?" · "+r.flag:"")+(why&&/接近|核对人/.test(why)?" · "+why:""); }
+function tierTag(tr,short){ return '<span class="ttag t-'+tr+'"><span class="tsym">'+TIER_SYM[tr]+"</span>"+esc(t(short?TIER_SHORT[tr]:TIER_WORD[tr]))+"</span>"; }
+// 当前值：同一人同一指标只取最新一次（旧值只进历史图）
+function currentRecs(rs){
+  const best={};
+  rs.forEach(r=>{ const k=r.name; const d=parseDate(r.date); const b=best[k];
+    if(!b||(d!==null&&(parseDate(b.date)===null||d>=parseDate(b.date)))) best[k]=r; });
+  return rs.filter(r=>best[r.name]===r);
+}
+// 系统颜色 = 当前值中的最高等级；正常值不会冲淡颜色
+function sysLevel(rs){
+  if(!rs.length) return "none";
+  let lvl="info";
+  currentRecs(rs).forEach(r=>{ const tr=tierOf(r); if(TIER_ORDER[tr]>TIER_ORDER[lvl]) lvl=tr; });
+  return lvl==="info"? "ok" : lvl;
+}
+function levelWord(lvl){ return t(TIER_SHORT[lvl]||lvl); }
+// 风险分层 = 从记录筛出（不再有单独维护的清单）
+function riskOf(id){
+  return currentRecs(recs(id,true)).filter(r=>["high","mid","low"].indexOf(tierOf(r))>=0)
+    .map(r=>({level:tierOf(r),text:r.name+" "+r.value+(r.unit||"")+(r.flag&&r.flag!=="—"?"（"+r.flag+"）":""),sys:sysOf(r),rec:r}))
+    .sort((a,b)=>TIER_ORDER[b.level]-TIER_ORDER[a.level]);
+}
+// 兼容旧调用（只用于显示）
 function isEdge(f){ return !!f && /接近|下缘|上缘/.test(f); }
-function flagCls(f){ if(!f) return ""; if(/显著异常|房颤|反流|起搏器|增大/.test(f)) return "f-bad"; if(isEdge(f)) return "f-edge"; if(/正常|—/.test(f)) return "f-ok"; return "f-warn"; }
-function flagText(f){ return isEdge(f)? (t("接近切点")+" · "+f) : f; }
+function isAbnormal(f){ return !!f && !/^正常$|^—$/.test(f); }
 function recs(id,checkedOnly){ return S.records.filter(r=>r.member===id&&(!checkedOnly||r.checked)); }
 function freqSel(id){ if(S.freq&&S.freq[id]) return S.freq[id].slice(); return (FREQ_DEFAULT[id]||[]).slice(); }
 function sysOf(r){ return r.system || IND2SYS[r.name] || ""; }
-function isAbnormal(f){ return !!f && !/^正常$|^—$/.test(f); }
-// 一个系统的预警级别：bad 红 > warn 橙 > edge 黄 > ok 绿 > none 灰
-function sysLevel(rs){
-  if(!rs.length) return "none";
-  let lvl="ok";
-  rs.forEach(r=>{ const f=r.flag||"";
-    if(flagCls(f)==="f-bad") lvl="bad";
-    else if(isEdge(f)){ if(lvl==="ok") lvl="edge"; }
-    else if(isAbnormal(f)){ if(lvl==="ok"||lvl==="edge") lvl="warn"; }
-  });
-  return lvl;
-}
-function levelWord(lvl){
-  return {bad:t("高危"),warn:t("二级预防"),edge:t("接近切点"),ok:t("正常"),none:t("暂无记录")}[lvl];
-}
 function latestRec(rs,name){
   const rows=rs.filter(r=>r.name===name);
   if(!rows.length) return null;
@@ -1092,7 +1200,7 @@ function recentHtml(id,rs){
   });
   items.sort((a,b)=>b.newest-a.newest);
   if(!items.length) return "";
-  const rank=r=>flagCls(r.flag)==="f-bad"?0:(isAbnormal(r.flag)&&!isEdge(r.flag)?1:(isEdge(r.flag)?2:3));
+  const rank=r=>4-TIER_ORDER[tierOf(r)];
   let h='<div class="card"><h2>'+t("最近变化")+'</h2><p class="small">'+t("点一项，看那个系统的变化。")+"</p>";
   items.slice(0,4).forEach(it=>{
     const sorted=it.atNewest.slice().sort((a,b)=>rank(a)-rank(b));
@@ -1180,7 +1288,8 @@ function render(){
   document.title=t("家脉 · 家庭健康树（测试版）");
   document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
   const h1=$("#site-h1"); if(h1) h1.textContent=t("家脉");
-  const sub=$("#site-sub"); if(sub) sub.textContent=t("一个家庭，一起种一棵健康树 · 名称暂定，可更换 · 测试版");
+  const bb=$("#bigbtn"); if(bb) bb.textContent=t(BIG?"字变小":"字更大"); document.body.classList.toggle("big",BIG);
+  const db=$("#darkbtn"); if(db) db.textContent=t(DARK?"浅色":"深色"); document.body.classList.toggle("dark",DARK);
   const foot=$("#site-foot"); if(foot) foot.textContent=t("家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。");
   document.querySelectorAll(".langsw button").forEach(b=>b.classList.toggle("on",b.getAttribute("data-l")===LANG));
   const app=$("#app");
@@ -1196,9 +1305,13 @@ function render(){
   window.scrollTo(0,0);
 }
 function tabsHtml(on){
-  const tt=[["home","首页"],["dash","健康总览"],["tree","家庭树"],["upload","上传记录"],["archive","我的档案"],["setup","建立我的家"]];
-  return '<div class="tabs">'+tt.map(x=>'<button class="'+(on===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')">'+t(x[1])+"</button>").join("")+"</div>";
+  const tt=[["home","首页","⌂"],["dash","健康总览","♡"],["tree","家庭树","⚘"],["upload","上传记录","⇪"],["archive","我的档案","▤"],["setup","建立我的家","⚙"]];
+  return '<nav class="tabs">'+tt.map(x=>'<button class="'+(on===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><i aria-hidden="true">'+x[2]+'</i>'+t(x[1])+"</button>").join("")+"</nav>";
 }
+let BIG=false; try{ BIG=localStorage.getItem("jiamai-big")==="1"; }catch(e){}
+let DARK=false; try{ DARK=localStorage.getItem("jiamai-dark")==="1"; }catch(e){}
+function toggleDark(){ DARK=!DARK; try{ localStorage.setItem("jiamai-dark",DARK?"1":"0"); }catch(e){} render(); }
+function toggleBig(){ BIG=!BIG; try{ localStorage.setItem("jiamai-big",BIG?"1":"0"); }catch(e){} render(); }
 function go(tab){ view.tab=tab; render(); }
 function openPerson(id){ view.tab="person"; view.person=id; view.sysTab=null; render(); }
 function openFreq(id){ view.tab="freq"; if(id) view.freqMember=id; render(); }
@@ -1260,17 +1373,18 @@ function signOut(){ if(ACCT){ ACCT.signedIn=false; saveAcct(); authMode="login";
 
 function personCard(m){
   const rs=recs(m.id,true);
-  const flags=rs.filter(r=>r.flag&&!/^正常$|^—$/.test(r.flag)).slice(0,4);
+  const flags=riskOf(m.id).slice(0,4).map(x=>x.rec);
   const rem=S.reminders.filter(r=>r.member===m.id)[0];
   return '<div class="card"><h3>'+esc(m.label)+' <span class="small">'+esc(m.sex)+(m.age?" · "+m.age+" "+t("岁"):"")+'</span> <span class="pill">'+t("示例")+"</span></h3>"
-    +(flags.length?("<p>"+flags.map(r=>esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+'</b> <span class="flag '+flagCls(r.flag)+'">'+esc(flagText(r.flag))+"</span>").join(sep())+"</p>"):"")
+    +(flags.length?("<p>"+flags.map(r=>esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+'</b> <span class="flag '+tierCls(r)+'">'+esc(tierText(r))+"</span>").join(sep())+"</p>"):"")
     +(S.meds[m.id]?'<p class="small">'+esc(S.meds[m.id])+"</p>":"")
     +(rem?'<p class="small">'+t("提醒：")+esc(t(rem.kind))+" · "+esc(rem.date)+" · "+esc(rem.note)+"</p>":"")
     +'<button onclick="openPerson(\''+m.id+'\')">'+esc(seeHealthText(m.label))+"</button></div>";
 }
 function homeHtml(){
   const ppl=S.members.filter(m=>m.joined);
-  return accountHtml()
+  return '<div class="hero"><div class="in"><h2 class="ht">'+t("一家人，一起种一棵健康树")+'</h2><p>'+t("把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒")+'</p></div></div>'
+  +accountHtml()
   +'<div class="card"><h2>'+t("开始使用")+'</h2><div class="grid three">'
   +'<div><h3>'+t("第一步")+'</h3><button class="bigbtn" onclick="go(\'setup\')">'+t("建立我的家")+"</button></div>"
   +'<div><h3>'+t("第二步")+'</h3><button class="bigbtn" onclick="go(\'setup\')">'+t("添加家人")+"</button></div>"
@@ -1584,105 +1698,117 @@ const LVL_CLS={bad:"f-bad",warn:"f-warn",edge:"f-edge",ok:"f-ok",none:""};
 // 没有固定部位的系统 → 身体图旁边的标签
 const CHIP_SYS=SYSTEMS.filter(s=>["神经与认知","呼吸系统","心血管系统","消化系统","肾脏与泌尿系统","骨骼肌肉系统","皮肤","眼与耳鼻喉","口腔","心理与情绪"].indexOf(s)<0);
 // 一个系统的关键数值：常用指标在前（最新值 + 日期），再补异常值，最多 2 条 —— 与原牌子逻辑相同
+// ================= 数字孪生 · 人体图（重画）=================
+// 身体上只画「画得出位置」的系统；画不出位置的系统放在「全身的情况」图块；没有记录的系统收成一行。
+const BODY_SYS=["神经与认知","眼与耳鼻喉","口腔","呼吸系统","心血管系统","消化系统","肾脏与泌尿系统","骨骼肌肉系统","皮肤"];
+const SYS_SHOW={"内分泌与代谢":"血糖与代谢","骨骼肌肉系统":"骨骼与肌肉"}; // 只改显示名，系统数据不变
+function sysName(s){ return t(SYS_SHOW[s]||s); }
+const TILE_CHAR={"内分泌与代谢":"糖","血液系统":"血","营养":"食","睡眠":"眠","心理与情绪":"心","风湿免疫":"免","妇科与生殖":"妇","肿瘤":"瘤","感染":"染","疼痛":"痛"};
+// 器官中心点 → 编号牌位置（viewBox 260×430）
+const BODY_PIN={"神经与认知":[[146,30],[240,22]],"眼与耳鼻喉":[[106,48],[20,48]],"口腔":[[124,68],[20,90]],"呼吸系统":[[104,160],[20,160]],"心血管系统":[[152,158],[240,150]],"消化系统":[[154,212],[240,212]],"肾脏与泌尿系统":[[105,214],[20,222]],"骨骼肌肉系统":[[160,390],[240,390]],"皮肤":[[193,150],[240,282]]};
+const SOLID={high:"#d64534",mid:"#f08a24",low:"#f5cb2e",ok:"#bfe3cb"}, SOLID_LINE={high:"#9e2a1f",mid:"#b25c0c",low:"#a88300",ok:"#3e8e5e"};
+const SOFT={high:"#fbe4e1",mid:"#fdebd9",low:"#fff3c4",ok:"#e6f3ea"}, SOFT_LINE={high:"#d64534",mid:"#f08a24",low:"#d9a900",ok:"#3e8e5e"};
+const NEW_DAYS=30;
+function isNewRec(r){ const now=Date.now(), win=NEW_DAYS*864e5;
+  if(r.addedAt&&now-r.addedAt<win) return true; const d=parseDate(r.date); return d!==null&&now-d<win&&d<=now; }
 function sysLines(s,srs,sel){
-  const lines=[], used=[];
-  sel.forEach(name=>{
-    if(IND2SYS[name]!==s) return;
-    const r=latestRec(srs,name);
-    if(r){ used.push(r); lines.push(esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b> · "+esc(r.date)); }
-  });
-  // 异常值按轻重排：造成颜色（最重）的数值先出现 —— 红 > 橙 > 黄，同级按记录顺序
-  const rank=r=>flagCls(r.flag)==="f-bad"?0:(isEdge(r.flag)?2:1);
-  srs.filter(r=>isAbnormal(r.flag)||isEdge(r.flag)).slice().sort((a,b)=>rank(a)-rank(b)).forEach(r=>{
-    if(lines.length>=2||used.indexOf(r)>=0) return;
-    used.push(r); lines.push(esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b>"+(r.flag?' <span class="flag '+flagCls(r.flag)+'">'+esc(flagText(r.flag))+"</span>":""));
-  });
-  srs.forEach(r=>{
-    if(lines.length>=2||used.indexOf(r)>=0) return;
-    used.push(r); lines.push(esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b> · "+esc(r.date));
-  });
-  return lines;
+  const cur=currentRecs(srs).slice().sort((a,b)=>(TIER_ORDER[tierOf(b)]-TIER_ORDER[tierOf(a)])||((parseDate(b.date)||0)-(parseDate(a.date)||0)));
+  const bad=cur.filter(r=>["high","mid","low"].indexOf(tierOf(r))>=0);
+  const pick=(bad.length?bad:cur.filter(r=>sel.indexOf(r.name)>=0).concat(cur)).slice(0,2);
+  const okN=cur.filter(r=>tierOf(r)==="ok").length;
+  const lines=pick.map(r=>esc(r.name)+" <b>"+esc(r.value)+esc(r.unit||"")+"</b>");
+  let more="";
+  if(bad.length>2) more+= LANG==="zh"? ("另 "+(bad.length-2)+" 项需留意") : ("+"+(bad.length-2));
+  if(bad.length&&okN) more+= (more?" · ":"")+(LANG==="en"?(okN+" other values normal"):LANG==="es"?(okN+" valores normales"):LANG==="hi"?(okN+" अन्य सामान्य"):("其余 "+okN+" 项正常"));
+  return {lines:lines, more:more};
+}
+function speak(txt){ try{ const u=new SpeechSynthesisUtterance(txt); u.lang={zh:"zh-CN",en:"en-US",es:"es-ES",hi:"hi-IN"}[LANG]||"zh-CN"; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }
+function twinSummary(m,bySys,lv){
+  const withData=SYSTEMS.filter(s=>bySys[s].length);
+  const of=tr=>withData.filter(s=>lv[s]===tr);
+  const H=of("high"),M=of("mid"),L=of("low");
+  const J=a=>a.map(sysName).join(LANG==="zh"?"、":", ");
+  let top,cls,sub=[];
+  if(H.length){ cls="high"; top=TIER_SYM.high+" "+t("需要医生管：")+J(H); if(M.length) sub.push(t("要防进展：")+J(M)); if(L.length) sub.push(t("注意生活方式：")+J(L)); }
+  else if(M.length){ cls="mid"; top=TIER_SYM.mid+" "+t("要防进展：")+J(M); if(L.length) sub.push(t("注意生活方式：")+J(L)); }
+  else if(L.length){ cls="low"; top=TIER_SYM.low+" "+t("注意生活方式：")+J(L); }
+  else { cls="ok"; top=TIER_SYM.ok+" "+t("目前没有需要留意的系统"); }
+  const say=(top+"。"+sub.join("。")).replace(/[▲◆●✓]/g,"");
+  return '<div class="sumcard t-'+cls+'"><div class="big">'+esc(top)+"</div>"+(sub.length?'<div class="sub">'+esc(sub.join(LANG==="zh"?"；":"; "))+"</div>":"")
+    +'<button class="ghost listen" onclick="speak(this.getAttribute(\'data-say\'))" data-say="'+esc(say)+'">'+t("听一听")+"</button></div>";
 }
 function twinHtml(id,rs){
-  const sel=freqSel(id);
-  const bySys={}; SYSTEMS.forEach(s=>{ bySys[s]=rs.filter(r=>r.system===s); });
-  const lvlOf=s=>sysLevel(bySys[s]);
-  // 「新」标记：该系统最新日期 == 本人全部记录的最新日期
-  const newestMap={}; let pNewest=null;
-  SYSTEMS.forEach(s=>{ const n=sysNewest(bySys[s]); newestMap[s]=n; if(n!==null&&(pNewest===null||n>pNewest)) pNewest=n; });
-  const isNew=s=>pNewest!==null&&newestMap[s]===pNewest&&bySys[s].length>0;
-  const BADGE_POS={"神经与认知":[130,26],"眼与耳鼻喉":[146,38],"口腔":[118,64],"心理与情绪":[120,8],"心血管系统":[128,84],"呼吸系统":[142,108],"消化系统":[142,150],"肾脏与泌尿系统":[40,150],"骨骼肌肉系统":[140,255],"皮肤":[30,200]};
-  const badgeSvg=s=>{
-    const pos=BADGE_POS[s]; if(!pos||!isNew(s)) return "";
-    const txt=t("新"), w=16+8*txt.length;
-    return '<g transform="translate('+pos[0]+","+pos[1]+')"><rect x="'+(-w/2)+'" y="-10" width="'+w+'" height="20" rx="10" fill="#c0392b"/><text x="0" y="5" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">'+esc(txt)+"</text></g>";
-  };
-  const F=s=>LVL_FILL[lvlOf(s)], L=s=>LVL_LINE[lvlOf(s)];
-  const skinL=LVL_LINE[lvlOf("皮肤")]; // 身体轮廓 = 皮肤的级别颜色
-  const gOpen=s=>{
-    const tt=esc(sysT(s))+" · "+esc(levelWord(lvlOf(s)));
-    return (bySys[s].length? '<g onclick="openSysTab(\''+id+"','"+s+'\')" style="cursor:pointer"><title>'+tt+"</title>"
-                           : "<g><title>"+tt+"</title>");
-  };
-  let h='<div class="card"><h2>'+t("数字孪生 · 按系统看结果")+'</h2>'
-    +'<p class="small">'+t("点身体的部位、旁边的标签或下面的名称，就能看那个系统的历史。")+'</p>'
-    +'<div class="twinwrap"><div class="figbox">'
-    +'<svg viewBox="0 0 200 352" role="img" aria-label="'+esc(t("数字孪生 · 按系统看结果"))+'">';
-  // 四肢 = 骨骼肌肉系统（先画，躯干压住接缝）
-  h+=gOpen("骨骼肌肉系统")
-    +'<path d="M80,178 L99,178 L97,318 Q88,327 81,317 Z" fill="'+F("骨骼肌肉系统")+'" stroke="'+skinL+'" stroke-width="2.5"/>'
-    +'<path d="M101,178 L120,178 L119,317 Q112,327 103,318 Z" fill="'+F("骨骼肌肉系统")+'" stroke="'+skinL+'" stroke-width="2.5"/>'
-    +'<path d="M71,74 Q50,84 45,128 Q42,156 47,177 L59,174 Q55,148 57,122 Q59,94 76,82 Z" fill="'+F("骨骼肌肉系统")+'" stroke="'+skinL+'" stroke-width="2.5"/>'
-    +'<path d="M129,74 Q150,84 155,128 Q158,156 153,177 L141,174 Q145,148 143,122 Q141,94 124,82 Z" fill="'+F("骨骼肌肉系统")+'" stroke="'+skinL+'" stroke-width="2.5"/>'
-    +"</g>";
-  // 躯干 = 消化系统（上半截会被胸腔盖住）
-  h+=gOpen("消化系统")
-    +'<path d="M71,72 L129,72 L125,180 Q100,190 75,180 Z" fill="'+F("消化系统")+'" stroke="'+skinL+'" stroke-width="2.5"/></g>';
-  // 胸腔两侧 = 呼吸系统
-  h+=gOpen("呼吸系统")
-    +'<path d="M71,72 L129,72 L127,122 Q100,130 73,122 Z" fill="'+F("呼吸系统")+'" stroke="'+skinL+'" stroke-width="2.5"/></g>';
-  // 胸口中央 = 心血管系统
-  h+=gOpen("心血管系统")
-    +'<ellipse cx="100" cy="96" rx="15" ry="19" fill="'+F("心血管系统")+'" stroke="'+L("心血管系统")+'" stroke-width="1.5"/></g>';
-  // 腰两侧 = 肾脏与泌尿系统
-  h+=gOpen("肾脏与泌尿系统")
-    +'<ellipse cx="74" cy="148" rx="7" ry="13" fill="'+F("肾脏与泌尿系统")+'" stroke="'+L("肾脏与泌尿系统")+'" stroke-width="1.5"/>'
-    +'<ellipse cx="126" cy="148" rx="7" ry="13" fill="'+F("肾脏与泌尿系统")+'" stroke="'+L("肾脏与泌尿系统")+'" stroke-width="1.5"/></g>';
-  // 脖子 + 头 = 神经与认知
-  h+=gOpen("神经与认知")
-    +'<rect x="93" y="60" width="14" height="16" fill="'+F("神经与认知")+'" stroke="'+skinL+'" stroke-width="2"/>'
-    +'<circle cx="100" cy="46" r="24" fill="'+F("神经与认知")+'" stroke="'+skinL+'" stroke-width="2.5"/></g>';
-  // 口腔（嘴）
-  h+=gOpen("口腔")
-    +'<ellipse cx="100" cy="57" rx="5" ry="3" fill="'+F("口腔")+'" stroke="'+L("口腔")+'" stroke-width="1.2"/></g>';
-  // 眼与耳鼻喉（头侧小点）
-  h+=gOpen("眼与耳鼻喉")
-    +'<circle cx="126" cy="38" r="6" fill="'+F("眼与耳鼻喉")+'" stroke="'+L("眼与耳鼻喉")+'" stroke-width="1.5"/></g>';
-  // 心理与情绪（头顶上方小点）
-  h+='<line x1="100" y1="16" x2="100" y2="21" stroke="#c8cdc4" stroke-width="1.5"/>'
-    +gOpen("心理与情绪")
-    +'<circle cx="100" cy="9" r="6.5" fill="'+F("心理与情绪")+'" stroke="'+L("心理与情绪")+'" stroke-width="1.5"/></g>';
-  // 「新」标记画在身体部位之上
-  Object.keys(BADGE_POS).forEach(s=>{ h+=badgeSvg(s); });
-  h+='</svg></div>';
-  // 身体旁边的标签（没有固定部位的系统；细线朝向身体）
-  h+='<div class="chips">'+CHIP_SYS.map(s=>{
-    const lv=lvlOf(s);
-    const click=bySys[s].length? ' onclick="openSysTab(\''+id+"','"+s+'\')" style="cursor:pointer"' : "";
-    return '<div class="chip '+lv+'"'+click+'><span class="cdot" style="background:'+LVL_LINE[lv]+'"></span>'+esc(sysT(s))+" · <b>"+esc(levelWord(lv))+"</b>"+(isNew(s)?'<span class="newbadge">'+esc(t("新"))+"</span>":"")+"</div>";
-  }).join("")+"</div>";
-  h+="</div>"; // twinwrap
-  // 下面的名称清单：有数据的系统 —— 名字 + 级别文字 + 关键数值，就在预警标志旁边
-  SYSTEMS.forEach(s=>{
-    const srs=bySys[s]; if(!srs.length) return;
-    const lv=lvlOf(s); const lines=sysLines(s,srs,sel);
-    h+='<div class="labrow '+lv+'" onclick="openSysTab(\''+id+"','"+s+'\')" style="cursor:pointer"><div><span class="tname">'+esc(sysT(s))+'</span> · <span class="tword '+LVL_CLS[lv]+'">'+esc(levelWord(lv))+"</span></div>"
-      +lines.map(x=>"<p>"+x+"</p>").join("")+"</div>";
+  const m=member(id), sel=freqSel(id);
+  const bySys={}; SYSTEMS.forEach(s=>{ bySys[s]=rs.filter(r=>sysOf(r)===s); });
+  const lv={}; SYSTEMS.forEach(s=>{ lv[s]=sysLevel(bySys[s]); });
+  const isNew=s=>bySys[s].some(isNewRec);
+  // 编号：有记录的系统按等级从高到低
+  const order=SYSTEMS.filter(s=>bySys[s].length).sort((a,b)=>(TIER_ORDER[lv[b]]||0)-(TIER_ORDER[lv[a]]||0)||SYSTEMS.indexOf(a)-SYSTEMS.indexOf(b));
+  const num={}; order.forEach((s,i)=>num[s]=i+1);
+  const has=s=>bySys[s].length>0;
+  const click=s=>has(s)?' onclick="openSysTab(\''+id+"','"+s+'\')" style="cursor:pointer"':"";
+  const ttl=s=>"<title>"+esc(sysName(s))+" · "+esc(levelWord(lv[s]))+"</title>";
+  const solid=(s,shape)=>{ const L=lv[s];
+    if(!has(s)) return shape.replace(/\/>$/,' fill="url(#hatch)" stroke="#a8b3be" stroke-width="1.5" stroke-dasharray="3 2"/>');
+    return shape.replace(/\/>$/,' fill="'+SOLID[L]+'" stroke="'+SOLID_LINE[L]+'" stroke-width="2"/>'); };
+  const soft=(s,shape)=>{ const L=lv[s];
+    if(!has(s)) return shape.replace(/\/>$/,' fill="#f4f6f8" stroke="#9aa8b6" stroke-width="2"/>');
+    return shape.replace(/\/>$/,' fill="'+SOFT[L]+'" stroke="'+SOFT_LINE[L]+'" stroke-width="3"/>'); };
+  const g=(s,inner)=>"<g"+click(s)+">"+ttl(s)+inner+"</g>";
+  const BODY_D="M130,14 C134.3,14.0 139.5,14.8 143,17 C146.5,19.2 149.2,23.2 151,27 C152.8,30.8 153.7,35.8 154,40 C154.3,44.2 153.7,48.3 153,52 C152.3,55.7 151.3,58.8 150,62 C148.7,65.2 146.8,68.3 145,71 C143.2,73.7 140.2,75.2 139,78 C137.8,80.8 138.0,84.5 138,88 C138.0,91.5 136.3,96.2 139,99 C141.7,101.8 148.5,103.2 154,105 C159.5,106.8 166.8,108.2 172,110 C177.2,111.8 181.7,113.0 185,116 C188.3,119.0 190.3,123.0 192,128 C193.7,133.0 194.2,139.0 195,146 C195.8,153.0 196.3,162.0 197,170 C197.7,178.0 198.0,186.0 199,194 C200.0,202.0 201.7,210.0 203,218 C204.3,226.0 205.8,235.0 207,242 C208.2,249.0 208.7,255.0 210,260 C211.3,265.0 213.8,267.3 215,272 C216.2,276.7 217.5,283.0 217,288 C216.5,293.0 214.2,299.0 212,302 C209.8,305.0 206.2,306.7 204,306 C201.8,305.3 200.0,302.0 199,298 C198.0,294.0 198.5,287.7 198,282 C197.5,276.3 197.2,271.0 196,264 C194.8,257.0 192.8,248.3 191,240 C189.2,231.7 186.8,222.0 185,214 C183.2,206.0 181.5,199.7 180,192 C178.5,184.3 177.5,175.7 176,168 C174.5,160.3 172.3,147.0 171,146 C169.7,145.0 169.2,155.3 168,162 C166.8,168.7 165.3,178.3 164,186 C162.7,193.7 160.3,200.7 160,208 C159.7,215.3 160.7,222.7 162,230 C163.3,237.3 166.3,244.7 168,252 C169.7,259.3 171.5,266.0 172,274 C172.5,282.0 171.7,290.7 171,300 C170.3,309.3 169.2,320.0 168,330 C166.8,340.0 165.2,351.3 164,360 C162.8,368.7 161.2,374.7 161,382 C160.8,389.3 162.8,396.3 163,404 C163.2,411.7 163.2,419.3 162,428 C160.8,436.7 157.5,449.0 156,456 C154.5,463.0 152.3,465.7 153,470 C153.7,474.3 158.5,478.7 160,482 C161.5,485.3 163.7,488.0 162,490 C160.3,492.0 153.8,493.7 150,494 C146.2,494.3 141.2,495.0 139,492 C136.8,489.0 137.2,483.0 137,476 C136.8,469.0 138.0,459.3 138,450 C138.0,440.7 137.3,429.7 137,420 C136.7,410.3 136.2,401.7 136,392 C135.8,382.3 136.2,372.3 136,362 C135.8,351.7 135.5,339.7 135,330 C134.5,320.3 133.8,310.0 133,304 C132.2,298.0 131.0,294.0 130,294 C129.0,294.0 127.8,298.0 127,304 C126.2,310.0 125.5,320.3 125,330 C124.5,339.7 124.2,351.7 124,362 C123.8,372.3 124.2,382.3 124,392 C123.8,401.7 123.3,410.3 123,420 C122.7,429.7 122.0,440.7 122,450 C122.0,459.3 123.2,469.0 123,476 C122.8,483.0 123.2,489.0 121,492 C118.8,495.0 113.8,494.3 110,494 C106.2,493.7 99.7,492.0 98,490 C96.3,488.0 98.5,485.3 100,482 C101.5,478.7 106.3,474.3 107,470 C107.7,465.7 105.5,463.0 104,456 C102.5,449.0 99.2,436.7 98,428 C96.8,419.3 96.8,411.7 97,404 C97.2,396.3 99.2,389.3 99,382 C98.8,374.7 97.2,368.7 96,360 C94.8,351.3 93.2,340.0 92,330 C90.8,320.0 89.7,309.3 89,300 C88.3,290.7 87.5,282.0 88,274 C88.5,266.0 90.3,259.3 92,252 C93.7,244.7 96.7,237.3 98,230 C99.3,222.7 100.3,215.3 100,208 C99.7,200.7 97.3,193.7 96,186 C94.7,178.3 93.2,168.7 92,162 C90.8,155.3 90.3,145.0 89,146 C87.7,147.0 85.5,160.3 84,168 C82.5,175.7 81.5,184.3 80,192 C78.5,199.7 76.8,206.0 75,214 C73.2,222.0 70.8,231.7 69,240 C67.2,248.3 65.2,257.0 64,264 C62.8,271.0 62.5,276.3 62,282 C61.5,287.7 62.0,294.0 61,298 C60.0,302.0 58.2,305.3 56,306 C53.8,306.7 50.2,305.0 48,302 C45.8,299.0 43.5,293.0 43,288 C42.5,283.0 43.8,276.7 45,272 C46.2,267.3 48.7,265.0 50,260 C51.3,255.0 51.8,249.0 53,242 C54.2,235.0 55.7,226.0 57,218 C58.3,210.0 60.0,202.0 61,194 C62.0,186.0 62.3,178.0 63,170 C63.7,162.0 64.2,153.0 65,146 C65.8,139.0 66.3,133.0 68,128 C69.7,123.0 71.7,119.0 75,116 C78.3,113.0 82.8,111.8 88,110 C93.2,108.2 100.5,106.8 106,105 C111.5,103.2 118.3,101.8 121,99 C123.7,96.2 122.0,91.5 122,88 C122.0,84.5 122.2,80.8 121,78 C119.8,75.2 116.8,73.7 115,71 C113.2,68.3 111.3,65.2 110,62 C108.7,58.8 107.7,55.7 107,52 C106.3,48.3 105.7,44.2 106,40 C106.3,35.8 107.2,30.8 109,27 C110.8,23.2 113.5,19.2 117,17 C120.5,14.8 125.7,14.0 130,14 Z";
+  const ARM_R="M150,100 L171,146 L176,168 L180,192 L185,214 L191,240 L196,264 L198,282 L199,300 L204,330 L260,330 L260,100 Z";
+  const ARM_L="M110,100 L89,146 L84,168 L80,192 L75,214 L69,240 L64,264 L62,282 L61,300 L56,330 L0,330 L0,100 Z";
+  const LEGS="M0,300 L102,300 Q118,292 130,294 Q142,292 158,300 L260,300 L260,520 L0,520 Z";
+  const msk=has("骨骼肌肉系统")? SOFT[lv["骨骼肌肉系统"]] : null;
+  const skinL=has("皮肤")? SOFT_LINE[lv["皮肤"]] : "#8a9aab", skinW=has("皮肤")?3:2;
+  let svg='<svg viewBox="0 0 260 510" role="img" aria-label="'+esc(t("身体图"))+'"><defs>'
+    +'<clipPath id="bclip"><path d="'+BODY_D+'"/></clipPath>'
+    +'<linearGradient id="skinG" x1="0" x2="1"><stop offset="0" stop-color="#e3e9f0"/><stop offset=".5" stop-color="#f8fafc"/><stop offset="1" stop-color="#e3e9f0"/></linearGradient>'
+    +'<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e8ecf0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d5dbe1" stroke-width="2"/></pattern></defs>';
+  // 身体（皮肤 = 轮廓）
+  svg+=g("皮肤",'<path d="'+BODY_D+'" fill="url(#skinG)"/>');
+  // 四肢 = 骨骼肌肉：用身体轮廓裁出手臂和腿，颜色顺着真实轮廓
+  svg+=g("骨骼肌肉系统",'<g clip-path="url(#bclip)">'
+    +['<path d="'+ARM_R+'"/>','<path d="'+ARM_L+'"/>','<path d="'+LEGS+'"/>'].map(d=>d.replace("/>",' fill="'+(msk||"transparent")+'"/>')).join("")+"</g>");
+  svg+='<path d="'+BODY_D+'" fill="none" stroke="'+skinL+'" stroke-width="'+skinW+'" pointer-events="none"/>';
+  // 脸（不着色，只是让人体像人）
+  svg+='<g pointer-events="none"><ellipse cx="121" cy="48" rx="3.2" ry="2.2" fill="#8a9aab"/><ellipse cx="139" cy="48" rx="3.2" ry="2.2" fill="#8a9aab"/>'
+    +'<path d="M130,52 L128,60 L131,61" fill="none" stroke="#a8b3be" stroke-width="1.4" stroke-linecap="round"/>'
+    +'<path d="M112,110 Q121,114 129,112 M131,112 Q139,114 148,110" fill="none" stroke="#c3ccd5" stroke-width="1.5"/></g>';
+  svg+=g("口腔",'<path d="M124,67 Q130,71 136,67" fill="none" stroke="'+(has("口腔")?SOLID_LINE[lv["口腔"]]:"#a8b3be")+'" stroke-width="2.5" stroke-linecap="round"/>');
+  svg+=g("眼与耳鼻喉", solid("眼与耳鼻喉",'<ellipse cx="106" cy="48" rx="4" ry="8"/>')+solid("眼与耳鼻喉",'<ellipse cx="154" cy="48" rx="4" ry="8"/>')
+    +(has("眼与耳鼻喉")?'<ellipse cx="121" cy="48" rx="4" ry="3" fill="'+SOLID[lv["眼与耳鼻喉"]]+'"/><ellipse cx="139" cy="48" rx="4" ry="3" fill="'+SOLID[lv["眼与耳鼻喉"]]+'"/>':""));
+  svg+=g("神经与认知", solid("神经与认知",'<path d="M114,36 Q113,20 126,19 Q130,15 135,19 Q148,20 146,36 Q146,40 140,40 L120,40 Q114,40 114,36 Z"/>')+'<path d="M130,20 Q127,30 130,39" fill="none" stroke="#a8b3be" stroke-width="1.3" pointer-events="none"/>');
+  svg+=g("呼吸系统", solid("呼吸系统",'<path d="M126,124 Q106,120 102,146 Q99,176 108,190 Q122,194 126,180 Z"/>')+solid("呼吸系统",'<path d="M134,124 Q154,120 158,146 Q161,176 152,190 Q138,194 134,180 Z"/>'));
+  svg+=g("消化系统", solid("消化系统",'<path d="M136,198 Q156,196 154,212 Q150,226 133,222 Q123,220 125,212 Q132,213 134,206 Z"/>')+solid("消化系统",'<rect x="110" y="228" width="40" height="32" rx="12"/>'));
+  svg+=g("心血管系统", solid("心血管系统",'<path d="M138,178 C112,162 118,140 131,143 C135,144 138,148 138,151 C138,148 141,144 145,143 C158,140 164,162 138,178 Z"/>')
+    +(lv["心血管系统"]==="high"?'<text x="138" y="166" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" pointer-events="none">!</text>':""));
+  svg+=g("肾脏与泌尿系统", solid("肾脏与泌尿系统",'<ellipse cx="111" cy="214" rx="6.5" ry="11"/>')+solid("肾脏与泌尿系统",'<ellipse cx="149" cy="214" rx="6.5" ry="11"/>')+solid("肾脏与泌尿系统",'<ellipse cx="130" cy="276" rx="8" ry="6"/>'));
+  // 编号牌 + 引线 + 大点击区
+  BODY_SYS.forEach(s=>{ if(!has(s)) return; const P=BODY_PIN[s], L=lv[s], o=P[0], b=P[1];
+    const dark=L==="low"||L==="ok";
+    svg+="<g"+click(s)+">"+ttl(s)+'<circle cx="'+o[0]+'" cy="'+o[1]+'" r="22" fill="transparent"/>'
+      +'<line x1="'+o[0]+'" y1="'+o[1]+'" x2="'+(b[0]>130?b[0]-12:b[0]+12)+'" y2="'+b[1]+'" stroke="'+SOLID_LINE[L]+'" stroke-width="1.5"/>'
+      +'<circle cx="'+b[0]+'" cy="'+b[1]+'" r="14" fill="'+SOLID[L]+'" stroke="'+SOLID_LINE[L]+'" stroke-width="1.5"/>'
+      +'<text x="'+b[0]+'" y="'+(b[1]+5)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+(dark?"#2b2200":"#fff")+'">'+num[s]+"</text></g>";
   });
-  // 没有数据的系统：一行灰字
-  const nodata=SYSTEMS.filter(s=>!bySys[s].length);
-  if(nodata.length) h+='<p class="small">'+nodata.map(s=>esc(sysT(s))+" · "+esc(levelWord("none"))).join(sep())+"</p>";
-  h+="</div>";
+  svg+="</svg>";
+  let h='<div class="card"><h2>'+t("数字孪生 · 按系统看结果")+"</h2>"+twinSummary(m,bySys,lv)
+    +'<div class="figbox">'+svg+"</div>"
+    +'<div class="tlegend">'+["high","mid","low","ok","none"].map(x=>tierTag(x,true)).join("")+"</div>"
+    +'<p class="small" style="text-align:center;margin:4px 0 8px">'+t("点身体上的编号或下面的一行，就能看那个系统的历史。")+"</p>";
+  // 编号清单
+  h+='<div class="trows">'+order.map(s=>{ const L=lv[s], x=sysLines(s,bySys[s],sel);
+    return '<div class="trow"'+click(s)+'><span class="tnum n-'+L+'">'+num[s]+'</span><div><div class="tn">'+esc(sysName(s))+" "+tierTag(L,true)+(isNew(s)?'<span class="newb">'+t("新")+"</span>":"")+"</div>"
+      +'<div class="tv">'+x.lines.join(" · ")+(x.more?'<br><span class="small">'+esc(x.more)+"</span>":"")+'</div></div><span class="chev">›</span></div>'; }).join("")+"</div></div>";
+  // 全身的情况（画不出位置的系统）
+  const tiles=order.filter(s=>BODY_SYS.indexOf(s)<0);
+  if(tiles.length){
+    h+='<div class="card"><h3 style="margin-top:0">'+t("全身的情况")+' <span class="small">'+t("（身体上画不出位置的系统）")+'</span></h3><div class="tiles">'
+      +tiles.map(s=>{ const L=lv[s]; return '<div class="tile t-'+L+'"'+click(s)+'><span class="tno n-'+L+'">'+num[s]+'</span><span class="tch">'+esc(t(TILE_CHAR[s]||s.charAt(0)))+'</span><div class="tt">'+esc(sysName(s))+'</div><div class="tw">'+TIER_SYM[L]+" "+esc(levelWord(L))+"</div></div>"; }).join("")+"</div></div>";
+  }
+  const nodata=SYSTEMS.filter(s=>!has(s));
+  if(nodata.length) h+='<details class="fold"><summary>'+(LANG==="zh"?("还有 <b>"+nodata.length+" 个系统</b>暂无记录 · 展开"):(nodata.length+" "+t("个系统暂无记录")))+'</summary><p>'+nodata.map(s=>esc(sysName(s))).join(sep())+"</p></details>";
   h+='<p style="margin:2px 0 14px"><button class="bigbtn" onclick="openFreq(\''+id+'\')">'+t("更新常用指标")+"</button></p>";
   return h;
 }
@@ -1714,7 +1840,7 @@ function summaryText(m,rs,risk){
 function personHtml(id){
   const m=member(id); if(!m) return tabsHtml("dash");
   const rs=recs(id,true);
-  const risk=RISK[id]||[];
+  const risk=riskOf(id);
   let h=tabsHtml("dash")+'<div class="card"><h2>'+esc(m.label)+' <span class="small">'+esc(m.sex)+(m.age?" · "+m.age+" "+t("岁"):"")+"</span></h2>"
    + (S.meds[id]?"<p>"+esc(S.meds[id])+"</p>":"")
    + S.reminders.filter(r=>r.member===id).map(r=>'<p class="small">'+t("提醒：")+esc(t(r.kind))+" · <b>"+esc(r.date)+"</b> · "+esc(r.note)+"</p>").join("")
@@ -1725,18 +1851,20 @@ function personHtml(id){
   h+='<div class="card"><h2>'+t("风险分层 · 先看风险")+'</h2><p class="small">'+t("分层为示例，由医疗团队确认。")+"</p>"
    +"<p><b>"+t("三条路：")+"</b>"+t("自己管（自我管理） · 信息性建议（先问自己的医生） · 需要时选服务。不用服务也可以——一家人用这棵树自己管。")+"</p>";
   ["high","mid","low"].forEach(lv=>{ const items=risk.filter(r=>r.level===lv); if(!items.length)return; const L=LEVELS[lv];
-    h+='<div class="level '+lv+'"><h3>'+t(L.name)+'</h3><p class="small">'+t(L.desc)+"</p><ul>"+items.map(r=>"<li>"+esc(t(r.text))+"</li>").join("")+"</ul>"
+    const bys={}; items.forEach(r=>{ const k=r.sys||""; const rr=r.rec; const lab=(!parseRange(rr.ref)&&rr.flag&&rr.flag!=="—")? ((TIER_RULES.some(x=>x[0].test(rr.name))||String(rr.flag).length<=3)? rr.name+" "+rr.value+(rr.unit||"")+(String(rr.flag).length<=3&&!TIER_RULES.some(x=>x[0].test(rr.name))?"（"+rr.flag+"）":"") : rr.flag) : rr.name+" "+rr.value+(rr.unit||"");
+      (bys[k]=bys[k]||[]); if(bys[k].indexOf(lab)<0) bys[k].push(lab); });
+    h+='<div class="level '+lv+'"><h3>'+tierTag(lv,false)+'</h3><p class="small">'+t(L.desc)+"</p><ul>"+Object.keys(bys).map(k=>"<li><b>"+esc(k?sysName(k):"")+"</b>："+bys[k].map(x=>esc(t(x))).join("；")+"</li>").join("")+"</ul>"
      +'<p class="small">'+t("可选服务：")+L.services.map(sv=>t(sv)).join(" · ")+"</p></div>";
   });
   h+='<div class="notice">'+t("信息性建议：这些建议只是信息，不是医疗意见；如果您自己管理，请先与自己的医生沟通确认后再做。任何建议都不涉及开始、停用或更改药物。")+"</div></div>";
   // 数字孪生（紧挨着风险分层）
   h+=twinHtml(id,rs);
   h+='<div class="card">'
-   + '<p class="small legend"><span class="flag f-bad">'+t("红 高危区")+'</span><span class="flag f-warn">'+t("橙 二级预防")+'</span><span class="flag f-edge">'+t("黄 接近切点（一级预防）")+'</span><span class="flag f-ok">'+t("绿 正常")+"</span></p>"
-   + '<p class="small">'+t("颜色旁边永远有文字和数值。数值还在正常范围内、但离切点很近的，标黄「接近切点」，提醒留意——切点和「接近」的范围由医疗团队定。")+"</p>"
+   + '<p class="small">'+["high","mid","low","ok"].map(x=>tierTag(x,false)).join("")+"</p>"
+   + '<p class="small">'+t("颜色旁边永远有文字和数值。人体图、风险分层和下面的表格用同一套等级；数值离切点很近的标黄「接近切点」。切点和「接近」的范围由医疗团队定。")+"</p>"
    + "<h3>"+t("五维最新值")+"</h3>";
   DIMS.forEach(d=>{ const rows=rs.filter(r=>r.dim===d); if(!rows.length)return;
-    h+="<h3>"+t(d)+'</h3><table>'+rows.map(r=>"<tr><td>"+esc(r.name)+"</td><td><b>"+esc(r.value)+esc(r.unit)+"</b></td><td class='small'>"+esc(r.ref||"")+"</td><td class='flag "+flagCls(r.flag)+"'>"+esc(r.flag?flagText(r.flag):"")+"</td><td class='small'>"+esc(r.date)+"</td></tr>").join("")+"</table>";
+    h+="<h3>"+t(d)+'</h3><table>'+rows.map(r=>"<tr><td>"+esc(r.name)+"</td><td><b>"+esc(r.value)+esc(r.unit)+"</b></td><td class='small'>"+esc(r.ref||"")+"</td><td class='flag "+tierCls(r)+"'>"+esc(tierText(r))+"</td><td class='small'>"+esc(r.date)+"</td></tr>").join("")+"</table>";
   });
   h+="</div>";
   // 按系统看：系统页签 + 表格 + 历史图
@@ -1747,7 +1875,7 @@ function personHtml(id){
     h+='<div class="systabs">'+sysList.map(s=>'<button class="'+(view.sysTab===s?"on":"")+'" onclick="pickSysTab(\''+s+'\')">'+esc(sysT(s))+"</button>").join("")+"</div>";
     const srows=rs.filter(r=>r.system===view.sysTab);
     h+="<table><tr><th>"+t("指标")+"</th><th>"+t("数值")+"</th><th>"+t("参考范围")+"</th><th>"+t("情况")+"</th><th>"+t("日期")+"</th></tr>"
-      +srows.map(r=>"<tr><td>"+esc(r.name)+"</td><td><b>"+esc(r.value)+esc(r.unit)+"</b></td><td class='small'>"+esc(r.ref||"")+"</td><td class='flag "+flagCls(r.flag)+"'>"+esc(r.flag?flagText(r.flag):"")+"</td><td class='small'>"+esc(r.date)+"</td></tr>").join("")+"</table>";
+      +srows.map(r=>"<tr><td>"+esc(r.name)+"</td><td><b>"+esc(r.value)+esc(r.unit)+"</b></td><td class='small'>"+esc(r.ref||"")+"</td><td class='flag "+tierCls(r)+"'>"+esc(tierText(r))+"</td><td class='small'>"+esc(r.date)+"</td></tr>").join("")+"</table>";
     const byName={}; srows.forEach(r=>{ (byName[r.name]=byName[r.name]||[]).push(r); });
     Object.keys(byName).forEach(n=>{ const ch=chartHtml(n,byName[n]); if(ch) h+="<h3>"+esc(n)+" · "+t("历史")+"</h3>"+ch; });
   }
