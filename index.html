@@ -3615,6 +3615,197 @@ function leaveDemo(){ S.demo=false; save(); view.tab="me"; render(); }
 function save(){ try{ (S.records||[]).forEach(r=>{ if(!r.owner_person_id) r.owner_person_id=r.member; if(r.entered_by_person_id===undefined) r.entered_by_person_id=r.seedRec?"":(S.meId||""); }); }catch(e){} save0(); }
 
 
+
+// ================= v2.5.1_MUSE：前页改版（六个主页面 + 如何使用首页 + 注册/登录 + 演示页） =================
+try{ const ADD4={"en": {"先看看演示": "See the demo first", "如何使用": "How to use", "演示（示范）": "Demo (example)", "下面是两位示范患者的示例数据。": "Below is sample data for two example patients.", "您自己的家人加入后，他们的健康页也会像这样显示。": "When your own family members join, their health pages will look like this too.", "我的故事": "My story", "家庭": "Family", "我是谁": "Who am I", "更新常用指标": "Update usual measurements", "打开人生故事": "Open Life Story", "故事和健康是同一位家人的两个侧面：一次注册，两个地方都能用。": "Stories and health are two sides of the same family member: register once and use both.", "您现在的选择是：": "Your current choice is:", "名": "First name", "姓": "Last name", "国家 / 地区": "Country / region", "中国": "China", "美国 / 加拿大": "USA / Canada", "香港": "Hong Kong", "台湾": "Taiwan", "印度": "India", "英国": "United Kingdom", "请填正确的手机号。": "Please enter a valid phone number.", "演示": "Demo", "手机号": "Phone number", "密码": "Password"}, "es": {"先看看演示": "Ver primero la demostración", "如何使用": "Cómo usarlo", "演示（示范）": "Demostración (ejemplo)", "下面是两位示范患者的示例数据。": "A continuación se muestran datos de ejemplo de dos pacientes de demostración.", "您自己的家人加入后，他们的健康页也会像这样显示。": "Cuando sus familiares se unan, sus páginas de salud también se verán así.", "我的故事": "Mi historia", "家庭": "Familia", "我是谁": "Quién soy", "更新常用指标": "Actualizar mediciones habituales", "打开人生故事": "Abrir Historia de Vida", "故事和健康是同一位家人的两个侧面：一次注册，两个地方都能用。": "Las historias y la salud son dos caras del mismo familiar: regístrese una vez y use ambas.", "您现在的选择是：": "Su elección actual es:", "名": "Nombre", "姓": "Apellido", "国家 / 地区": "País / región", "中国": "China", "美国 / 加拿大": "Estados Unidos / Canadá", "香港": "Hong Kong", "台湾": "Taiwán", "印度": "India", "英国": "Reino Unido", "请填正确的手机号。": "Ingrese un número de teléfono válido.", "演示": "Demostración", "手机号": "Número de teléfono", "密码": "Contraseña"}, "hi": {"先看看演示": "पहले डेमो देखें", "如何使用": "कैसे उपयोग करें", "演示（示范）": "डेमो (उदाहरण)", "下面是两位示范患者的示例数据。": "नीचे दो उदाहरण मरीज़ों के नमूना आँकड़े हैं।", "您自己的家人加入后，他们的健康页也会像这样显示。": "जब आपके अपने परिवार के सदस्य जुड़ेंगे, तो उनके स्वास्थ्य पृष्ठ भी ऐसे ही दिखेंगे।", "我的故事": "मेरी कहानी", "家庭": "परिवार", "我是谁": "मैं कौन हूँ", "更新常用指标": "आम माप अपडेट करें", "打开人生故事": "जीवन कहानी खोलें", "故事和健康是同一位家人的两个侧面：一次注册，两个地方都能用。": "कहानियाँ और स्वास्थ्य एक ही परिवार सदस्य के दो पहलू हैं: एक बार पंजीकरण करें और दोनों का उपयोग करें।", "您现在的选择是：": "आपकी वर्तमान पसंद है:", "名": "पहला नाम", "姓": "उपनाम", "国家 / 地区": "देश / क्षेत्र", "中国": "चीन", "美国 / 加拿大": "अमेरिका / कनाडा", "香港": "हांगकांग", "台湾": "ताइवान", "印度": "भारत", "英国": "ब्रिटेन", "请填正确的手机号。": "कृपया सही फ़ोन नंबर डालें।", "演示": "डेमो", "手机号": "फ़ोन नंबर", "密码": "पासवर्ड"}}; Object.keys(ADD4).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD4[l]); }); }catch(e){}
+// ---------- 注册 / 登录（Life Story 同样字段；只存在本机 jiamai-account-v1） ----------
+const ACCT_KEY="jiamai-account-v1";
+let ACCT=null; try{ ACCT=JSON.parse(localStorage.getItem(ACCT_KEY))||null; }catch(e){ ACCT=null; }
+let authMode251=ACCT?"login":"reg";
+let regChoice251=null;
+let regCC251="+86";
+const COUNTRIES251=[["+86","中国"],["+1","美国 / 加拿大"],["+852","香港"],["+886","台湾"],["+91","印度"],["+44","英国"]];
+function fullNameOf251(first,last){
+  const f=String(first||"").trim(), l=String(last||"").trim();
+  if(!f) return l; if(!l) return f;
+  if(/[\u4e00-\u9fff]/.test(f)&&/[\u4e00-\u9fff]/.test(l)) return l+f;
+  return f+" "+l;
+}
+function acctFullName(){ if(!ACCT) return ""; if(ACCT.first||ACCT.last) return fullNameOf251(ACCT.first,ACCT.last); return ACCT.name||""; }
+function saveAcct251(){ try{ localStorage.setItem(ACCT_KEY,JSON.stringify(ACCT)); }catch(e){} }
+function countryOptions251(sel){ return COUNTRIES251.map(c=>'<option value="'+esc(c[0])+'"'+(sel===c[0]?" selected":"")+">"+esc(t(c[1]))+" "+esc(c[0])+"</option>").join(""); }
+function setRegCC251(v){ regCC251=v; }
+function switchAuth251(m){ authMode251=m; render(); }
+function pickRegMode251(m){ regChoice251=m; const box=$("#regmodes"); if(box) box.innerHTML=modeBtns(regChoice251,"pickRegMode251"); }
+function fieldVal251(id){ const el=$(id); return el? String(el.value||"") : ""; }
+function accountHtml(){
+  let h='<div class="card"><h2>'+t("注册 / 登录")+"</h2>";
+  if(ACCT&&ACCT.signedIn){
+    h+='<p style="font-size:21px"><b>'+esc(welcomeText(acctFullName()))+"</b></p>"
+      +'<p class="small">'+t("您的选择（可以改）")+'</p><div>'+modeBtns(S.mode,"pickMode")+"</div>"
+      +'<p><button class="ghost" onclick="signOut251()">'+t("退出")+'</button> <button class="ghost" onclick="openPrivacy()">'+t("隐私与同意说明")+"</button></p>"
+      +'<p class="small">'+t("测试版：账号只保存在这台设备上")+"</p></div>";
+    return h;
+  }
+  h+='<div><button class="'+(authMode251==="reg"?"":"soft")+'" onclick="switchAuth251(\'reg\')">'+t("注册")+'</button>'
+    +'<button class="'+(authMode251==="login"?"":"soft")+'" onclick="switchAuth251(\'login\')">'+t("登录")+"</button></div>";
+  if(authMode251==="reg"){
+    if(regChoice251===null) regChoice251=S.mode;
+    h+='<div class="fblock"><label>'+t("名")+'</label><input id="ac-first" autocomplete="given-name"></div>'
+      +'<div class="fblock"><label>'+t("姓")+'</label><input id="ac-last" autocomplete="family-name"></div>'
+      +'<div class="fblock"><label>'+t("国家 / 地区")+'</label><select id="ac-cc" onchange="setRegCC251(this.value)">'+countryOptions251(regCC251)+"</select></div>"
+      +'<div class="fblock"><label>'+t("手机号")+'</label><input id="ac-phone" inputmode="tel" autocomplete="tel"></div>'
+      +'<div class="fblock"><label>'+t("密码")+'</label><input id="ac-pass" type="password" autocomplete="new-password"></div>'
+      +'<p class="small">'+t("您的选择（可以改）")+'</p><div id="regmodes">'+modeBtns(regChoice251,"pickRegMode251")+"</div>"
+      +'<p><button class="bigbtn" onclick="doRegister()">'+t("注册")+"</button></p>";
+  }else{
+    h+='<label>'+t("手机号")+'</label><input id="ac-phone" inputmode="tel" autocomplete="tel">'
+      +'<label>'+t("密码")+'</label><input id="ac-pass" type="password" autocomplete="current-password">'
+      +'<p><button class="bigbtn" onclick="doLogin251()">'+t("登录")+"</button></p>";
+  }
+  h+='<p class="small">'+t("测试版：账号只保存在这台设备上")+"</p></div>";
+  return h;
+}
+function doRegister(){
+  const first=fieldVal251("#ac-first").trim(), last=fieldVal251("#ac-last").trim(), phone=fieldVal251("#ac-phone").trim(), pass=fieldVal251("#ac-pass");
+  if(!first||!last||!phone||!pass){ xqSay(t("请先填名字、姓氏、手机号和密码。")); return; }
+  if(phone.replace(/\D/g,"").length<5){ xqSay(t("请填正确的手机号。")); return; }
+  const ccEl=$("#ac-cc"); if(ccEl&&ccEl.value) regCC251=ccEl.value;
+  ACCT={first:first,last:last,name:fullNameOf251(first,last),cc:regCC251,phone:phone,pass:pass,mode:regChoice251||S.mode,signedIn:true};
+  S.mode=ACCT.mode; saveAcct251(); save(); render();
+}
+function doLogin251(){
+  const phone=fieldVal251("#ac-phone").trim(), pass=fieldVal251("#ac-pass");
+  if(!phone||!pass){ xqSay(t("请先填手机号和密码。")); return; }
+  if(ACCT&&ACCT.phone===phone&&ACCT.pass===pass){ ACCT.signedIn=true; saveAcct251(); if(ACCT.mode){ S.mode=ACCT.mode; save(); } render(); }
+  else xqSay(t("手机号或密码不对，或还没有注册。"));
+}
+function signOut251(){ if(ACCT){ ACCT.signedIn=false; saveAcct251(); authMode251="login"; } render(); }
+// ---------- 六个主页面：首页 / 演示 / 我的健康 / 我的故事 / 家庭 / 上传记录 ----------
+const NAV6=[["home","首页","home"],["demo","演示","users"],["myhealth","我的健康","heart"],["mystory","我的故事","pen"],["family","家庭","tree"],["upload","上传记录","file"]];
+function activeNav(){
+  const v=view.tab;
+  if(v==="person") return view.personFrom251||(view.person===S.meId?"myhealth":"family");
+  if(v==="freq") return "upload";
+  if(v==="settings") return "";
+  if(v==="dash"||v==="tree"||v==="archive"||v==="setup") return "family";
+  if(v==="entry") return "upload";
+  if(v==="me") return "myhealth";
+  return v;
+}
+function navRender(){
+  let nav=$("#bottomnav"); if(!nav){ nav=document.createElement("nav"); nav.id="bottomnav"; document.body.appendChild(nav); }
+  nav.setAttribute("aria-label",t("主要页面"));
+  const act=activeNav();
+  nav.innerHTML='<div class="inner">'+NAV6.map(x=>'<button type="button" data-nav="'+x[0]+'" class="'+(act===x[0]?"on":"")+'"'+(act===x[0]?' aria-current="page"':"")+' onclick="go(\''+x[0]+'\')">'+icon(x[2],30)+"<span>"+esc(t(x[1]))+"</span></button>").join("")+"</div>";
+  const app=$("#app"); const nh=nav.offsetHeight||74; if(app) app.style.paddingBottom=(nh+96)+"px";
+  document.documentElement.style.setProperty("--nav",nh+"px");
+  const tbh=($("#topbar")||{}).offsetHeight||60; document.documentElement.style.setProperty("--tb",tbh+"px");
+  fabRender();
+}
+function go(tab){
+  const map={dash:"family",tree:"family",archive:"family",setup:"family",entry:"upload",me:"myhealth"};
+  view.tab=map[tab]||tab;
+  render();
+}
+function openPerson(id){
+  const from=view.tab;
+  view.tab="person"; view.person=id; view.sysTab=null;
+  view.personFrom251=(from==="demo"||from==="myhealth"||from==="family")?from:"family";
+  render();
+}
+function enterDemo(){ S.demo=true; save(); view.tab="demo"; render(); }
+function leaveDemo(){ S.demo=false; save(); view.tab="home"; render(); }
+// ---------- 首页：如何使用在最前面，然后注册卡，最后是悄悄的演示入口 ----------
+function homeHtml(){
+  return '<div class="card"><h2>'+t("如何使用")+'</h2><h3>'+t("它怎么工作")+'</h3><ol style="margin:6px 0 6px 22px;padding:0">'
+  +"<li>"+t("建立我的家——把家人放在家谱上；")+"</li>"
+  +"<li>"+t("各人上传自己的记录——Excel、PDF、截图、照片、手工录入都可以，截图最方便；")+"</li>"
+  +"<li>"+t("一名家人核对——看不清的标「无法识别」、请重拍，绝不猜数字；")+"</li>"
+  +"<li>"+t("全家看一棵树——每个人的最新情况和变化线都在树上；")+"</li>"
+  +"<li>"+t("到时提醒——复查日期、拿药日期记在树上，到期提醒全家。")+"</li></ol></div>"
+  +'<div class="card"><h2>'+t("为什么需要家脉")+'</h2><div class="grid three">'
+  +"<div><h3>"+t("报告散着")+"</h3><p>"+t("报告散在各家医院，家人要自己保管一堆纸，医生看病时很难快速看全。")+"</p></div>"
+  +"<div><h3>"+t("看不到变化")+"</h3><p>"+t("医院应用能看单张报告，看不到历史、看不到变化，也没有汇总。单个数字不如长期趋势。")+"</p></div>"
+  +"<div><h3>"+t("没人提醒")+"</h3><p>"+t("药快吃完了、下次复查到了，全靠家人记。")+"</p></div></div>"
+  +"<p><b>"+t("把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒")+"</b></p></div>"
+  +accountHtml()
+  +'<p style="text-align:center"><button class="ghost" onclick="go(\'demo\')">'+t("先看看演示")+"</button></p>";
+}
+// ---------- 演示页：两位示范患者 ----------
+function demoHtml(){
+  const demo=S.members.filter(m=>m.id==="p1"||m.id==="p2");
+  const list=demo.length?demo:S.members.filter(m=>m.joined).slice(0,2);
+  return '<div class="card"><h2>'+t("演示（示范）")+'</h2><p>'+t("下面是两位示范患者的示例数据。")+" "+t("您自己的家人加入后，他们的健康页也会像这样显示。")+"</p></div>"
+  +list.map(personCard).join("");
+}
+// ---------- 我的健康：选我是谁 + 本人健康页 + 更新常用指标 ----------
+let myMember251=null;
+function setMyMember251(id){ if(!member(id)) return; myMember251=id; view.sysTab=null; render(); }
+function myHealthHtml(){
+  const ppl=S.members.filter(m=>m.joined);
+  let mid=null;
+  if(myMember251&&member(myMember251)&&member(myMember251).joined) mid=myMember251;
+  else if(S.meId&&member(S.meId)&&member(S.meId).joined) mid=S.meId;
+  else if(ppl.length) mid=ppl[0].id;
+  let h='<div class="card"><h2>'+t("我的健康")+'</h2><p class="small">'+t("我是谁")+"</p><p>"
+    +ppl.map(m=>'<button class="'+(mid===m.id?"":"soft")+'" onclick="setMyMember251(\''+m.id+'\')">'+esc(m.label)+"</button>").join("")+"</p>"
+    +(mid?'<p><button class="bigbtn" onclick="openFreq(\''+mid+'\')">'+t("更新常用指标")+"</button></p>":"")
+    +"</div>";
+  if(mid) h+=personHtml(mid);
+  return h;
+}
+// ---------- 我的故事：说明 + 现在的选择 + 去人生故事 ----------
+function mystoryHtml(){
+  const modeName={"health":t("只用健康树"),"story":t("只用家庭故事"),"both":t("两者都用")}[S.mode]||"";
+  return '<div class="card"><h2>'+t("我的故事")+"</h2>"
+  +"<p>"+t("故事和健康是同一位家人的两个侧面：一次注册，两个地方都能用。")+"</p>"
+  +"<p>"+t("您现在的选择是：")+"<b>"+esc(modeName)+'</b></p><div>'+modeBtns(S.mode,"pickMode")+"</div>"
+  +'<p><a href="'+STORY_URL+prefQuery()+'" target="_blank" rel="noopener"><button class="bigbtn">'+t("打开人生故事")+"</button></a></p></div>";
+}
+// ---------- 家庭：总览 + 家谱树 + 档案 + 建立我的家，都在这一页里 ----------
+function famGo251(id){ const el=document.getElementById(id); if(el) el.scrollIntoView(); }
+function familyViewHtml(){
+  let h='<nav class="tabs fam-sub">'+[["fam-dash","健康总览"],["fam-tree","家庭树"],["fam-archive","档案"],["fam-setup","建立我的家"]].map(x=>'<button type="button" onclick="famGo251(\''+x[0]+'\')">'+esc(t(x[1]))+"</button>").join("")+"</nav>";
+  h+='<div id="fam-dash">'+familyHtml()+"</div>";
+  h+='<div id="fam-tree">'+treeHtml()+"</div>";
+  h+='<div id="fam-archive">'+archiveHtml()+"</div>";
+  h+='<div id="fam-setup">'+setupHtml()+"</div>";
+  return h;
+}
+// ---------- 渲染：六页分工（上传记录 = 数据录入桌台，含核对台 desk） ----------
+function renderInner(){
+  ensureMe();
+  const legacy={dash:"family",tree:"family",archive:"family",setup:"family",entry:"upload",me:"myhealth",xq:"myhealth"};
+  if(legacy[view.tab]) view.tab=legacy[view.tab];
+  const sig=view.tab+"|"+(view.person||"")+"|"+(UP.member||"");
+  const changed=sig!==V_SIG; V_SIG=sig;
+  if(view.hiBatch&&view.tab!=="person") view.hiBatch=null;
+  renderInner0();
+  document.body.classList.toggle("big",BIG); document.body.classList.toggle("dark",DARK);
+  const app=$("#app");
+  if(view.tab==="home") app.innerHTML=homeHtml();
+  else if(view.tab==="demo") app.innerHTML=demoHtml();
+  else if(view.tab==="myhealth") app.innerHTML=myHealthHtml();
+  else if(view.tab==="mystory") app.innerHTML=mystoryHtml();
+  else if(view.tab==="family") app.innerHTML=familyViewHtml();
+  else if(view.tab==="upload") app.innerHTML=entryHtml();
+  else if(view.tab==="settings") app.innerHTML=backBtnHtml2("home")+settingsHtml();
+  if(view.tab==="person"){
+    const m=member(view.person);
+    const head=app.querySelector(".person-head");
+    if(head&&m){ head.insertAdjacentHTML("afterend",'<p style="margin:12px 0"><button type="button" class="btn-big" id="entry-btn" onclick="startEntry('+jsq(m.id)+')">'+esc(tf("＋ 给{name}录入数据",{name:m.label}))+"</button></p>"+hiCardHtml(m.id)+xqAlertInline());
+      if(m.id===S.meId) head.insertAdjacentHTML("beforebegin",'<div class="hero"><div class="in"><h2 class="ht">'+t("一家人，一起种一棵健康树")+"</h2><p>"+t("把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒")+"</p></div></div>"); }
+    if(view.person!==S.meId) app.insertAdjacentHTML("afterbegin",backBtnHtml2(view.personFrom251||"family"));
+  }
+  if(view.tab==="freq") app.insertAdjacentHTML("afterbegin",backBtnHtml2("upload"));
+  if(STATE_RESET&&!$("#reset-note")) app.insertAdjacentHTML("afterbegin",'<div class="notice" id="reset-note">'+esc(t("存储的数据无法读取，已换回示例数据。"))+"</div>");
+  topbarRender(); navRender(); updSpeakBtns();
+  if(view.tab==="person"&&view.hiBatch){ const c=$("#hi-card"); if(c) setTimeout(()=>c.scrollIntoView({block:"start"}),30); }
+  else if(changed) window.scrollTo(0,0);
+  if(changed&&V_AUTO&&voiceOn()) speakNow(xqText(),"view");
+}
+
 S=loadState(); ensureMe();
 render();
 </script>
