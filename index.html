@@ -1080,6 +1080,7 @@ const ADVICE={
 
 
 try{ const ADD={"en": {"一家人，一起种一棵健康树": "One family, one health tree", "把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒": "Every family member's health records in one tree: see changes · get a summary · get reminders", "字更大": "Bigger text", "字变小": "Smaller text", "深色": "Dark", "浅色": "Light", "需要医生管：": "Needs a doctor: ", "要防进展：": "Keep from getting worse: ", "注意生活方式：": "Watch lifestyle: ", "目前没有需要留意的系统": "No body system needs attention right now", "听一听": "Listen", "身体图": "Body diagram", "点身体上的编号或下面的一行，就能看那个系统的历史。": "Tap a number on the body or a row below to see that system's history.", "全身的情况": "Whole-body systems", "（身体上画不出位置的系统）": "(systems with no single place on the body)", "个系统暂无记录": "systems have no records yet", "高危区 · 医生管理": "High risk · doctor-managed", "二级预防": "Secondary prevention", "一级预防": "Primary prevention", "正常": "Normal", "仅记录": "Record only", "暂无记录": "No records yet", "高危": "High risk", "新": "New", "核对人调整": "Adjusted by checker", "接近切点": "Near cutoff", "血糖与代谢": "Blood sugar & metabolism", "骨骼与肌肉": "Bones & muscles"}, "es": {"一家人，一起种一棵健康树": "Una familia, un árbol de salud", "字更大": "Letra grande", "字变小": "Letra normal", "深色": "Oscuro", "浅色": "Claro", "需要医生管：": "Necesita médico: ", "要防进展：": "Evitar que empeore: ", "注意生活方式：": "Cuidar el estilo de vida: ", "目前没有需要留意的系统": "Ningún sistema necesita atención ahora", "听一听": "Escuchar", "全身的情况": "Sistemas de todo el cuerpo", "高危区 · 医生管理": "Alto riesgo · manejo médico", "二级预防": "Prevención secundaria", "一级预防": "Prevención primaria", "正常": "Normal", "暂无记录": "Sin registros", "高危": "Alto riesgo", "新": "Nuevo", "接近切点": "Cerca del límite", "血糖与代谢": "Azúcar y metabolismo", "骨骼与肌肉": "Huesos y músculos", "把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒": "Los registros de salud de toda la familia en un solo árbol: ver cambios · hacer resúmenes · avisos a tiempo", "身体图": "Figura del cuerpo", "点身体上的编号或下面的一行，就能看那个系统的历史。": "Toque un número del cuerpo o una fila de abajo para ver el historial de ese sistema.", "（身体上画不出位置的系统）": "(sistemas que no tienen un lugar en el cuerpo)", "个系统暂无记录": "sistemas todavía sin registros", "仅记录": "Solo registro", "核对人调整": "Ajustado por quien revisa"}, "hi": {"字更大": "बड़े अक्षर", "深色": "गहरा", "浅色": "हल्का", "听一听": "सुनें", "高危": "उच्च जोखिम", "正常": "सामान्य", "暂无记录": "अभी कोई रिकॉर्ड नहीं", "新": "नया", "一家人，一起种一棵健康树": "एक परिवार, एक स्वास्थ्य वृक्ष", "把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒": "पूरे परिवार के स्वास्थ्य रिकॉर्ड एक ही वृक्ष में: बदलाव देखें · सारांश पाएँ · समय पर सूचना मिले", "字变小": "छोटे अक्षर", "需要医生管：": "डॉक्टर की देखरेख चाहिए: ", "要防进展：": "बिगड़ने से रोकें: ", "注意生活方式：": "जीवनशैली पर ध्यान दें: ", "目前没有需要留意的系统": "अभी किसी तंत्र पर विशेष ध्यान देने की ज़रूरत नहीं है", "身体图": "शरीर का चित्र", "点身体上的编号或下面的一行，就能看那个系统的历史。": "शरीर पर दिए नंबर या नीचे की किसी पंक्ति को छूकर उस तंत्र का इतिहास देखें।", "全身的情况": "पूरे शरीर के तंत्र", "（身体上画不出位置的系统）": "(वे तंत्र जिनकी शरीर पर कोई एक जगह नहीं है)", "个系统暂无记录": "तंत्रों का अभी कोई रिकॉर्ड नहीं है", "一级预防": "प्राथमिक रोकथाम", "仅记录": "केवल रिकॉर्ड", "核对人调整": "जाँच करने वाले ने बदला", "血糖与代谢": "रक्त शर्करा और चयापचय", "骨骼与肌肉": "हड्डियाँ और मांसपेशियाँ"}}; Object.keys(ADD).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD[l]); }); }catch(e){}
+try{ const ADD2={"en":{"我的健康":"My Health","我是谁":"Who am I"},"es":{"我的健康":"Mi salud","我是谁":"¿Quién soy?"},"hi":{"我的健康":"मेरा स्वास्थ्य","我是谁":"मैं कौन हूँ"}}; Object.keys(ADD2).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD2[l]); }); }catch(e){}
 // ---------- 状态 ----------
 const KEY="jiamai-test-v1";
 let S;
@@ -1088,7 +1089,7 @@ try{ S=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(e){ S=seed(); }
 try{ if(!S.v2){ (S.records||[]).forEach(r=>{ if(!r.addedAt) r.seedRec=true; }); S.v2=true; save(); } }catch(e){}
 function save(){ try{ (S.records||[]).forEach(r=>{ if(!r.seedRec&&!r.addedAt) r.addedAt=Date.now(); }); }catch(e){}
  try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ /* 存储不可用（如隐私模式/内嵌浏览器限制）时也不能中断页面流程 */ } }
-let view={tab:"home",person:null,sysFilter:null,sysTab:null,freqMember:null,scrollSys:false,deskSys:0};
+let view={tab:"home",person:null,sysFilter:null,sysTab:null,freqMember:null,myMember:null,scrollSys:false,deskSys:0};
 
 // ---------- 账号（测试版，只存在本机） ----------
 const ACCT_KEY="jiamai-account-v1";
@@ -1299,13 +1300,14 @@ function render(){
   else if(view.tab==="upload") app.innerHTML=uploadHtml();
   else if(view.tab==="archive") app.innerHTML=archiveHtml();
   else if(view.tab==="setup") app.innerHTML=setupHtml();
+  else if(view.tab==="myhealth") app.innerHTML=myHealthHtml();
   else if(view.tab==="person") app.innerHTML=personHtml(view.person);
   else if(view.tab==="freq") app.innerHTML=freqHtml();
   if(view.scrollSys){ view.scrollSys=false; const el=$("#syssec"); if(el){ el.scrollIntoView(); return; } }
   window.scrollTo(0,0);
 }
 function tabsHtml(on){
-  const tt=[["home","首页","⌂"],["dash","健康总览","♡"],["tree","家庭树","⚘"],["upload","上传记录","⇪"],["archive","我的档案","▤"],["setup","建立我的家","⚙"]];
+  const tt=[["home","首页","⌂"],["dash","健康总览","♡"],["myhealth","我的健康","✚"],["tree","家庭树","⚘"],["upload","上传记录","⇪"],["archive","我的档案","▤"],["setup","建立我的家","⚙"]];
   return '<nav class="tabs">'+tt.map(x=>'<button class="'+(on===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><i aria-hidden="true">'+x[2]+'</i>'+t(x[1])+"</button>").join("")+"</nav>";
 }
 let BIG=true; try{ BIG=localStorage.getItem("jiamai-big")!=="0"; }catch(e){}
@@ -1315,6 +1317,19 @@ function toggleBig(){ BIG=!BIG; try{ localStorage.setItem("jiamai-big",BIG?"1":"
 function go(tab){ view.tab=tab; render(); }
 function openPerson(id){ view.tab="person"; view.person=id; view.sysTab=null; render(); }
 function openFreq(id){ view.tab="freq"; if(id) view.freqMember=id; render(); }
+function setMyMember(id){ view.myMember=id; view.sysTab=null; render(); }
+function myHealthHtml(){
+  const ppl=S.members.filter(m=>m.joined);
+  if(!view.myMember||!member(view.myMember)||!member(view.myMember).joined) view.myMember=ppl.length?ppl[0].id:null;
+  const mid=view.myMember;
+  let h='<div class="card"><h2>'+t("我的健康")+'</h2>'
+    +'<p class="small">'+t("我是谁")+'</p><p>'
+    +ppl.map(m=>'<button class="'+(mid===m.id?"":"soft")+'" onclick="setMyMember(\''+m.id+'\')">'+esc(m.label)+"</button>").join("")+"</p>"
+    +(mid?'<p><button class="bigbtn" onclick="openFreq(\''+mid+'\')">'+t("更新常用指标")+"</button></p>":"")
+    +"</div>";
+  if(mid) h+=personHtml(mid,"myhealth");
+  return h;
+}
 
 // ---------- 注册 / 登录卡 ----------
 function modeBtns(current,fn){
@@ -1688,7 +1703,7 @@ function addReminder(){
   S.reminders.push({id:"r"+Date.now(),member:mid,kind:$("#rem-kind").value,date:d,note:note||"—"});
   save(); view.tab="dash"; render();
 }
-function resetDemo(){ if(confirm(t("恢复成最初的演示数据？您测试时加的内容会被清掉。"))){ S=seed(); save(); view={tab:"home",person:null,sysFilter:null,sysTab:null,freqMember:null,scrollSys:false}; render(); } }
+function resetDemo(){ if(confirm(t("恢复成最初的演示数据？您测试时加的内容会被清掉。"))){ S=seed(); save(); view={tab:"home",person:null,sysFilter:null,sysTab:null,freqMember:null,myMember:null,scrollSys:false}; render(); } }
 
 // ---------- 数字孪生（身体图；只显示真实结果，不做预测） ----------
 // 预警级别 → 柔和填充色 / 描边色（与原牌子同一套级别规则 sysLevel；颜色旁边永远有级别文字）
@@ -1837,11 +1852,11 @@ function summaryText(m,rs,risk){
   return s;
 }
 
-function personHtml(id){
-  const m=member(id); if(!m) return tabsHtml("dash");
+function personHtml(id,tabOn){
+  const m=member(id); if(!m) return tabsHtml(tabOn||"dash");
   const rs=recs(id,true);
   const risk=riskOf(id);
-  let h=tabsHtml("dash")+'<div class="card"><h2>'+esc(m.label)+' <span class="small">'+esc(m.sex)+(m.age?" · "+m.age+" "+t("岁"):"")+"</span></h2>"
+  let h=tabsHtml(tabOn||"dash")+'<div class="card"><h2>'+esc(m.label)+' <span class="small">'+esc(m.sex)+(m.age?" · "+m.age+" "+t("岁"):"")+"</span></h2>"
    + (S.meds[id]?"<p>"+esc(S.meds[id])+"</p>":"")
    + S.reminders.filter(r=>r.member===id).map(r=>'<p class="small">'+t("提醒：")+esc(t(r.kind))+" · <b>"+esc(r.date)+"</b> · "+esc(r.note)+"</p>").join("")
    + "</div>";
