@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家脉 · 家庭健康树（测试版）</title>
+<style>
+:root{--pine:#1d5c46;--pine2:#2a7a5f;--bg:#f6f4ee;--card:#ffffff;--ink:#20302a;--muted:#6b7a72;--line:#ddd8cc;--amber:#b97e14;--red:#b3372c;--soft:#eef4f0;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.65}
+header.site{background:var(--pine);color:#fff;padding:22px 18px 16px;text-align:center}
+header.site h1{margin:0;font-size:34px;letter-spacing:2px}
+header.site p{margin:4px 0 0;opacity:.92;font-size:17px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(30,60,45,.06)}
+h2{font-size:24px;margin:6px 0 10px;color:var(--pine)}
+h3{font-size:21px;margin:14px 0 6px}
+.small{font-size:16px;color:var(--muted)}
+button,.btn{display:inline-block;border:none;cursor:pointer;border-radius:999px;padding:12px 22px;font-size:19px;background:var(--pine);color:#fff;margin:4px 4px 4px 0}
+button.ghost,.btn.ghost{background:#fff;color:var(--pine);border:2px solid var(--pine)}
+button.soft{background:var(--soft);color:var(--pine)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-size:19px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;width:100%;margin:4px 0 10px;background:#fff}
+label{font-size:17px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+.flag{font-weight:700}
+.f-bad{color:var(--red)}.f-warn{color:var(--amber)}.f-ok{color:var(--pine2)}
+table{width:100%;border-collapse:collapse;font-size:18px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{background:#fff;color:var(--pine);border:2px solid var(--pine)}
+.tabs button.on{background:var(--pine);color:#fff}
+.tree-gen{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.node{background:#fff;border:2px solid var(--pine2);border-radius:16px;padding:12px 16px;min-width:150px;text-align:center;cursor:pointer}
+.node.grey{border-style:dashed;border-color:#b9beb9;color:var(--muted);cursor:default}
+.node .badges{font-size:15px;color:var(--muted)}
+.level{border-radius:14px;padding:12px 14px;margin:10px 0}
+.level.high{background:#fbeae8;border:1.5px solid #d9a49e}
+.level.mid{background:#fdf3e0;border:1.5px solid #dfc493}
+.level.low{background:#eaf4ec;border:1.5px solid #a9cbb2}
+.notice{background:#fff8e6;border:1.5px solid #dfc493;border-radius:12px;padding:10px 14px;font-size:17px}
+.hidden{display:none}
+.kicker{color:var(--pine2);font-weight:700;letter-spacing:1px;font-size:16px}
+ul{margin:6px 0 6px 20px;padding:0}
+li{margin:3px 0}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:20px}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 12px;font-size:16px;margin:2px 2px 2px 0}
+</style>
+</head>
+<body>
+<header class="site">
+<h1>家脉</h1>
+<p>一家人，一棵健康树 · 名称暂定，可更换 · 测试版</p>
+</header>
+<main id="app"></main>
+<footer>家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。</footer>
+<script>
+"use strict";
+/* ============ 家脉 · 家庭健康树（测试版） ============
+   单文件测试版：所有流程可点、可存（保存在本浏览器 localStorage）。
+   演示数据 = 患者1 / 患者2 的已核对档案值。 */
+
+// ---------- 工具 ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SYSTEMS=["心血管系统","呼吸系统","消化系统","肾脏与泌尿系统","内分泌与代谢","神经与认知","骨骼肌肉系统","血液系统","眼与耳鼻喉","口腔","皮肤","心理与情绪","营养","睡眠","风湿免疫","妇科与生殖","肿瘤","感染","疼痛"];
+const DIMS=["体检生化","身体成分","心理测评","体能测试","生活方式"];
+const WAYS=["截图","照片","Excel","PDF","手工录入"];
+
+// ---------- 演示种子数据 ----------
+function seed(){
+  const R=(member,dim,system,name,value,unit,ref,flag,date)=>({member,dim,system,name,value,unit,ref,flag,date,source:"PDF",by:"家人",checked:true});
+  const members=[
+    {id:"p1",label:"患者1",sex:"男",age:88,gen:1,joined:true},
+    {id:"p2",label:"患者2",sex:"女",age:89,gen:1,joined:true},
+    {id:"c1",label:"孩子甲",sex:"",age:null,gen:2,joined:false},
+    {id:"c2",label:"孩子乙",sex:"",age:null,gen:2,joined:false}
+  ];
+  const records=[
+    R("p1","体检生化","营养","全血铜","922.3","μg/L","186.3–1554.5","正常","2026-04-14"),
+    R("p1","体检生化","营养","全血锌","5.3","mg/L","3.9–7.4","正常","2026-04-14"),
+    R("p1","体检生化","骨骼肌肉系统","全血钙","57.0","mg/L","44.3–56.6","略高","2026-04-14"),
+    R("p1","体检生化","营养","全血镁","37.1","mg/L","33.1–50.5","正常","2026-04-14"),
+    R("p1","体检生化","血液系统","全血铁","462.2","mg/L","464.9–683.2","略低","2026-04-14"),
+    R("p1","体检生化","营养","全血铅","22.3","μg/L","0–100","正常","2026-04-14"),
+    R("p1","体检生化","营养","全血锰","13.3","μg/L","4.0–21.5","正常","2026-04-14"),
+    R("p1","体检生化","心血管系统","维生素B12","965","pg/mL","187–883","高","2026-04-14"),
+    R("p1","体检生化","营养","叶酸","13.7","ng/mL","3.10–20.50","正常","2026-04-14"),
+    R("p1","体检生化","血液系统","铁蛋白","58.43","ng/mL","28.14–394.12","正常","2026-04-14"),
+    R("p1","体检生化","骨骼肌肉系统","25-羟维生素D","33.3","ng/mL","≥32 正常","正常下缘","2026-04-14"),
+    R("p1","体检生化","心血管系统","同型半胱氨酸","14.9","μmol/L","6–29","接近上限","2026-04-14"),
+    R("p1","体检生化","骨骼肌肉系统","骨密度 T值","−5.5","","","骨质疏松（显著异常）","2026-04-28"),
+    R("p1","体检生化","骨骼肌肉系统","骨密度 Z值","−3.9","","","—","2026-04-28"),
+    R("p2","体检生化","营养","总25-羟维生素D","23.90","ng/mL","30–100 充足","不足","2026-05"),
+    R("p2","体检生化","营养","维生素A","351.5","ng/mL","","正常","2026-05"),
+    R("p2","体检生化","营养","维生素E","15.84","μg/mL","","正常","2026-05"),
+    R("p2","体检生化","营养","维生素K","1.46","ng/mL","","正常","2026-05"),
+    R("p2","体检生化","营养","水溶性维生素（B1/B2/B3/B5/B6/B7/B9/C）","全部"," ","","正常","2026-05"),
+    R("p2","体检生化","营养","全血锌","8.6","mg/L","4.6–7.8","偏高","2026-05"),
+    R("p2","体检生化","营养","全血铜","986.0","μg/L","","正常","2026-05"),
+    R("p2","体检生化","营养","全血钙","58.5","mg/L","","正常","2026-05"),
+    R("p2","体检生化","营养","全血镁","43.6","mg/L","","正常","2026-05"),
+    R("p2","体检生化","营养","全血铁","538.9","mg/L","","正常","2026-05"),
+    R("p2","体检生化","营养","全血铅","19.2","μg/L","","正常","2026-05"),
+    R("p2","身体成分","骨骼肌肉系统","身高","152","cm","","—","2026-05-12"),
+    R("p2","身体成分","骨骼肌肉系统","体重","47.0","kg","","—","2026-05-12"),
+    R("p2","身体成分","骨骼肌肉系统","BMI","20.3","","","","2026-05-12"),
+    R("p2","身体成分","骨骼肌肉系统","体脂率","28.9","%","","—","2026-05-12"),
+    R("p2","身体成分","骨骼肌肉系统","身体总水分","24.3","L","24.8–30.3","偏低","2026-05-12"),
+    R("p2","身体成分","骨骼肌肉系统","蛋白质","6.4","kg","6.7–8.1","偏低","2026-05-12"),
+    R("p2","身体成分","骨骼肌肉系统","骨骼肌","17.4","kg","","偏低","2026-05-12"),
+    R("p2","体检生化","心血管系统","射血分数 EF","63","%","","—","2026-05-07"),
+    R("p2","体检生化","心血管系统","左房","增大","","","左房增大","2026-05-07"),
+    R("p2","体检生化","心血管系统","三尖瓣反流","中-大量","","","中-大量反流","2026-05-07"),
+    R("p2","体检生化","心血管系统","起搏器","已安装","","","装有起搏器","2026-05-07"),
+    R("p2","体检生化","心血管系统","房颤/房扑占时比","100","%","","房颤/房扑 100%","2026-05-08"),
+    R("p2","体检生化","心血管系统","平均心率","92","次/分","","—","2026-05-08"),
+    R("p2","体检生化","心血管系统","心搏总数","125,989","次","","—","2026-05-08")
+  ];
+  return {
+    mode:"both",
+    members, records,
+    batches:[{id:"b0",member:"p1",way:"PDF",date:"2026-04-14",by:"家人",status:"已核对"}],
+    reminders:[
+      {id:"r1",member:"p1",kind:"复查",date:"2026-12-15",note:"到医院复查（6 个月复评）"},
+      {id:"r2",member:"p1",kind:"拿药",date:"2026-12-20",note:"早上的药将用完，请提前拿药"},
+      {id:"r3",member:"p2",kind:"复查",date:"2027-05",note:"下一次全面体检"},
+      {id:"r4",member:"p2",kind:"拿药",date:"2026-12-25",note:"常用药将用完，请提前拿药"}
+    ],
+    archives:{
+      p1:["4月营养体检报告（文字版）+ 原件照片 7 张","五维健康长期追踪记录表","干预方案 5 份","训练照片"],
+      p2:["生活方式医学健康管理评估报告（2026-05）","2026年5月体检报告（两份整理版）","心电图报告 2 份","24小时数据图"]
+    },
+    missing:{
+      p1:["血压、血糖的连续记录","用药清单已收到（微信截图，已核对）"],
+      p2:["血压记录","用药清单","骨密度检查"]
+    },
+    meds:{p1:"用药 8 种（早上 6 种 / 晚上 1 种 / 一天 3 次 1 种）",p2:"用药清单待补"}
+  };
+}
+// 风险分层（示例，由医疗团队确认）
+const RISK={
+  p1:[
+    {level:"high",text:"骨密度 T −5.5 骨质疏松（显著异常）"},
+    {level:"mid",text:"维生素B12 965 偏高"},
+    {level:"mid",text:"全血铁 462.2 略低"},
+    {level:"mid",text:"全血钙 57.0 略高"},
+    {level:"mid",text:"同型半胱氨酸 14.9 接近上限"},
+    {level:"low",text:"25-羟维生素D 33.3 正常下缘"}
+  ],
+  p2:[
+    {level:"high",text:"房颤/房扑占时比 100%"},
+    {level:"high",text:"三尖瓣中-大量反流"},
+    {level:"high",text:"装有起搏器"},
+    {level:"mid",text:"全血锌 8.6 偏高"},
+    {level:"mid",text:"左房增大"},
+    {level:"low",text:"维生素D 23.9 不足"},
+    {level:"low",text:"骨骼肌 17.4 偏低"},
+    {level:"low",text:"蛋白质 6.4 偏低"},
+    {level:"low",text:"身体总水分 24.3 偏低"}
+  ]
+};
+const LEVELS={
+  high:{name:"高危区 · 医生管理",desc:"必须有医生管。",services:["医生咨询","陪诊服务","复查安排"]},
+  mid:{name:"二级预防 · 医疗 + 生活方式",desc:"已有疾病或明显异常，防进展、防事件：医疗随访 + 生活方式。",services:["健康管理师跟进","定期复查提醒","营养师指导"]},
+  low:{name:"一级预防 · 生活方式为主",desc:"尚无疾病，以生活方式管理把风险降下来。",services:["生活方式课程","营养指导","运动指导","家庭照护指导"]}
+};
+const ADVICE={
+  "25-羟维生素D":"多晒太阳、饮食补充，按时复查。",
+  "总25-羟维生素D":"多晒太阳、饮食补充，按时复查。",
+  "骨骼肌":"蛋白质吃够，加上力量练习。",
+  "蛋白质":"每餐有蛋、奶、豆、鱼或肉。",
+  "身体总水分":"少量多次喝水。"
+};
+
+// ---------- 状态 ----------
+const KEY="jiamai-test-v1";
+let S;
+try{ S=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(e){ S=seed(); }
+function save(){ localStorage.setItem(KEY,JSON.stringify(S)); }
+let view={tab:"home",person:null,sysFilter:null};
+
+function member(id){ return S.members.find(m=>m.id===id); }
+function flagCls(f){ if(!f) return ""; if(/显著异常|房颤|反流|起搏器|增大/.test(f)) return "f-bad"; if(/正常|—/.test(f)) return "f-ok"; return "f-warn"; }
+function recs(id,checkedOnly){ return S.records.filter(r=>r.member===id&&(!checkedOnly||r.checked)); }
+
+// ---------- 渲染 ----------
+function render(){
+  const app=$("#app");
+  if(view.tab==="home") app.innerHTML=homeHtml();
+  else if(view.tab==="dash") app.innerHTML=dashHtml();
+  else if(view.tab==="tree") app.innerHTML=treeHtml();
+  else if(view.tab==="upload") app.innerHTML=uploadHtml();
+  else if(view.tab==="archive") app.innerHTML=archiveHtml();
+  else if(view.tab==="setup") app.innerHTML=setupHtml();
+  else if(view.tab==="person") app.innerHTML=personHtml(view.person);
+  window.scrollTo(0,0);
+}
+function tabsHtml(on){
+  const t=[["home","首页"],["dash","健康总览"],["tree","家庭树"],["upload","上传记录"],["archive","我的档案"],["setup","建立我的家"]];
+  return '<div class="tabs">'+t.map(x=>'<button class="'+(on===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')">'+x[1]+"</button>").join("")+"</div>";
+}
+function go(tab){ view.tab=tab; render(); }
+function openPerson(id){ view.tab="person"; view.person=id; render(); }
+
+function personCard(m){
+  const rs=recs(m.id,true);
+  const flags=rs.filter(r=>r.flag&&!/^正常$|^—$/.test(r.flag)).slice(0,4);
+  const rem=S.reminders.filter(r=>r.member===m.id)[0];
+  return '<div class="card"><h3>'+esc(m.label)+' <span class="small">'+esc(m.sex)+(m.age?" · "+m.age+" 岁":"")+'</span> <span class="pill">示例</span></h3>'
+    +(flags.length?("<p>"+flags.map(r=>esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+'</b> <span class="flag '+flagCls(r.flag)+'">'+esc(r.flag)+"</span>").join("；")+"</p>"):"")
+    +(S.meds[m.id]?'<p class="small">'+esc(S.meds[m.id])+"</p>":"")
+    +(rem?'<p class="small">提醒：'+esc(rem.kind)+" · "+esc(rem.date)+" · "+esc(rem.note)+"</p>":"")
+    +'<button onclick="openPerson(\''+m.id+'\')">看'+esc(m.label)+'的健康页</button></div>';
+}
+function homeHtml(){
+  const ppl=S.members.filter(m=>m.joined);
+  return '<div class="card" style="text-align:center"><div class="kicker">把全家人的健康记录，收进一棵树里</div>'
+  +'<h2>一家人，一棵健康树</h2>'
+  +'<p>家人的健康记录散在各家医院、躺在纸袋里。家脉把它们收进一棵树：<b>看变化 · 做汇总 · 到时提醒</b>。</p></div>'
+  +'<div class="card"><h2>为什么需要家脉</h2><div class="grid three">'
+  +'<div><h3>报告散着</h3><p>报告散在各家医院，家人要自己保管一堆纸，医生看病时很难快速看全。</p></div>'
+  +'<div><h3>看不到变化</h3><p>医院应用能看单张报告，看不到历史、看不到变化，也没有汇总。单个数字不如长期趋势。</p></div>'
+  +'<div><h3>没人提醒</h3><p>药快吃完了、下次复查到了，全靠家人记。</p></div></div></div>'
+  +'<div class="card"><h2>它怎么工作</h2><ol style="margin:6px 0 6px 22px;padding:0">'
+  +'<li>注册一次，建立我的家——健康树和故事树用同一个注册、同一棵家庭树；选只用健康树 / 只用家庭故事 / 两者都用，把家人放上树；</li>'
+  +'<li>各人上传自己的记录——Excel、PDF、截图、照片、手工录入都可以，截图最方便；</li>'
+  +'<li>一名家人核对——看不清的标「无法识别」、请重拍，绝不猜数字；</li>'
+  +'<li>全家看一棵树——每个人的最新情况和变化线都在树上；</li>'
+  +'<li>到时提醒——复查日期、拿药日期记在树上，到期提醒全家。</li></ol></div>'
+  +'<div class="card"><h2>先看看是什么样（演示示例）</h2>'+ppl.map(personCard).join("")+'</div>'
+  +'<div class="card"><h2>从这里开始</h2><div class="grid three">'
+  +'<div><h3>只用健康树</h3><p>记录、变化、提醒——把全家健康管起来。</p><button onclick="chooseMode(\'health\')">选这个</button></div>'
+  +'<div><h3>只用家庭故事</h3><p>把家人的故事写下来，留给子孙。</p><button class="soft" onclick="chooseMode(\'story\')">选这个</button></div>'
+  +'<div><h3>两者都用</h3><p>故事和健康，在同一棵树上。</p><button class="soft" onclick="chooseMode(\'both\')">选这个</button></div>'
+  +'</div><p class="small">现在的选择：<b>'+({health:"只用健康树",story:"只用家庭故事",both:"两者都用"})[S.mode]+'</b>（在「建立我的家」里可以改）</p></div>'
+  +tabsHtml("home");
+}
+function chooseMode(m){ S.mode=m; save(); view.tab="setup"; render(); }
+
+function dashHtml(){
+  const ppl=S.members.filter(m=>m.joined);
+  return tabsHtml("dash")+'<div class="card"><h2>健康总览</h2><p class="small">点一个人的名字，看他的完整健康页。</p>'
+  + ppl.map(m=>{ const rs=recs(m.id,true); const bad=rs.filter(r=>r.flag&&!/^正常$|^—$/.test(r.flag)).length;
+    return '<p><button class="soft" onclick="openPerson(\''+m.id+'\')">'+esc(m.label)+'</button> 已核对记录 '+rs.length+' 条 · 需要留意的 '+bad+' 项</p>'; }).join("")
+  +'</div><div class="card"><h2>提醒</h2>'
+  + S.reminders.map(r=>'<p>'+esc(member(r.member).label)+" · "+esc(r.kind)+" · <b>"+esc(r.date)+"</b> · "+esc(r.note)+"</p>").join("")
+  +'</div>';
+}
+
+function treeHtml(){
+  const gens=[1,2];
+  let h=tabsHtml("tree")+'<div class="card"><h2>家庭树</h2><p class="small">点一个人的名字，看他的健康页。灰色的是还没有加入的家人。</p>';
+  gens.forEach(g=>{
+    h+='<div class="tree-gen">'+S.members.filter(m=>m.gen===g).map(m=>
+      m.joined
+      ? '<div class="node" onclick="openPerson(\''+m.id+'\')"><b>'+esc(m.label)+'</b><br><span class="badges">📖 故事 · 🌿 健康 '+recs(m.id,true).length+' 条</span></div>'
+      : '<div class="node grey"><b>'+esc(m.label)+'</b><br><span class="badges">尚未加入</span><br><button class="soft" onclick="invite(\''+m.id+'\')">邀请加入</button></div>'
+    ).join("")+"</div>";
+  });
+  h+='<p class="small">家族疾病：以后逐步显示。</p></div>';
+  // 全家系统总览
+  h+='<div class="card"><h2>全家系统总览</h2><p class="small">选一个系统，看全家谁在这个系统有记录。</p><div>'
+   + SYSTEMS.map(s=>'<button class="soft" onclick="sysPick(\''+s+'\')">'+s+"</button>").join("")+"</div>";
+  if(view.sysFilter){
+    const rows=S.members.filter(m=>m.joined).map(m=>({m,rs:recs(m.id,true).filter(r=>r.system===view.sysFilter)})).filter(x=>x.rs.length);
+    h+='<h3>'+esc(view.sysFilter)+'</h3>'+(rows.length?rows.map(x=>'<p><b>'+esc(x.m.label)+'</b>：'+x.rs.map(r=>esc(r.name)+" "+esc(r.value)+esc(r.unit)).join("；")+"</p>").join(""):'<p class="small">这个系统暂时还没有记录。</p>');
+  }
+  h+="</div>";
+  return h;
+}
+function sysPick(s){ view.sysFilter=s; render(); }
+function invite(id){ alert("测试版：邀请链接会发给这位家人（演示）。"); }
+
+function uploadHtml(){
+  const ppl=S.members.filter(m=>m.joined);
+  let h=tabsHtml("upload")+'<div class="card"><h2>上传记录</h2><p class="small">先选人，再选方式，把数值填进来。提交后先是「待核对」，核对通过才进正式记录。看不清的数值填「无法识别」。</p>'
+  +'<label>给谁上传</label><select id="up-member">'+ppl.map(m=>'<option value="'+m.id+'">'+esc(m.label)+"</option>").join("")+"</select>"
+  +'<label>方式</label><select id="up-way">'+WAYS.map(w=>"<option>"+w+"</option>").join("")+"</select>"
+  +'<label>录入人</label><input id="up-by" value="家人">'
+  +'<div id="up-lines"></div>'
+  +'<button class="soft" onclick="addLine()">＋ 加一行</button> '
+  +'<button onclick="submitBatch()">提交（待核对）</button></div>';
+  const pend=S.batches.filter(b=>b.status==="待核对");
+  h+='<div class="card"><h2>待核对</h2>'+(pend.length?pend.map(b=>{
+      const lines=S.records.filter(r=>r.batch===b.id);
+      const bad=lines.some(r=>r.flag==="无法识别"||r.value==="无法识别");
+      return '<p><b>'+esc(member(b.member).label)+'</b> · '+esc(b.way)+" · "+esc(b.date)+" · 录入："+esc(b.by)+"<br>"
+        +lines.map(r=>esc(r.name)+"："+esc(r.value)+esc(r.unit)+(r.flag==="无法识别"?' <span class="flag f-bad">无法识别</span>':"")).join("；")
+        +'<br><button '+(bad?"disabled":"")+' onclick="approveBatch(\''+b.id+'\')">核对通过</button>'+(bad?' <span class="small">有「无法识别」的数值，请先改好再核对。</span>':"")
+        +' <button class="ghost" onclick="fixBatch(\''+b.id+'\')">改数值</button></p>';
+    }).join(""):'<p class="small">现在没有待核对的记录。</p>')+"</div>";
+  const done=S.batches.filter(b=>b.status==="已核对");
+  h+='<div class="card"><h2>已核对的批次</h2>'+done.map(b=>'<p>'+esc(member(b.member).label)+" · "+esc(b.way)+" · "+esc(b.date)+" · 录入："+esc(b.by)+"</p>").join("")+"</div>";
+  setTimeout(addLine,0);
+  return h;
+}
+function lineRow(){
+  return '<div class="grid two" style="gap:6px"><div><label>指标名</label><input class="ln-name" placeholder="如：空腹血糖"></div>'
+  +'<div><label>数值（看不清填：无法识别）</label><input class="ln-value" placeholder="如：6.8"></div>'
+  +'<div><label>单位</label><input class="ln-unit" placeholder="如：mmol/L"></div>'
+  +'<div><label>属于哪个系统</label><select class="ln-sys">'+SYSTEMS.map(s=>"<option>"+s+"</option>").join("")+"</select></div>"
+  +'<div><label>日期</label><input class="ln-date" type="date"></div>'
+  +'<div><label>情况（如：正常 / 偏高 / 不足）</label><input class="ln-flag" placeholder="正常"></div></div><hr style="border:none;border-top:1px solid var(--line)">';
+}
+function addLine(){ const d=$("#up-lines"); if(d) d.insertAdjacentHTML("beforeend",lineRow()); }
+function submitBatch(){
+  const mid=$("#up-member").value, way=$("#up-way").value, by=$("#up-by").value||"家人";
+  const names=[...document.querySelectorAll(".ln-name")], vals=[...document.querySelectorAll(".ln-value")],
+        units=[...document.querySelectorAll(".ln-unit")], syss=[...document.querySelectorAll(".ln-sys")],
+        dates=[...document.querySelectorAll(".ln-date")], flags=[...document.querySelectorAll(".ln-flag")];
+  const bid="b"+Date.now();
+  let n=0;
+  names.forEach((el,i)=>{ if(!el.value.trim())return; n++;
+    S.records.push({member:mid,dim:"体检生化",system:syss[i].value,name:el.value.trim(),value:vals[i].value.trim(),unit:units[i].value.trim(),ref:"",flag:vals[i].value.trim()==="无法识别"?"无法识别":(flags[i].value.trim()||"正常"),date:dates[i].value||"—",source:way,by,checked:false,batch:bid});
+  });
+  if(!n){ alert("请先填至少一行。"); return; }
+  S.batches.push({id:bid,member:mid,way,date:new Date().toISOString().slice(0,10),by,status:"待核对"});
+  save(); render();
+}
+function approveBatch(id){ const b=S.batches.find(x=>x.id===id); b.status="已核对"; S.records.forEach(r=>{ if(r.batch===id) r.checked=true; }); save(); render(); }
+function fixBatch(id){
+  const lines=S.records.filter(r=>r.batch===id);
+  lines.forEach(r=>{ if(r.flag==="无法识别"||r.value==="无法识别"){ const v=prompt("把「"+r.name+"」的数值改成（看清后填真实数值）：", ""); if(v){ r.value=v; r.flag="正常"; } } });
+  save(); render();
+}
+
+function archiveHtml(){
+  const ppl=S.members.filter(m=>m.joined);
+  return tabsHtml("archive")+ppl.map(m=>'<div class="card"><h2>'+esc(m.label)+' 的档案</h2><h3>已有</h3><ul>'
+    +(S.archives[m.id]||[]).map(a=>"<li>"+esc(a)+"</li>").join("")+'</ul><h3>还缺什么</h3><ul>'
+    +(S.missing[m.id]||[]).map(a=>"<li>"+esc(a)+"</li>").join("")+"</ul></div>").join("");
+}
+
+function setupHtml(){
+  return tabsHtml("setup")+'<div class="card"><h2>注册 · 建立我的家</h2><p class="small">健康树和故事树是同一个注册：一家人注册一次，用同一棵家庭树；故事和健康是同一位家人的两个侧面。先选你们家要用哪一种（以后可以改）：</p><div class="grid three">'
+  +[["health","只用健康树"],["story","只用家庭故事"],["both","两者都用"]].map(x=>'<button class="'+(S.mode===x[0]?"":"soft")+'" onclick="chooseMode(\''+x[0]+'\')">'+x[1]+"</button>").join("")
+  +'</div><h3>家里的人</h3>'
+  + S.members.map(m=>'<p>'+esc(m.label)+' <span class="small">'+(m.joined?"已加入":"尚未加入")+" · 第 "+m.gen+" 代</span></p>").join("")
+  +'<h3>加一位家人</h3><label>称呼（如：患者3、孩子丙）</label><input id="new-label"><label>第几代</label><select id="new-gen"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><button onclick="addMember()">加上去</button>'
+  +'<h3>加一条提醒</h3><label>给谁</label><select id="rem-member">'+S.members.filter(m=>m.joined).map(m=>'<option value="'+m.id+'">'+esc(m.label)+"</option>").join("")+'</select><label>种类</label><select id="rem-kind"><option>复查</option><option>拿药</option></select><label>日期</label><input id="rem-date" type="date"><label>说明</label><input id="rem-note"><button onclick="addReminder()">加上去</button>'
+  +'<p style="margin-top:20px"><button class="ghost" onclick="resetDemo()">恢复演示数据</button></p></div>';
+}
+function addMember(){
+  const label=$("#new-label").value.trim(); if(!label){ alert("请先填称呼。"); return; }
+  S.members.push({id:"m"+Date.now(),label,sex:"",age:null,gen:+$("#new-gen").value,joined:true});
+  S.archives["m"+Date.now()]=[]; save(); render();
+}
+function addReminder(){
+  const mid=$("#rem-member").value, d=$("#rem-date").value, note=$("#rem-note").value.trim();
+  if(!d){ alert("请先选日期。"); return; }
+  S.reminders.push({id:"r"+Date.now(),member:mid,kind:$("#rem-kind").value,date:d,note:note||"—"});
+  save(); view.tab="dash"; render();
+}
+function resetDemo(){ if(confirm("恢复成最初的演示数据？您测试时加的内容会被清掉。")){ S=seed(); save(); view={tab:"home",person:null,sysFilter:null}; render(); } }
+
+function personHtml(id){
+  const m=member(id); if(!m) return tabsHtml("dash");
+  const rs=recs(id,true);
+  let h=tabsHtml("dash")+'<div class="card"><h2>'+esc(m.label)+' <span class="small">'+esc(m.sex)+(m.age?" · "+m.age+" 岁":"")+'</span></h2>'
+   + (S.meds[id]?'<p>'+esc(S.meds[id])+"</p>":"")
+   + S.reminders.filter(r=>r.member===id).map(r=>'<p class="small">提醒：'+esc(r.kind)+" · <b>"+esc(r.date)+"</b> · "+esc(r.note)+"</p>").join("")
+   + "<h3>五维最新值</h3>";
+  DIMS.forEach(d=>{ const rows=rs.filter(r=>r.dim===d); if(!rows.length)return;
+    h+="<h3>"+d+'</h3><table>'+rows.map(r=>"<tr><td>"+esc(r.name)+"</td><td><b>"+esc(r.value)+esc(r.unit)+"</b></td><td class='small'>"+esc(r.ref||"")+"</td><td class='flag "+flagCls(r.flag)+"'>"+esc(r.flag||"")+"</td><td class='small'>"+esc(r.date)+"</td></tr>").join("")+"</table>";
+  });
+  h+="<h3>变化</h3>"+trendHtml(rs)+"</div>";
+  // 按系统看
+  h+='<div class="card"><h2>按系统看</h2>';
+  SYSTEMS.forEach(s=>{ const rows=rs.filter(r=>r.system===s); if(!rows.length)return;
+    h+="<h3>"+s+'</h3><p>'+rows.map(r=>esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b>"+(r.flag&&!/^正常$|^—$/.test(r.flag)?' <span class="flag '+flagCls(r.flag)+'">'+esc(r.flag)+"</span>":"")).join("；")+"</p>";
+  });
+  h+="</div>";
+  // 一页汇总
+  const risk=RISK[id]||[];
+  h+='<div class="card"><h2>一页汇总</h2><p>已核对记录 '+rs.length+' 条。'
+   + (S.meds[id]?" "+esc(S.meds[id])+"。":"")
+   + (risk.length?" 需要留意的共 "+risk.length+" 项（见下面风险分层）。":"")
+   + S.reminders.filter(r=>r.member===id).map(r=>" 下一个提醒："+esc(r.kind)+" "+esc(r.date)+"。").join("") +"</p></div>";
+  // 风险分层
+  h+='<div class="card"><h2>风险分层</h2><p class="small">分层为示例，由医疗团队确认。</p>'
+   +'<p><b>三条路：</b>自己管（自我管理） · 信息性建议（先问自己的医生） · 需要时选服务。不用服务也可以——一家人用这棵树自己管。</p>';
+  ["high","mid","low"].forEach(lv=>{ const items=risk.filter(r=>r.level===lv); if(!items.length)return; const L=LEVELS[lv];
+    h+='<div class="level '+lv+'"><h3>'+L.name+'</h3><p class="small">'+L.desc+"</p><ul>"+items.map(r=>"<li>"+esc(r.text)+"</li>").join("")+"</ul>"
+     +'<p class="small">可选服务：'+L.services.join(" · ")+"</p></div>";
+  });
+  h+='<div class="notice">信息性建议：这些建议只是信息，不是医疗意见；如果您自己管理，请先与自己的医生沟通确认后再做。任何建议都不涉及开始、停用或更改药物。</div></div>';
+  // 档案
+  h+='<div class="card"><h2>我的档案</h2><h3>已有</h3><ul>'+(S.archives[id]||[]).map(a=>"<li>"+esc(a)+"</li>").join("")+'</ul><h3>还缺什么</h3><ul>'+(S.missing[id]||[]).map(a=>"<li>"+esc(a)+"</li>").join("")+"</ul></div>";
+  return h;
+}
+function trendHtml(rs){
+  const byName={}; rs.forEach(r=>{ (byName[r.name]=byName[r.name]||[]).push(r); });
+  const multi=Object.keys(byName).filter(k=>byName[k].length>1);
+  if(!multi.length) return '<p class="small">现在每个指标只有一个时间点。下一次复查后，这里会出现变化线。</p>';
+  return multi.map(k=>'<p>'+esc(k)+"："+byName[k].map(r=>esc(r.date)+" "+esc(r.value)+esc(r.unit)).join(" → ")+"</p>").join("");
+}
+render();
+</script>
+</body>
+</html>
