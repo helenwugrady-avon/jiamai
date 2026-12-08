@@ -51,17 +51,22 @@ ul{margin:6px 0 6px 20px;padding:0}
 li{margin:3px 0}
 footer{text-align:center;color:var(--muted);font-size:15px;padding:20px}
 .pill{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 12px;font-size:16px;margin:2px 2px 2px 0}
-.twin{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.twin{grid-template-columns:1fr 1fr}}
-.tile{border-radius:14px;padding:10px 14px;border:1.5px solid var(--line);background:#fff}
-.tile.bad{background:#fbeae8;border-color:#d9a49e}
-.tile.warn{background:#fdf3e0;border-color:#dfc493}
-.tile.edge{background:#fdf8e1;border-color:#e3d491}
-.tile.ok{background:#eaf4ec;border-color:#a9cbb2}
-.tile.none{background:#f1f1ee;border-color:#cfcfc8;color:var(--muted)}
-.tile .tname{font-weight:700;font-size:20px}
-.tile .tword{font-weight:700}
-.tile p{margin:2px 0}
+.twinwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.figbox{flex:0 1 228px;margin:0 auto;text-align:center}
+.figbox svg{width:100%;max-width:228px;height:auto;display:block;margin:0 auto}
+.chips{flex:1 1 180px;min-width:172px;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.chip{position:relative;border-radius:999px;padding:7px 14px;border:1.5px solid var(--line);background:#fff;font-size:17px}
+.chip::before{content:"";position:absolute;left:-15px;top:50%;width:13px;border-top:2px solid #ccd2c9}
+.chip .cdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:1.5px solid rgba(0,0,0,.16);vertical-align:baseline}
+.chip.bad,.labrow.bad{background:#fbeae8;border-color:#d9a49e}
+.chip.warn,.labrow.warn{background:#fdf3e0;border-color:#dfc493}
+.chip.edge,.labrow.edge{background:#fdf8e1;border-color:#e3d491}
+.chip.ok,.labrow.ok{background:#eaf4ec;border-color:#a9cbb2}
+.chip.none,.labrow.none{background:#f1f1ee;border-color:#cfcfc8;color:var(--muted)}
+.labrow{border-radius:14px;padding:10px 14px;border:1.5px solid var(--line);background:#fff;margin:8px 0}
+.labrow .tname{font-weight:700;font-size:20px}
+.labrow .tword{font-weight:700}
+.labrow p{margin:2px 0}
 .systabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .systabs button{background:var(--soft);color:var(--pine);padding:8px 18px;font-size:18px}
 .systabs button.on{background:var(--pine);color:#fff}
@@ -335,7 +340,8 @@ en:{
 "情况":"Result",
 "历史":"History",
 "现在只有一个时间点，下一次复查后会连成线。":"Only one point in time so far. After the next check-up, the points will join into a line.",
-"一页汇总":"One-page summary"
+"一页汇总":"One-page summary",
+"点身体的部位、旁边的标签或下面的名称，就能看那个系统的历史。":"Tap a part of the body, a label beside it, or a name below to see that system's history."
 },
 
 es:{
@@ -549,7 +555,8 @@ es:{
 "情况":"Estado",
 "历史":"Historial",
 "现在只有一个时间点，下一次复查后会连成线。":"Por ahora solo hay un momento. Tras la próxima revisión, los puntos se unirán en una línea.",
-"一页汇总":"Resumen en una página"
+"一页汇总":"Resumen en una página",
+"点身体的部位、旁边的标签或下面的名称，就能看那个系统的历史。":"Toque una parte del cuerpo, una etiqueta junto a él o un nombre de abajo para ver el historial de ese sistema."
 }
 };
 
@@ -1135,38 +1142,101 @@ function addReminder(){
 }
 function resetDemo(){ if(confirm(t("恢复成最初的演示数据？您测试时加的内容会被清掉。"))){ S=seed(); save(); view={tab:"home",person:null,sysFilter:null,sysTab:null,freqMember:null,scrollSys:false}; render(); } }
 
-// ---------- 数字孪生（只显示真实结果，不做预测） ----------
+// ---------- 数字孪生（身体图；只显示真实结果，不做预测） ----------
+// 预警级别 → 柔和填充色 / 描边色（与原牌子同一套级别规则 sysLevel；颜色旁边永远有级别文字）
+const LVL_FILL={bad:"#f6d8d3",warn:"#fceed2",edge:"#faf2cd",ok:"#d9edde",none:"#edede9"};
+const LVL_LINE={bad:"#c05a4f",warn:"#c99a3a",edge:"#bfa53f",ok:"#5da377",none:"#c2c2b8"};
+const LVL_CLS={bad:"f-bad",warn:"f-warn",edge:"f-edge",ok:"f-ok",none:""};
+// 没有固定部位的系统 → 身体图旁边的标签
+const CHIP_SYS=SYSTEMS.filter(s=>["神经与认知","呼吸系统","心血管系统","消化系统","肾脏与泌尿系统","骨骼肌肉系统","皮肤","眼与耳鼻喉","口腔","心理与情绪"].indexOf(s)<0);
+// 一个系统的关键数值：常用指标在前（最新值 + 日期），再补异常值，最多 2 条 —— 与原牌子逻辑相同
+function sysLines(s,srs,sel){
+  const lines=[], used=[];
+  sel.forEach(name=>{
+    if(IND2SYS[name]!==s) return;
+    const r=latestRec(srs,name);
+    if(r){ used.push(r); lines.push(esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b> · "+esc(r.date)); }
+  });
+  // 异常值按轻重排：造成颜色（最重）的数值先出现 —— 红 > 橙 > 黄，同级按记录顺序
+  const rank=r=>flagCls(r.flag)==="f-bad"?0:(isEdge(r.flag)?2:1);
+  srs.filter(r=>isAbnormal(r.flag)||isEdge(r.flag)).slice().sort((a,b)=>rank(a)-rank(b)).forEach(r=>{
+    if(lines.length>=2||used.indexOf(r)>=0) return;
+    used.push(r); lines.push(esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b>"+(r.flag?' <span class="flag '+flagCls(r.flag)+'">'+esc(flagText(r.flag))+"</span>":""));
+  });
+  srs.forEach(r=>{
+    if(lines.length>=2||used.indexOf(r)>=0) return;
+    used.push(r); lines.push(esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b> · "+esc(r.date));
+  });
+  return lines;
+}
 function twinHtml(id,rs){
   const sel=freqSel(id);
-  let h='<div class="card"><h2>'+t("数字孪生 · 按系统看结果")+'</h2><div class="twin">';
+  const bySys={}; SYSTEMS.forEach(s=>{ bySys[s]=rs.filter(r=>r.system===s); });
+  const lvlOf=s=>sysLevel(bySys[s]);
+  const F=s=>LVL_FILL[lvlOf(s)], L=s=>LVL_LINE[lvlOf(s)];
+  const skinL=LVL_LINE[lvlOf("皮肤")]; // 身体轮廓 = 皮肤的级别颜色
+  const gOpen=s=>{
+    const tt=esc(sysT(s))+" · "+esc(levelWord(lvlOf(s)));
+    return (bySys[s].length? '<g onclick="openSysTab(\''+id+"','"+s+'\')" style="cursor:pointer"><title>'+tt+"</title>"
+                           : "<g><title>"+tt+"</title>");
+  };
+  let h='<div class="card"><h2>'+t("数字孪生 · 按系统看结果")+'</h2>'
+    +'<p class="small">'+t("点身体的部位、旁边的标签或下面的名称，就能看那个系统的历史。")+'</p>'
+    +'<div class="twinwrap"><div class="figbox">'
+    +'<svg viewBox="0 0 200 352" role="img" aria-label="'+esc(t("数字孪生 · 按系统看结果"))+'">';
+  // 四肢 = 骨骼肌肉系统（先画，躯干压住接缝）
+  h+=gOpen("骨骼肌肉系统")
+    +'<path d="M80,178 L99,178 L97,318 Q88,327 81,317 Z" fill="'+F("骨骼肌肉系统")+'" stroke="'+skinL+'" stroke-width="2.5"/>'
+    +'<path d="M101,178 L120,178 L119,317 Q112,327 103,318 Z" fill="'+F("骨骼肌肉系统")+'" stroke="'+skinL+'" stroke-width="2.5"/>'
+    +'<path d="M71,74 Q50,84 45,128 Q42,156 47,177 L59,174 Q55,148 57,122 Q59,94 76,82 Z" fill="'+F("骨骼肌肉系统")+'" stroke="'+skinL+'" stroke-width="2.5"/>'
+    +'<path d="M129,74 Q150,84 155,128 Q158,156 153,177 L141,174 Q145,148 143,122 Q141,94 124,82 Z" fill="'+F("骨骼肌肉系统")+'" stroke="'+skinL+'" stroke-width="2.5"/>'
+    +"</g>";
+  // 躯干 = 消化系统（上半截会被胸腔盖住）
+  h+=gOpen("消化系统")
+    +'<path d="M71,72 L129,72 L125,180 Q100,190 75,180 Z" fill="'+F("消化系统")+'" stroke="'+skinL+'" stroke-width="2.5"/></g>';
+  // 胸腔两侧 = 呼吸系统
+  h+=gOpen("呼吸系统")
+    +'<path d="M71,72 L129,72 L127,122 Q100,130 73,122 Z" fill="'+F("呼吸系统")+'" stroke="'+skinL+'" stroke-width="2.5"/></g>';
+  // 胸口中央 = 心血管系统
+  h+=gOpen("心血管系统")
+    +'<ellipse cx="100" cy="96" rx="15" ry="19" fill="'+F("心血管系统")+'" stroke="'+L("心血管系统")+'" stroke-width="1.5"/></g>';
+  // 腰两侧 = 肾脏与泌尿系统
+  h+=gOpen("肾脏与泌尿系统")
+    +'<ellipse cx="74" cy="148" rx="7" ry="13" fill="'+F("肾脏与泌尿系统")+'" stroke="'+L("肾脏与泌尿系统")+'" stroke-width="1.5"/>'
+    +'<ellipse cx="126" cy="148" rx="7" ry="13" fill="'+F("肾脏与泌尿系统")+'" stroke="'+L("肾脏与泌尿系统")+'" stroke-width="1.5"/></g>';
+  // 脖子 + 头 = 神经与认知
+  h+=gOpen("神经与认知")
+    +'<rect x="93" y="60" width="14" height="16" fill="'+F("神经与认知")+'" stroke="'+skinL+'" stroke-width="2"/>'
+    +'<circle cx="100" cy="46" r="24" fill="'+F("神经与认知")+'" stroke="'+skinL+'" stroke-width="2.5"/></g>';
+  // 口腔（嘴）
+  h+=gOpen("口腔")
+    +'<ellipse cx="100" cy="57" rx="5" ry="3" fill="'+F("口腔")+'" stroke="'+L("口腔")+'" stroke-width="1.2"/></g>';
+  // 眼与耳鼻喉（头侧小点）
+  h+=gOpen("眼与耳鼻喉")
+    +'<circle cx="126" cy="38" r="6" fill="'+F("眼与耳鼻喉")+'" stroke="'+L("眼与耳鼻喉")+'" stroke-width="1.5"/></g>';
+  // 心理与情绪（头顶上方小点）
+  h+='<line x1="100" y1="16" x2="100" y2="21" stroke="#c8cdc4" stroke-width="1.5"/>'
+    +gOpen("心理与情绪")
+    +'<circle cx="100" cy="9" r="6.5" fill="'+F("心理与情绪")+'" stroke="'+L("心理与情绪")+'" stroke-width="1.5"/></g>';
+  h+='</svg></div>';
+  // 身体旁边的标签（没有固定部位的系统；细线朝向身体）
+  h+='<div class="chips">'+CHIP_SYS.map(s=>{
+    const lv=lvlOf(s);
+    const click=bySys[s].length? ' onclick="openSysTab(\''+id+"','"+s+'\')" style="cursor:pointer"' : "";
+    return '<div class="chip '+lv+'"'+click+'><span class="cdot" style="background:'+LVL_LINE[lv]+'"></span>'+esc(sysT(s))+" · <b>"+esc(levelWord(lv))+"</b></div>";
+  }).join("")+"</div>";
+  h+="</div>"; // twinwrap
+  // 下面的名称清单：有数据的系统 —— 名字 + 级别文字 + 关键数值，就在预警标志旁边
   SYSTEMS.forEach(s=>{
-    const srs=rs.filter(r=>r.system===s);
-    const lvl=sysLevel(srs);
-    const lines=[];
-    // 1) 这个人的常用指标（属于本系统的）先显示：最新值 + 日期
-    sel.forEach(name=>{
-      if(IND2SYS[name]!==s) return;
-      const r=latestRec(srs,name);
-      if(r) lines.push({r,txt:esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b> · "+esc(r.date)});
-    });
-    // 2) 再补异常的数值（造成颜色的数值就在牌子下面）
-    srs.filter(r=>isAbnormal(r.flag)||isEdge(r.flag)).forEach(r=>{
-      if(lines.length>=2) return;
-      if(lines.some(x=>x.r===r)) return;
-      lines.push({r,txt:esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b>"+(r.flag?' <span class="flag '+flagCls(r.flag)+'">'+esc(flagText(r.flag))+"</span>":"")});
-    });
-    // 3) 还没有就补前两条记录
-    srs.forEach(r=>{
-      if(lines.length>=2) return;
-      if(lines.some(x=>x.r===r)) return;
-      lines.push({r,txt:esc(r.name)+" <b>"+esc(r.value)+esc(r.unit)+"</b> · "+esc(r.date)});
-    });
-    const click=srs.length? ' onclick="openSysTab(\''+id+"','"+s+'\')" style="cursor:pointer"' : "";
-    h+='<div class="tile '+lvl+'"'+click+'><div><span class="tname">'+esc(sysT(s))+'</span> · <span class="tword">'+esc(levelWord(lvl))+"</span></div>"
-      +(lines.length? lines.map(x=>"<p>"+x.txt+"</p>").join("") : "")
-      +"</div>";
+    const srs=bySys[s]; if(!srs.length) return;
+    const lv=lvlOf(s); const lines=sysLines(s,srs,sel);
+    h+='<div class="labrow '+lv+'" onclick="openSysTab(\''+id+"','"+s+'\')" style="cursor:pointer"><div><span class="tname">'+esc(sysT(s))+'</span> · <span class="tword '+LVL_CLS[lv]+'">'+esc(levelWord(lv))+"</span></div>"
+      +lines.map(x=>"<p>"+x+"</p>").join("")+"</div>";
   });
-  h+="</div></div>";
+  // 没有数据的系统：一行灰字
+  const nodata=SYSTEMS.filter(s=>!bySys[s].length);
+  if(nodata.length) h+='<p class="small">'+nodata.map(s=>esc(sysT(s))+" · "+esc(levelWord("none"))).join(sep())+"</p>";
+  h+="</div>";
   h+='<p style="margin:2px 0 14px"><button class="bigbtn" onclick="openFreq(\''+id+'\')">'+t("更新常用指标")+"</button></p>";
   return h;
 }
