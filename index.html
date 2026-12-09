@@ -5038,18 +5038,18 @@ body.dark .hwall36{background:linear-gradient(180deg,#7d6240,#6b5232);border-col
 .hdoors36{display:flex;gap:12px}
 .door36{flex:1 1 0;min-width:0;margin:0;height:212px;border-radius:104px 104px 10px 10px;position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 6px 12px;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),inset 0 -14px 24px rgba(0,0,0,.12)}
 .door36:active{transform:translateY(1px)}
-.door36 .plaque36{font-size:22px;font-weight:700;line-height:1.25;text-align:center;padding:6px 10px;border-radius:10px;width:100%;height:68px;display:flex;align-items:center;justify-content:center}
+/* v3.9.3：三块名牌同一副样子——同宽（门宽的 78%）、同高、同字号、一行不换行、居中；统一奶油底，字用各扇门自己的深色（石青蓝 / 深绿 / 深金棕），三块牌子一看就是一家人 */
+.door36 .plaque36{font-size:22px;font-weight:700;line-height:1.25;text-align:center;white-space:nowrap;padding:6px 10px;border-radius:10px;width:78%;height:52px;display:flex;align-items:center;justify-content:center;background:#fdf6e3}
 .door36 .dsub36{margin-top:8px;font-size:16px;font-weight:600;padding:2px 10px;border-radius:8px;width:100%;height:30px;display:flex;align-items:center;justify-content:center}
-.door36 .knob36{position:absolute;right:12px;top:56%;width:13px;height:13px;border-radius:50%;background:rgba(0,0,0,.38);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.door36 .knob36{position:absolute;right:12px;top:64%;width:13px;height:13px;border-radius:50%;background:rgba(0,0,0,.38);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .door36.d-story{background:linear-gradient(180deg,#f2ba82,#e9a96b 55%,#dc9347);border:5px solid #3d5541}
-.door36.d-story .plaque36{background:#3d5541;color:#ffe9c9}
+.door36.d-story .plaque36{color:#3d5541}
 .door36.d-health{background:linear-gradient(180deg,#4d7195,#3e5c7a 60%,#2c4560);border:5px solid #22384e}
-.door36.d-health .plaque36{background:rgba(253,251,247,.94);color:#2c4560}
+.door36.d-health .plaque36{color:#2c4560}
 .door36.d-money{background:linear-gradient(180deg,#dcb04e,#C9973F 60%,#a87c2a);border:5px solid #7c5a1d}
-.door36.d-money .plaque36{background:rgba(66,45,8,.88);color:#ffd873}
-.door36.d-money .dsub36{background:rgba(255,248,225,.85);color:#6b4a12}
+.door36.d-money .plaque36{color:#6b4a12}
 .hcaps36{display:flex;gap:12px;margin-top:10px}
-.hcaps36 span{flex:1 1 0;min-width:0;text-align:center;font-size:16px;line-height:1.5;min-height:72px;color:#5a4632}
+.hcaps36 span{flex:1 1 0;min-width:0;text-align:center;font-size:16px;line-height:1.5;height:72px;text-wrap:balance;color:#5a4632}
 body.dark .hcaps36 span{color:#ecd9ae}
 .househint36{text-align:center;font-size:18px;color:#6b5232;margin:10px 0 0}
 body.dark .househint36{color:#d8c096}
@@ -5069,7 +5069,7 @@ body.dark .househint36{color:#d8c096}
 body.dark .fincat36{background:#54401f;color:#ffd873}
 .findel36{flex:none;min-height:44px}
 .fin36 input[type="month"]{font-size:19px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-@media (max-width:480px){ .door36{height:188px;padding-top:24px} .door36 .plaque36{font-size:19px;height:60px} .hroof36{height:56px} }
+@media (max-width:480px){ .door36{height:188px;padding-top:24px} .door36 .plaque36{font-size:19px;height:48px} .hroof36{height:56px} }
 </style>
 
 <script>
@@ -5092,7 +5092,7 @@ function houseHtml36(){
   h+='<div class="house36" role="group" aria-label="'+esc(t("家脉 · 全家"))+'"><div class="hroof36"></div><div class="hwall36"><div class="hdoors36">'
     +'<button type="button" class="door36 d-health" onclick="go(\'welcome\')"><span class="plaque36">'+esc(t("健康树"))+'</span><span class="dsub36 dsub36-none" aria-hidden="true"></span><span class="knob36" aria-hidden="true"></span></button>'
     +'<a class="door36 d-story" href="'+esc(storyHref)+'"><span class="plaque36">'+esc(t("家庭故事"))+'</span><span class="dsub36 dsub36-none" aria-hidden="true"></span><span class="knob36" aria-hidden="true"></span></a>'
-    +'<button type="button" class="door36 d-money" onclick="go(\'finance\')"><span class="plaque36">'+esc(t("家脉钱"))+'</span><span class="dsub36">'+esc(t("家庭财务"))+'</span><span class="knob36" aria-hidden="true"></span></button>'
+    +'<button type="button" class="door36 d-money" onclick="go(\'finance\')"><span class="plaque36">'+esc(t("家脉钱"))+'</span><span class="dsub36 dsub36-none" aria-hidden="true"></span><span class="knob36" aria-hidden="true"></span></button>'
     +'</div><div class="hcaps36"><span>'+esc(t("全家人的健康记录，一棵树看变化"))+"</span><span>"+esc(t("写下你和家人的故事"))+"</span><span>"+esc(t("记下家里的每一笔开销，按月看清楚"))+"</span></div></div></div>";
   h+='<p class="househint36">'+esc(t("点一扇门，就进去了。"))+"</p>";
   h+='<div class="video36" role="note"><div class="vtitle">'+esc(t("▶ 看一看：三扇门怎么用"))+'</div><div class="vsoon">'+esc(t("视频马上就来"))+"</div></div>";
@@ -5238,6 +5238,12 @@ try{ const ADDI391={
 "es":{"每次看病，先问这三句":"En cada visita, pregunte primero estas tres cosas","我主要是什么毛病？":"¿Cuál es mi problema principal?","我需要做什么？":"¿Qué necesito hacer?","为什么这对我重要？":"¿Por qué es importante que lo haga?"},
 "hi":{"每次看病，先问这三句":"हर मुलाक़ात में, पहले ये तीन बातें पूछें","我主要是什么毛病？":"मेरी मुख्य समस्या क्या है?","我需要做什么？":"मुझे क्या करना है?","为什么这对我重要？":"यह करना मेरे लिए क्यों ज़रूरी है?"}};
 Object.keys(ADDI391).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADDI391[l]); }); }catch(e){}
+// ---------- v3.9.2 词条：每一套完整照护问题套的第一句（日常生活总问） ----------
+try{ const ADDI392={
+"en":{"回家以后，日常生活里，哪些事能做、哪些先不能做？":"Back home, in everyday life, what can he do — and what should he not do yet?"},
+"es":{"回家以后，日常生活里，哪些事能做、哪些先不能做？":"Ya en casa, en la vida diaria, ¿qué puede hacer y qué no debe hacer todavía?"},
+"hi":{"回家以后，日常生活里，哪些事能做、哪些先不能做？":"घर लौटने के बाद, रोज़मर्रा की ज़िंदगी में, वे क्या कर सकते हैं — और क्या अभी नहीं करना चाहिए?"}};
+Object.keys(ADDI392).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADDI392[l]); }); }catch(e){}
 // ---------- 看病单：本机保存（jiamai-askdoc-v1），不进主数据 ----------
 const AD_KEY38="jiamai-askdoc-v1";
 // ---------- v3.8.2：不再是「问题清单」，是「我要说的话」——一句句能照着说出口、或指给医生看的话 ----------
@@ -5559,13 +5565,15 @@ function adSymHtml39(){
   return h;
 }
 // ---------- ③ 完整照护问题套：按情况整套问，问的是全程，不只是眼前一步 ----------
+// Helen 的规矩（v3.9.2）：每一套的第一句都是日常生活那句总问——回家以后，哪些事能做、哪些先不能做。
+// 医生讲的是病，家里人过的是日子；这句先问全，后面的句子再一条条补。放在第一位，点开就预先勾好。
 const AD_SITS39=[
-  {name:"手术后回家",qs:["伤口在家怎么护理？换药、拆线怎么安排？","什么时候可以洗澡？","手术后能吃什么？有什么不能吃的？","能下床活动吗？能活动到什么程度？","手术后开的药要吃多久？原来的药什么时候恢复吃？","出现什么情况要马上回医院？比如发烧、伤口红肿、出血。","什么时候来复查？拆线、复查挂哪个科？","什么时候能恢复正常生活？"]},
-  {name:"刚出院",qs:["回家以后，药按出院单子吃吗？出院带的药吃完了怎么办？","在家要量血压、血糖吗？量完记在哪里？","回家以后能吃什么？要忌口吗？","能洗澡吗？能出门走动吗？","出现什么情况，要马上来医院？","第一次复查是什么时候？挂哪个科？","复查的时候，要带哪些东西？出院小结要带吗？"]},
-  {name:"新确诊一个病",qs:["这个病是什么原因得的？要紧吗？","这个病能治好，还是要长期控制？","要长期吃药吗？要吃多久？","平时吃饭、活动、作息，要注意什么？","家里人要不要也查一查？","多久复查一次？都查哪些？","出现什么情况，要马上来医院？"]},
-  {name:"新开始一种药",qs:["这个药是治什么的？为什么要吃？","一天吃几次？饭前吃还是饭后吃？","要吃多久？能自己停吗？","吃了以后，哪些不舒服是正常的？出现什么情况要停药、来医院？","和原来的药能一起吃吗？要不要错开时间？","吃这个药要忌口吗？能喝酒吗？","吃一段时间，要复查什么？什么时候查？"]},
-  {name:"装了起搏器或支架",qs:["装了起搏器、支架以后，平时生活要注意什么？","过安检、用手机、做核磁，有什么不能做的吗？","防血栓的药要吃多久？能停吗？","伤口这边要注意什么？胳膊什么时候能正常用？","多久查一次起搏器和心脏？","出现头晕、晕倒、胸痛，要马上来医院吗？","洗澡、运动，能恢复到什么程度？"]},
-  {name:"最近跌倒过",qs:["这次跌倒，可能是什么原因？头晕、血压低，还是腿没劲？","要不要查一查骨密度？骨头薄不薄？","现在吃的药里，有没有让人头晕、容易跌倒的？","在家怎么防再跌倒？要不要用拐杖或助行器？","要不要补钙、补维生素D？","要不要做康复锻炼？去哪里做？","出现什么情况，要马上来医院？"]},
+  {name:"手术后回家",qs:["回家以后，日常生活里，哪些事能做、哪些先不能做？","伤口在家怎么护理？换药、拆线怎么安排？","什么时候可以洗澡？","手术后能吃什么？有什么不能吃的？","能下床活动吗？能活动到什么程度？","手术后开的药要吃多久？原来的药什么时候恢复吃？","出现什么情况要马上回医院？比如发烧、伤口红肿、出血。","什么时候来复查？拆线、复查挂哪个科？","什么时候能恢复正常生活？"]},
+  {name:"刚出院",qs:["回家以后，日常生活里，哪些事能做、哪些先不能做？","回家以后，药按出院单子吃吗？出院带的药吃完了怎么办？","在家要量血压、血糖吗？量完记在哪里？","回家以后能吃什么？要忌口吗？","能洗澡吗？能出门走动吗？","出现什么情况，要马上来医院？","第一次复查是什么时候？挂哪个科？","复查的时候，要带哪些东西？出院小结要带吗？"]},
+  {name:"新确诊一个病",qs:["回家以后，日常生活里，哪些事能做、哪些先不能做？","这个病是什么原因得的？要紧吗？","这个病能治好，还是要长期控制？","要长期吃药吗？要吃多久？","平时吃饭、活动、作息，要注意什么？","家里人要不要也查一查？","多久复查一次？都查哪些？","出现什么情况，要马上来医院？"]},
+  {name:"新开始一种药",qs:["回家以后，日常生活里，哪些事能做、哪些先不能做？","这个药是治什么的？为什么要吃？","一天吃几次？饭前吃还是饭后吃？","要吃多久？能自己停吗？","吃了以后，哪些不舒服是正常的？出现什么情况要停药、来医院？","和原来的药能一起吃吗？要不要错开时间？","吃这个药要忌口吗？能喝酒吗？","吃一段时间，要复查什么？什么时候查？"]},
+  {name:"装了起搏器或支架",qs:["回家以后，日常生活里，哪些事能做、哪些先不能做？","装了起搏器、支架以后，平时生活要注意什么？","过安检、用手机、做核磁，有什么不能做的吗？","防血栓的药要吃多久？能停吗？","伤口这边要注意什么？胳膊什么时候能正常用？","多久查一次起搏器和心脏？","出现头晕、晕倒、胸痛，要马上来医院吗？","洗澡、运动，能恢复到什么程度？"]},
+  {name:"最近跌倒过",qs:["回家以后，日常生活里，哪些事能做、哪些先不能做？","这次跌倒，可能是什么原因？头晕、血压低，还是腿没劲？","要不要查一查骨密度？骨头薄不薄？","现在吃的药里，有没有让人头晕、容易跌倒的？","在家怎么防再跌倒？要不要用拐杖或助行器？","要不要补钙、补维生素D？","要不要做康复锻炼？去哪里做？","出现什么情况，要马上来医院？"]},
   {name:"普通复查",qs:null}
 ];
 function adSit39(name){
