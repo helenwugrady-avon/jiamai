@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>家脉 · 家庭健康树（测试版 v2.5）</title>
+<title>家脉 · 家庭健康树（测试版 v3.13.1）</title>
 <meta name="description" content="家脉 · 家庭健康树 · 测试预览（示例数据）">
 <meta name="robots" content="noindex">
 <style>
@@ -370,6 +370,7 @@ body.dark .fnode.sel{background:#4a3a20}body.dark .consent,body.dark .hicard{bac
 </header>
 <main id="app"></main>
 <footer id="site-foot">家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。</footer>
+<script src="demo-data.js"></script>
 <script>
 "use strict";
 /* ============ 家脉 · 家庭健康树（测试版） ============
@@ -1093,246 +1094,12 @@ hi:{
 }};
 
 // ---------- 演示种子数据 ----------
-function seed(){
-  const R=(member,dim,system,name,value,unit,ref,flag,date)=>({member,dim,system,name,value,unit,ref,flag,date,source:"PDF",by:"家人",checked:true,seedRec:true});
-  const members=[
-    {id:"p1",label:"患者1",sex:"男",age:88,gen:1,joined:true},
-    {id:"p2",label:"患者2",sex:"女",age:89,gen:1,joined:true},
-    {id:"c1",label:"孩子甲",sex:"",age:null,gen:2,joined:false},
-    {id:"c2",label:"孩子乙",sex:"",age:null,gen:2,joined:false}
-  ];
-  const records=[
-    // ===== 患者1 · 2026-04-14 血液检查（金域检验 + 德阳市第六人民医院） =====
-    R("p1","体检生化","心血管系统","同型半胱氨酸","14.9","μmol/L","5–20","接近上限","2026-04-14"),
-    R("p1","体检生化","心血管系统","维生素B12","965.00","pg/mL","187–883","升高","2026-04-14"),
-    R("p1","体检生化","血液系统","全血铁","462.2","mg/L","464.9–683.2","边缘偏低","2026-04-14"),
-    R("p1","体检生化","血液系统","铁蛋白","58.43","ng/mL","28.14–394.12","正常","2026-04-14"),
-    R("p1","体检生化","营养","全血铜","929.5","μg/L","186.3–1554.5","正常","2026-04-14"),
-    R("p1","体检生化","营养","全血锌","5.3","mg/L","3.9–7.4","正常","2026-04-14"),
-    R("p1","体检生化","营养","全血镁","37.1","mg/L","33.1–50.5","正常","2026-04-14"),
-    R("p1","体检生化","营养","全血铅","22.3","μg/L","0–100","正常","2026-04-14"),
-    R("p1","体检生化","营养","全血锰","13.3","μg/L","4.0–21.5","正常","2026-04-14"),
-    R("p1","体检生化","营养","叶酸","13.70","ng/mL","3.10–20.50","正常","2026-04-14"),
-    R("p1","体检生化","骨骼肌肉系统","全血钙","57.0","mg/L","44.3–56.6","超出上限","2026-04-14"),
-    R("p1","体检生化","骨骼肌肉系统","25-羟维生素D","33.3","ng/mL",">30 健康","正常下缘","2026-04-14"),
-    // ===== 患者1 · 超声骨密度（2026-04-28） =====
-    R("p1","体检生化","骨骼肌肉系统","超声骨密度 SOS","3530","m/s","","—","2026-04-28"),
-    R("p1","体检生化","骨骼肌肉系统","骨密度 T值","−5.5","","","骨质疏松（显著异常）","2026-04-28"),
-    R("p1","体检生化","骨骼肌肉系统","骨密度 Z值","−3.9","","","—","2026-04-28"),
-    R("p1","体检生化","骨骼肌肉系统","成人比","84.8","%","","—","2026-04-28"),
-    R("p1","体检生化","骨骼肌肉系统","同龄比","88.8","%","","—","2026-04-28"),
-    R("p1","体检生化","骨骼肌肉系统","BQI（骨质量指数）","62.7","","","—","2026-04-28"),
-    R("p1","体检生化","骨骼肌肉系统","RRF（相对骨折风险）","44.3","","","—","2026-04-28"),
-    R("p1","体检生化","骨骼肌肉系统","骨生理年龄","90","岁","","—","2026-04-28"),
-    R("p1","体检生化","骨骼肌肉系统","EOA（预计骨质疏松年龄）","88","岁","","—","2026-04-28"),
-    // ===== 患者1 · 下肢主被动训练（设备屏幕结果页；照片标注 1203，记为 2025-12-03） =====
-    R("p1","体能测试","骨骼肌肉系统","训练模式","全程被动","","","—","2025-12-03"),
-    R("p1","体能测试","骨骼肌肉系统","总训练时间","30:00","分:秒","","—","2025-12-03"),
-    R("p1","体能测试","骨骼肌肉系统","总训练距离","2013","m","","—","2025-12-03"),
-    R("p1","体能测试","骨骼肌肉系统","平均速度","26","RPM","","—","2025-12-03"),
-    R("p1","体能测试","骨骼肌肉系统","对称性（左:右）","52:48","%","","—","2025-12-03"),
-    R("p1","体能测试","骨骼肌肉系统","痉挛次数","2","次","","训练中出现痉挛","2025-12-03"),
-    R("p1","体能测试","骨骼肌肉系统","直立床倾斜角度","约 35","°","","—","2025-12-02"),
-    // ===== 患者2 · 心脏超声（2026-05-07） =====
-    R("p2","体检生化","心血管系统","左室（LV）","40","mm","","双室大小正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","左房（LA）","51×36×40","mm","","左房增大","2026-05-07"),
-    R("p2","体检生化","心血管系统","右室（RV）","21","mm","","双室大小正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","右房（RA）","52×38","mm","","右房稍增大","2026-05-07"),
-    R("p2","体检生化","心血管系统","室间隔（IVS）","9/6","mm","","厚度及搏幅正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","左室后壁（LVPW）","9/9","mm","","厚度及搏幅正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","主动脉窦部（AO）","26","mm","","主、肺动脉内径正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","升主动脉（AAO）","28","mm","","主、肺动脉内径正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","肺动脉（MPA）","20","mm","","主、肺动脉内径正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","右室流出道（RVOT）","25","mm","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","主动脉瓣流速（AV）","102","cm/s","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","肺动脉瓣流速（PV）","75","cm/s","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","二尖瓣E峰（Emv）","117","cm/s","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","二尖瓣前瓣环TDI Em","5.8","cm/s","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","Emv/Em比值","20.2","","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","三尖瓣反流Vmax（TR）","297","cm/s","","三尖瓣中-大量反流","2026-05-07"),
-    R("p2","体检生化","心血管系统","三尖瓣反流压差（PG）","35","mmHg","","三尖瓣中-大量反流","2026-05-07"),
-    R("p2","体检生化","心血管系统","三尖瓣反流缩流颈宽","7.1","mm","","三尖瓣中-大量反流","2026-05-07"),
-    R("p2","体检生化","心血管系统","二尖瓣反流缩流颈宽","4.0","mm","","二尖瓣少-中量反流","2026-05-07"),
-    R("p2","体检生化","心血管系统","估测肺动脉收缩压","约 38","mmHg","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","左室舒张末内径（EDD）","40","mm","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","左室收缩末内径（ESD）","26","mm","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","左室舒张末容积（EDV）","70","ml","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","左室收缩末容积（ESV）","26","ml","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","每搏输出量（SV）","44","ml","","—","2026-05-07"),
-    R("p2","体检生化","心血管系统","射血分数（EF）","63","%","","左室收缩功能正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","短轴缩短率（FS）","34","%","","左室收缩功能正常","2026-05-07"),
-    R("p2","体检生化","心血管系统","超声时心率（HR）","84–143","bpm","","—","2026-05-07"),
-    // ===== 患者2 · 动态心电图（2026-05-08，起搏器 DDDR） =====
-    R("p2","体检生化","心血管系统","分析时间","22 小时 39 分钟","","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","心搏总数","125989","次","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","平均心率","92","次/分","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","最慢心率","55","次/分","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","最快心率","149","次/分","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","RR间期>2.0秒","0","次","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","最长RR间期","1.89","秒","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","房颤/房扑占时比","100.00","%","","持续性心房颤动","2026-05-08"),
-    R("p2","体检生化","心血管系统","室性异位搏动","0","次","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","室上性异位搏动","0","次","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","起搏总数","0","次","","—","2026-05-08"),
-    R("p2","体检生化","心血管系统","起搏器","DDDR 型","","","装有起搏器","2026-05-08"),
-    R("p2","体检生化","心血管系统","CHA2DS2-VASc 评分","5","分","≥2 分需抗凝","极高危","2026-05"),
-    // ===== 患者2 · 动态心电图（2026-09-22 起，汇总值；逐小时数据未录入） =====
-    R("p2","体检生化","心血管系统","分析时间","23 小时 53 分钟","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","心搏总数","108351","次","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","平均心率","75","bpm","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","最慢心率","47","bpm","","—","2026-09-23"),
-    R("p2","体检生化","心血管系统","最快心率","136","bpm","","—","2026-09-23"),
-    R("p2","体检生化","心血管系统","RR间期>2.0秒","41","次","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","最长RR间期","2.57","秒","","—","2026-09-23"),
-    R("p2","体检生化","心血管系统","房颤/房扑占时比","100.0","%","","心房颤动","2026-09-22"),
-    R("p2","体检生化","心血管系统","房颤持续时间","23 小时 52 分 39 秒","","","心房颤动","2026-09-22"),
-    R("p2","体检生化","心血管系统","室性异位搏动","0","次","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","室上性异位搏动","0","次","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","起搏总数","0","次","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","SDNN","0","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","SDNN Index","0","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","rMSSD","0","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","pNN50","0","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","三角指数","0","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","HF（频域）","22984.2","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","LF（频域）","12465.7","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","VLF（频域）","4244.2","","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","最大QT","468","ms","","T波改变","2026-09-22"),
-    R("p2","体检生化","心血管系统","最小QT","328","ms","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","最大QTc","492","ms","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","最小QTc","352","ms","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","平均QT","386","ms","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","平均QTc","418","ms","","—","2026-09-22"),
-    R("p2","体检生化","心血管系统","QTcd","140","ms","","—","2026-09-22"),
-    // ===== 患者2 · 肾脏与泌尿（2026-05-08） =====
-    R("p2","体检生化","肾脏与泌尿系统","尿素","8.81","mmol/L","2.6–7.5","偏高","2026-05-08"),
-    R("p2","体检生化","肾脏与泌尿系统","尿糖","4+","","阴性","强阳性","2026-05-08"),
-    // ===== 患者2 · 内分泌与代谢（2026-05-08） =====
-    R("p2","体检生化","内分泌与代谢","空腹血糖","6.68","mmol/L","3.9–6.1","偏高","2026-05-08"),
-    R("p2","体检生化","内分泌与代谢","糖化血红蛋白","7.70","%","<6.5","偏高","2026-05-08"),
-    R("p2","体检生化","内分泌与代谢","总胆固醇","6.48","mmol/L","<5.2","偏高","2026-05-08"),
-    R("p2","体检生化","内分泌与代谢","低密度脂蛋白","4.68","mmol/L","<2.6","极高","2026-05-08"),
-    // ===== 患者2 · 人体成分分析（2026-05-12） =====
-    R("p2","身体成分","骨骼肌肉系统","身体总水分","24.3","L","24.8–30.3","偏低","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","蛋白质","6.4","kg","6.7–8.1","偏低","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","无机盐","2.71","kg","2.29–2.79","正常","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","体脂肪","13.6","kg","9.7–15.5","正常","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","去脂体重","33.4","kg","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","肌肉量","31.1","kg","","偏低","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","体重","47.0","kg","41.2–55.8","正常","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","骨骼肌","17.4","kg","","偏低","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","BMI","20.3","kg/m²","18.5–23.9","正常","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","体脂百分比","28.9","%","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","右上肢肌肉量","1.39","kg","","偏低","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","左上肢肌肉量","1.32","kg","","偏低","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","躯干肌肉量","14.0","kg","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","左下肢肌肉量","4.51","kg","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","右下肢肌肉量","4.61","kg","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","右上肢肌肉百分比","81.2","%","40–200","偏低","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","左上肢肌肉百分比","77.0","%","40–200","偏低","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","躯干肌肉百分比","89.5","%","70–150","正常","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","左下肢肌肉百分比","83.0","%","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","右下肢肌肉百分比","84.8","%","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","右上肢细胞外水分比率","0.383","","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","左上肢细胞外水分比率","0.384","","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","躯干细胞外水分比率","0.391","","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","左下肢细胞外水分比率","0.386","","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","身高","152","cm","","—","2026-05-12"),
-    R("p2","身体成分","骨骼肌肉系统","体表面积","1.38","m²","","—","2026-05"),
-    // ===== 患者2 · 与骨骼相关的血液指标 =====
-    R("p2","体检生化","骨骼肌肉系统","全血钙","58.5","mg/L","53.3–68.2","正常","2026-05-12"),
-    R("p2","体检生化","骨骼肌肉系统","总25-羟维生素D","23.90","ng/mL","20–29 不足","不足","2026-05-14"),
-    R("p2","体检生化","骨骼肌肉系统","25-羟维生素D2","0.95","ng/mL","","—","2026-05-14"),
-    R("p2","体检生化","骨骼肌肉系统","25-羟维生素D3","22.95","ng/mL","","—","2026-05-14"),
-    // ===== 患者2 · 血常规与全血铁 =====
-    R("p2","体检生化","血液系统","红细胞数目","5.32","×10¹²/L","4.0–5.0","偏高","2026-05-08"),
-    R("p2","体检生化","血液系统","血红蛋白浓度","151.0","g/L","120–165","正常","2026-05-08"),
-    R("p2","体检生化","血液系统","红细胞压积","45.8","%","36–48","偏高","2026-05-08"),
-    R("p2","体检生化","血液系统","全血铁","538.9","mg/L","","正常","2026-05-12"),
-    // ===== 患者2 · 维生素与微量元素 =====
-    R("p2","体检生化","营养","维生素B1","1.14","ng/mL","0.50–10.00","正常","2026-05-12"),
-    R("p2","体检生化","营养","维生素B2","18.00","ng/mL","3.00–20.00","正常","2026-05-12"),
-    R("p2","体检生化","营养","维生素B3","35.18","ng/mL","12.00–150.00","正常","2026-05-12"),
-    R("p2","体检生化","营养","维生素B5","69.47","ng/mL","10.00–100.00","正常","2026-05-12"),
-    R("p2","体检生化","营养","维生素B6","8.26","ng/mL","2.00–25.00","正常","2026-05-12"),
-    R("p2","体检生化","营养","维生素B7","0.60","ng/mL","0.50–2.00","正常","2026-05-12"),
-    R("p2","体检生化","营养","维生素B9（叶酸）","31.57","ng/mL","4.00–35.00","正常","2026-05-12"),
-    R("p2","体检生化","营养","维生素C","13.34","μg/mL","6.00–25.00","正常","2026-05-12"),
-    R("p2","体检生化","营养","维生素A","351.5","ng/mL","300–1000","正常","2026-05-14"),
-    R("p2","体检生化","营养","维生素E","15.84","μg/mL","5.00–25.00","正常","2026-05-14"),
-    R("p2","体检生化","营养","维生素K","1.46","ng/mL","0.10–2.20","正常","2026-05-14"),
-    R("p2","体检生化","营养","全血铜","986.0","μg/L","713.7–1488.2","正常","2026-05-12"),
-    R("p2","体检生化","营养","全血锌","8.6","mg/L","4.6–7.8","偏高","2026-05-12"),
-    R("p2","体检生化","营养","全血镁","43.6","mg/L","31.5–45.7","正常","2026-05-12"),
-    R("p2","体检生化","营养","全血铅","19.2","μg/L","<100","正常","2026-05-12")
-  ];
-  return {
-    mode:"both",
-    members, records,
-    batches:[{id:"b0",member:"p1",way:"PDF",date:"2026-04-14",by:"家人",status:"已核对"}],
-    reminders:[
-      {id:"r1",member:"p1",kind:"复查",date:"2026-12-15",note:"到医院复查（6 个月复评）"},
-      {id:"r2",member:"p1",kind:"拿药",date:"2026-12-20",note:"早上的药将用完，请提前拿药"},
-      {id:"r3",member:"p2",kind:"复查",date:"2027-05",note:"下一次全面体检"},
-      {id:"r4",member:"p2",kind:"拿药",date:"2026-12-25",note:"常用药将用完，请提前拿药"}
-    ],
-    archives:{
-      p1:["4月营养体检报告（文字版）+ 原件照片 7 张","五维健康长期追踪记录表","干预方案 5 份","训练照片"],
-      p2:["生活方式医学健康管理评估报告（2026-05）","2026年5月体检报告（两份整理版）","心电图报告 2 份","24小时数据图"]
-    },
-    missing:{
-      p1:["血压记录（档案中为空模板）","血糖与血脂（档案中为空模板）","肝肾功能（档案中为空模板）","血常规（档案中为空模板）","身体成分（档案中为空模板）","用药清单已收到（微信截图，已核对）"],
-      p2:["用药清单","认知评估（MMSE/MoCA 未做）","心理筛查（PHQ-9/GAD-7 未做）","睡眠评估（PSQI 未做）"]
-    },
-    meds:{p1:"用药 8 种（早上 6 种 / 晚上 1 种 / 一天 3 次 1 种）",p2:"用药清单待补"},
-    medlist:{p1:[
-      {name:"利伐沙班",dose:"15mg",when:"am"},
-      {name:"达格列净片",dose:"10mg",when:"am"},
-      {name:"螺内酯",dose:"20mg",when:"am"},
-      {name:"呋塞米",dose:"20mg",when:"am"},
-      {name:"盐酸多奈哌齐片",dose:"5mg",when:"am"},
-      {name:"盐酸美金刚",dose:"10mg",when:"am"},
-      {name:"阿托伐他汀钙片",dose:"10mg",when:"pm"},
-      {name:"尼麦角林片",dose:"10mg",when:"tid"}
-    ]}
-  };
-}
-// 风险分层（示例，由医疗团队确认）
-const RISK={
-  p1:[
-    {level:"high",text:"骨密度 T −5.5 骨质疏松（显著异常）"},
-    {level:"mid",text:"维生素B12 965 偏高"},
-    {level:"mid",text:"全血铁 462.2 略低"},
-    {level:"mid",text:"全血钙 57.0 略高"},
-    {level:"mid",text:"同型半胱氨酸 14.9 接近上限"},
-    {level:"low",text:"25-羟维生素D 33.3 正常下缘"}
-  ],
-  p2:[
-    {level:"high",text:"房颤/房扑占时比 100%"},
-    {level:"high",text:"三尖瓣中-大量反流"},
-    {level:"high",text:"装有起搏器"},
-    {level:"high",text:"糖化血红蛋白 7.70% 偏高"},
-    {level:"mid",text:"全血锌 8.6 偏高"},
-    {level:"mid",text:"总胆固醇 6.48、低密度脂蛋白 4.68 偏高"},
-    {level:"mid",text:"左房增大"},
-    {level:"low",text:"维生素D 23.9 不足"},
-    {level:"low",text:"骨骼肌 17.4 偏低"},
-    {level:"low",text:"蛋白质 6.4 偏低"},
-    {level:"low",text:"身体总水分 24.3 偏低"}
-  ]
-};
-const LEVELS={
-  high:{name:"高危 · 建议尽快咨询医生",desc:"建议尽快请医生评估和处理。",services:["医生咨询","陪诊服务","复查安排"]},
-  mid:{name:"二级预防 · 医疗 + 生活方式",desc:"已有疾病或明显异常，防进展、防事件：医疗随访 + 生活方式。",services:["健康管理师跟进","定期复查提醒","营养师指导"]},
-  low:{name:"一级预防 · 生活方式为主",desc:"尚无疾病，以生活方式管理把风险降下来。",services:["生活方式课程","营养指导","运动指导","家庭照护指导"]}
-};
-const ADVICE={
-  "25-羟维生素D":"多晒太阳、饮食补充，按时复查。",
-  "总25-羟维生素D":"多晒太阳、饮食补充，按时复查。",
-  "骨骼肌":"蛋白质吃够，加上力量练习。",
-  "蛋白质":"每餐有蛋、奶、豆、鱼或肉。",
-  "身体总水分":"少量多次喝水。"
-};
+/* v3.13：演示数据（151 条记录 + 演示用药类别 + 风险示例）已移到同目录 demo-data.js，本文件只放代码。
+   demo-data.js 必须在本文件之前加载（见正文第一个 <script> 前的 <script src="demo-data.js">）。 */
+function seed(){ return jmSeedData(); }
+const RISK=window.JM_RISK;
+const LEVELS=window.JM_LEVELS;
+const ADVICE=window.JM_ADVICE;
 
 
 
@@ -1892,7 +1659,7 @@ function tabsHtml(on){
   return '<nav class="tabs">'+tt.map(x=>'<button class="'+(on===x[0]?"on":"")+'" onclick="go('+jsq(x[0])+')"><i aria-hidden="true">'+x[2]+'</i>'+t(x[1])+"</button>").join("")+"</nav>";
 }
 let BIG=true; try{ BIG=localStorage.getItem("jiamai-big")!=="0"; }catch(e){}
-let DARK=true; try{ DARK=localStorage.getItem("jiamai-dark")!=="0"; }catch(e){}
+let DARK=false; try{ const dv313=localStorage.getItem("jiamai-dark"); if(dv313!==null) DARK=(dv313==="1"); }catch(e){}
 readUrlPrefs();
 function toggleDark(){ DARK=!DARK; try{ localStorage.setItem("jiamai-dark",DARK?"1":"0"); }catch(e){} render(); }
 function toggleBig(){ BIG=!BIG; try{ localStorage.setItem("jiamai-big",BIG?"1":"0"); }catch(e){} render(); }
@@ -3048,9 +2815,8 @@ function renderInner(){
 // 图片：Tesseract.js（中文简体 + 英文）；PDF：pdf.js（有文字的 PDF 直接取字，扫描件逐页转成图片再认字）。
 // 两个程序库只在用户点「读取报告」时才从 CDN 下载一次；图片和 PDF 始终留在这个浏览器里，不上传到任何服务器。
 const OCR_LIBS={
-  tess:{src:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",sri:"sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F"},
-  pdf:{src:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",sri:"sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e",
-       worker:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js",base:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/"}
+  tess:{src:"lib/tesseract.min.js"},
+  pdf:{src:"lib/pdf.min.js",worker:"lib/pdf.worker.min.js",base:"lib/"}
 };
 const OCR_MAX_PAGES=6, OCR_MAX_SIDE=2600, OCR_MIN_SIDE=1500;
 const _libP={};
@@ -3101,7 +2867,7 @@ async function getWorker(){
   if(UP._worker) return UP._worker;
   await loadLib("tess");
   ocrUI(UP.ocrPct,t("正在下载读取程序……"));
-  const w=await Tesseract.createWorker(["chi_sim","eng"],1,{logger:m=>{ if(UP.cancel) return;
+  const w=await Tesseract.createWorker(["chi_sim","eng"],1,{workerPath:"lib/worker.min.js",corePath:"lib",langPath:"lib/tessdata",gzip:true,logger:m=>{ if(UP.cancel) return;
     const st=m&&m.status, p=m&&typeof m.progress==="number"?m.progress:0;
     if(st==="recognizing text"){ const a=UP._pg||{i:0,n:1}; ocrUI(35+60*((a.i+p)/a.n),t(OCR_STATUS[st])+" "+Math.round(p*100)+"%"); }
     else if(st&&OCR_STATUS[st]){ const order=["loading tesseract core","initializing tesseract","loading language traineddata","initializing api"]; const k=Math.max(0,order.indexOf(st)); ocrUI(3+8*k+8*p,t(OCR_STATUS[st])+(st==="loading language traineddata"?" "+Math.round(p*100)+"%":"")); } }});
@@ -3788,7 +3554,7 @@ function mystoryHtml(){
   return '<div class="card"><h2>'+t("我的故事")+"</h2>"
   +"<p>"+t("故事和健康是同一位家人的两个侧面：一次注册，两个地方都能用。")+"</p>"
   +"<p>"+t("您现在的选择是：")+"<b>"+esc(modeName)+'</b></p><div>'+modeBtns(S.mode,"pickMode")+"</div>"
-  +'<p><a href="'+STORY_URL+prefQuery()+'" target="_blank" rel="noopener"><button class="bigbtn">'+t("打开人生故事")+"</button></a></p></div>";
+  +'<p><a class="bigbtn" href="'+STORY_URL+prefQuery()+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;text-decoration:none">'+t("打开人生故事")+"</a></p></div>";
 }
 // ---------- 家庭：总览 + 家谱树 + 档案 + 建立我的家，都在这一页里 ----------
 function famGo251(id){ const el=document.getElementById(id); if(el) el.scrollIntoView(); }
@@ -4105,14 +3871,14 @@ Object.keys(ADD32).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD32[l]); });
 ICON24.pill='<path d="M10.5 3.6 20.4 13.5a5.25 5.25 0 0 1-7.4 7.4L3.6 11.5a5.25 5.25 0 0 1 6.9-7.9z"/><path d="m7.2 7.2 9.6 9.6"/>';
 // ---------- 结构化用药清单：优先读 S.medlist（seed 已带）；旧存档没有时用这份兜底（与 seed 完全一致） ----------
 const MEDLIST32={p1:[
-  {name:"利伐沙班",dose:"15mg",when:"am"},
-  {name:"达格列净片",dose:"10mg",when:"am"},
-  {name:"螺内酯",dose:"20mg",when:"am"},
-  {name:"呋塞米",dose:"20mg",when:"am"},
-  {name:"盐酸多奈哌齐片",dose:"5mg",when:"am"},
-  {name:"盐酸美金刚",dose:"10mg",when:"am"},
-  {name:"阿托伐他汀钙片",dose:"10mg",when:"pm"},
-  {name:"尼麦角林片",dose:"10mg",when:"tid"}
+  {name:"抗凝药",when:"am"},
+  {name:"降糖药",when:"am"},
+  {name:"利尿药",when:"am"},
+  {name:"利尿药",when:"am"},
+  {name:"改善认知药",when:"am"},
+  {name:"改善认知药",when:"am"},
+  {name:"降脂药",when:"pm"},
+  {name:"改善脑循环药",when:"tid"}
 ]};
 function medList(id){
   if(S&&S.medlist&&Array.isArray(S.medlist[id])&&S.medlist[id].length) return S.medlist[id];
@@ -4476,7 +4242,7 @@ render();
 </script>
 <script>
 
-// ================= v3.5_MUSE：一个账号，两个门（真实账号 + 代管家人 + 按范围分享） =================
+// ================= v3.5_MUSE：一个账号，三扇门（真实账号 + 代管家人 + 按范围分享） =================
 // 家脉和人生故事共用同一个账号系统、同一个数据库（人生故事的 Supabase 项目）：
 // 在这边注册的账号，那边也能用；选了「两者都用」，家人、代管成员、家人关系和分享都自动带过去，不用重填、不用重邀。
 // 爸爸妈妈和孩子不用注册、不用邀请：家里的大人直接把他们加进来（health_members），页面马上能用；
@@ -4484,16 +4250,16 @@ render();
 // 分享要选范围：全部 / 健康记录 / 用药 / 照护任务；照护者只能看分享到的部分，能打勾、能录常用数值，看不到没分享的病史。
 // 没登录（或连不上）时：和 v3.4 一模一样，本机演示照常用；分享面板生成的是「预览链接」，登录后生成的才是真的。
 try{ const ADD36={
-"en":{"一个账号，两个门":"One account, two doors","一次注册，家脉和人生故事都能用。":"Sign up once — the same account works for Jiamai and for Life Story.","自己注册":"Sign up yourself","大人用自己的手机号注册；也可以用邮箱。一次注册，两个门都能进。":"Adults sign up with their own phone number (email works too). One sign-up opens both doors.","受邀加入":"Join by invite","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"Siblings and caretakers open the link they received, sign up with a phone number and tap confirm — then they see the parts shared with them.","替家人注册":"Sign up for your family","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"Parents and children need no sign-up and no phone number: an adult in the family adds them directly, and their pages work right away.","用手机号":"Use a phone number","用邮箱":"Use an email","邮箱":"Email","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"Please enter a phone number or email, and choose a password (at least 6 characters).","注册好了，欢迎！":"You're signed up — welcome!","欢迎回来！":"Welcome back!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"Sign-in failed: please check the phone number (or email) and password, then try again.","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"Sign-up didn't go through: this phone number or email may already be registered — please sign in instead.","请先去邮箱里点确认链接，再回来登录。":"Please tap the confirmation link in your email first, then come back and sign in.","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"The family account can't be reached right now: you can still browse the demo and keep records on this device; sign-up and sharing take effect once you're back online.","您已登录家庭账号":"You're signed in to the family account","和人生故事共用同一个账号。":"The same account as Life Story.","您的家已经建好了":"Your family is set up","家里的事，一个人管好，兄弟姐妹一起看。":"One person keeps the family's pages in order; the siblings share the care and the view.","先把一位家人加进来，家就建好了。":"Add your first family member, and your family is set up.","分享给家人":"Share with family","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"The family cares for its elders together: you keep everyone's pages in order, then share a chosen part with a sibling or a caretaker. Once they sign up, they see exactly what you shared.","分享哪位家人":"Share which family member","全家人":"Everyone in the family","对方能看什么":"What they can see","全部":"Everything","健康记录":"Health records","用药":"Medicines","照护任务":"Care tasks","对方是谁":"Who is it for","兄弟姐妹":"A sibling","照护者":"A caretaker","只看一看":"View only","生成邀请链接":"Create invite link","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"Send this link to them. It works for 30 days; once they sign up with a phone number and tap confirm, they can see what you shared.","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"Preview link: you're not signed in to the family account, so this link only shows how it will look; links created after you sign in are the real ones.","我发出的分享":"Shares I've sent","还没有发出过分享。":"You haven't sent any shares yet.","等对方打开":"Waiting for them to open it","已被接受":"Accepted","已过期":"Expired","先存进家庭账号":"Save to the family account first","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"This family member is only on this device so far. Save them to the family account first — then a link can be sent.","把这台设备上加的家人存进家庭账号":"Save the family added on this device to the family account","爸爸妈妈想自己登录时":"If Mum or Dad want their own sign-in","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"They can sign up for their own account and claim the page you already made for them — every record is there, nothing to fill in again, and nobody has to approve it.","生成认领链接":"Create a claim link","本人已注册":"They have their own account","本人认领":"Their own claim link","分享给我看的家人":"Family shared with me","只能看，不能改":"View only — nothing can be changed","可以帮忙打勾":"Can help with the daily ticks","看看":"View","{name} 分享给您":"Shared with you by {name}","孩子已经在家庭故事那边了":"Your children are already on the Family Story side","加到健康树":"Add to the health tree","不用再填一次：点一下，孩子就进健康树。":"No typing it all again: one tap, and the child is on the health tree too.","您收到一份家庭健康分享":"You've received a family health share","注册或登录后，就能看到对方分享给您的部分。":"Sign up or sign in to see what they've shared with you.","分享收下了":"Share accepted","现在可以在「家人健康」里看分享给您的家人了。":"You can now find them under Family Health.","这个链接打不开：可能已经过期，或者已经被用过了。":"This link doesn't work: it may have expired, or it has already been used.","没有记录。":"No records yet."},
-"es":{"一个账号，两个门":"Una cuenta, dos puertas","一次注册，家脉和人生故事都能用。":"Regístrese una vez: la misma cuenta sirve para Jiamai y para Historia de Vida.","自己注册":"Regístrese usted mismo","大人用自己的手机号注册；也可以用邮箱。一次注册，两个门都能进。":"Los adultos se registran con su propio número de teléfono (también vale el correo). Un solo registro abre las dos puertas.","受邀加入":"Unirse por invitación","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"Los hermanos y cuidadores abren el enlace recibido, se registran con un número de teléfono y tocan confirmar: entonces ven las partes compartidas con ellos.","替家人注册":"Registrar a su familia","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"Los padres y los niños no necesitan registro ni teléfono: un adulto de la familia los añade directamente y sus páginas funcionan enseguida.","用手机号":"Usar un teléfono","用邮箱":"Usar un correo","邮箱":"Correo electrónico","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"Escriba un número de teléfono o un correo, y elija una contraseña (al menos 6 caracteres).","注册好了，欢迎！":"¡Registro completo, bienvenido!","欢迎回来！":"¡Bienvenido de nuevo!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"No se pudo entrar: revise el número de teléfono (o el correo) y la contraseña, e inténtelo otra vez.","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"El registro no se completó: ese teléfono o correo puede estar ya registrado; entre directamente.","请先去邮箱里点确认链接，再回来登录。":"Toque primero el enlace de confirmación en su correo y luego vuelva para entrar.","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"Ahora no se puede conectar con la cuenta familiar: puede ver la demostración y guardar datos en este aparato; el registro y el compartir funcionarán cuando vuelva la conexión.","您已登录家庭账号":"Ya entró en la cuenta familiar","和人生故事共用同一个账号。":"La misma cuenta que Historia de Vida.","您的家已经建好了":"Su familia ya está creada","家里的事，一个人管好，兄弟姐妹一起看。":"Una persona lleva las páginas de la familia; los hermanos comparten el cuidado y la vista.","先把一位家人加进来，家就建好了。":"Añada a su primer familiar y su familia quedará creada.","分享给家人":"Compartir con la familia","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"La familia cuida unida a sus mayores: usted lleva las páginas de todos y comparte una parte elegida con un hermano o un cuidador. Cuando se registren, verán exactamente lo que compartió.","分享哪位家人":"Compartir a qué familiar","全家人":"Toda la familia","对方能看什么":"Qué puede ver","全部":"Todo","健康记录":"Registros de salud","用药":"Medicamentos","照护任务":"Tareas de cuidado","对方是谁":"Para quién es","兄弟姐妹":"Un hermano o hermana","照护者":"Un cuidador","只看一看":"Solo mirar","生成邀请链接":"Crear enlace de invitación","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"Envíe este enlace a esa persona. Vale 30 días; cuando se registre con un número de teléfono y toque confirmar, verá lo que compartió.","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"Enlace de vista previa: aún no ha entrado en la cuenta familiar, así que este enlace solo muestra cómo será; los enlaces creados después de entrar son los de verdad.","我发出的分享":"Lo que he compartido","还没有发出过分享。":"Todavía no ha compartido nada.","等对方打开":"Esperando a que lo abra","已被接受":"Aceptado","已过期":"Vencido","先存进家庭账号":"Primero guárdelo en la cuenta familiar","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"Este familiar aún está solo en este aparato. Guárdelo primero en la cuenta familiar; entonces podrá enviar el enlace.","把这台设备上加的家人存进家庭账号":"Guardar en la cuenta familiar a los familiares añadidos en este aparato","爸爸妈妈想自己登录时":"Si mamá o papá quieren su propia entrada","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"Pueden registrar su propia cuenta y reclamar la página que ya creó para ellos: todos los datos están ahí, sin rellenar nada y sin esperar aprobaciones.","生成认领链接":"Crear enlace de reclamación","本人已注册":"Ya tiene su propia cuenta","本人认领":"Su enlace de reclamación","分享给我看的家人":"Familia compartida conmigo","只能看，不能改":"Solo mirar: no se puede cambiar nada","可以帮忙打勾":"Puede ayudar con las marcas diarias","看看":"Ver","{name} 分享给您":"Compartido con usted por {name}","孩子已经在家庭故事那边了":"Sus hijos ya están en el lado de Historia Familiar","加到健康树":"Añadir al árbol de salud","不用再填一次：点一下，孩子就进健康树。":"Sin escribir todo otra vez: un toque y el niño también está en el árbol de salud.","您收到一份家庭健康分享":"Ha recibido algo compartido de salud familiar","注册或登录后，就能看到对方分享给您的部分。":"Regístrese o entre para ver lo que han compartido con usted.","分享收下了":"Compartido aceptado","现在可以在「家人健康」里看分享给您的家人了。":"Ahora puede verlos en «Salud familiar».","这个链接打不开：可能已经过期，或者已经被用过了。":"Este enlace no funciona: puede haber vencido o ya haberse usado.","没有记录。":"Aún no hay registros."},
-"hi":{"一个账号，两个门":"एक खाता, दो दरवाज़े","一次注册，家脉和人生故事都能用。":"एक बार पंजीकरण करें — वही खाता 家脉 और जीवन कहानी दोनों के लिए काम करता है।","自己注册":"खुद पंजीकरण करें","大人用自己的手机号注册；也可以用邮箱。一次注册，两个门都能进。":"वयस्क अपने फ़ोन नंबर से पंजीकरण करते हैं (ईमेल भी चलता है)। एक पंजीकरण दोनों दरवाज़े खोलता है।","受邀加入":"निमंत्रण से जुड़ें","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"भाई-बहन और देखभालकर्ता मिले लिंक को खोलकर फ़ोन नंबर से पंजीकरण करें और पुष्टि दबाएँ — फिर वे अपने साथ साझा किए हिस्से देख सकते हैं।","替家人注册":"अपने परिवार के लिए पंजीकरण करें","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"माता-पिता और बच्चों को पंजीकरण या फ़ोन नंबर नहीं चाहिए: परिवार का कोई वयस्क उन्हें सीधे जोड़ देता है, और उनके पृष्ठ तुरंत काम करते हैं।","用手机号":"फ़ोन नंबर से","用邮箱":"ईमेल से","邮箱":"ईमेल","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"कृपया फ़ोन नंबर या ईमेल लिखें, और एक पासवर्ड चुनें (कम से कम 6 अक्षर)।","注册好了，欢迎！":"पंजीकरण हो गया — स्वागत है!","欢迎回来！":"फिर से स्वागत है!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"प्रवेश नहीं हुआ: कृपया फ़ोन नंबर (या ईमेल) और पासवर्ड जाँचकर फिर कोशिश करें।","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"पंजीकरण नहीं हुआ: यह फ़ोन नंबर या ईमेल पहले से पंजीकृत हो सकता है — कृपया सीधे प्रवेश करें।","请先去邮箱里点确认链接，再回来登录。":"कृपया पहले अपने ईमेल में पुष्टि लिंक दबाएँ, फिर वापस आकर प्रवेश करें।","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"अभी परिवार खाते से जुड़ नहीं पा रहा: आप डेमो देख सकते हैं और इस डिवाइस पर रिकॉर्ड रख सकते हैं; कनेक्शन लौटने पर पंजीकरण और साझाकरण काम करेगा।","您已登录家庭账号":"आप परिवार खाते में प्रवेश कर चुके हैं","和人生故事共用同一个账号。":"जीवन कहानी वाला ही खाता।","您的家已经建好了":"आपका परिवार बन गया है","家里的事，一个人管好，兄弟姐妹一起看。":"एक व्यक्ति परिवार के पृष्ठ संभालता है; भाई-बहन देखभाल और नज़र साझा करते हैं।","先把一位家人加进来，家就建好了。":"अपने पहले परिवार सदस्य को जोड़ें, और आपका परिवार बन जाएगा।","分享给家人":"परिवार के साथ साझा करें","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"परिवार मिलकर बड़ों की देखभाल करता है: आप सबके पृष्ठ संभालते हैं, फिर चुना हुआ हिस्सा भाई-बहन या देखभालकर्ता के साथ साझा करते हैं। उनके पंजीकरण के बाद वे ठीक वही देखते हैं जो आपने साझा किया।","分享哪位家人":"किस परिवार सदस्य को साझा करें","全家人":"पूरा परिवार","对方能看什么":"वे क्या देख सकते हैं","全部":"सब कुछ","健康记录":"स्वास्थ्य रिकॉर्ड","用药":"दवाएँ","照护任务":"देखभाल कार्य","对方是谁":"यह किसके लिए है","兄弟姐妹":"भाई या बहन","照护者":"देखभालकर्ता","只看一看":"केवल देखें","生成邀请链接":"निमंत्रण लिंक बनाएँ","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"यह लिंक उन्हें भेजें। यह 30 दिन चलता है; उनके फ़ोन नंबर से पंजीकरण और पुष्टि के बाद वे साझा किया हिस्सा देख सकते हैं।","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"पूर्वावलोकन लिंक: आप अभी परिवार खाते में प्रवेश नहीं किए हैं, इसलिए यह लिंक केवल रूप दिखाता है; प्रवेश के बाद बने लिंक ही असली होंगे।","我发出的分享":"मेरे भेजे साझाकरण","还没有发出过分享。":"आपने अभी कुछ साझा नहीं किया।","等对方打开":"उनके खोलने की प्रतीक्षा","已被接受":"स्वीकार हो गया","已过期":"समय समाप्त","先存进家庭账号":"पहले परिवार खाते में सहेजें","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"यह परिवार सदस्य अभी केवल इस डिवाइस पर है। पहले उसे परिवार खाते में सहेजें — फिर लिंक भेजा जा सकता है।","把这台设备上加的家人存进家庭账号":"इस डिवाइस पर जोड़े परिवार सदस्यों को परिवार खाते में सहेजें","爸爸妈妈想自己登录时":"अगर माँ या पिता अपना प्रवेश चाहते हैं","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"वे अपना खाता बनाकर आपके बनाए उनके पृष्ठ को अपना सकते हैं — सारे रिकॉर्ड वहाँ हैं, कुछ फिर से भरना नहीं, और किसी की मंज़ूरी की प्रतीक्षा नहीं।","生成认领链接":"दावा लिंक बनाएँ","本人已注册":"उनका अपना खाता है","本人认领":"उनका दावा लिंक","分享给我看的家人":"मेरे साथ साझा किया परिवार","只能看，不能改":"केवल देख सकते हैं — कुछ बदल नहीं सकते","可以帮忙打勾":"रोज़ के निशानों में मदद कर सकते हैं","看看":"देखें","{name} 分享给您":"{name} ने आपके साथ साझा किया","孩子已经在家庭故事那边了":"आपके बच्चे परिवार कहानी वाले हिस्से में पहले से हैं","加到健康树":"स्वास्थ्य वृक्ष में जोड़ें","不用再填一次：点一下，孩子就进健康树。":"सब फिर से लिखना नहीं: एक दबाव, और बच्चा स्वास्थ्य वृक्ष में भी आ गया।","您收到一份家庭健康分享":"आपको परिवार स्वास्थ्य साझाकरण मिला है","注册或登录后，就能看到对方分享给您的部分。":"पंजीकरण करें या प्रवेश करें, ताकि आप अपने साथ साझा किया हिस्सा देख सकें।","分享收下了":"साझाकरण स्वीकार हुआ","现在可以在「家人健康」里看分享给您的家人了。":"अब आप उन्हें «परिवार स्वास्थ्य» में देख सकते हैं।","这个链接打不开：可能已经过期，或者已经被用过了。":"यह लिंक काम नहीं करता: इसका समय बीत गया होगा, या यह पहले इस्तेमाल हो चुका है।","没有记录。":"अभी कोई रिकॉर्ड नहीं।"}};
+"en":{"一个账号，三扇门":"One account, three doors","一次注册，家脉和人生故事都能用。":"Sign up once — the same account works for Jiamai and for Life Story.","自己注册":"Sign up yourself","大人用自己的手机号注册；也可以用邮箱。一次注册，三扇门都能进。":"Adults sign up with their own phone number (email works too). One sign-up opens all three doors.","受邀加入":"Join by invite","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"Siblings and caretakers open the link they received, sign up with a phone number and tap confirm — then they see the parts shared with them.","替家人添加":"Add family members for them","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"Parents and children need no sign-up and no phone number: an adult in the family adds them directly, and their pages work right away.","用手机号":"Use a phone number","用邮箱":"Use an email","邮箱":"Email","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"Please enter a phone number or email, and choose a password (at least 6 characters).","注册好了，欢迎！":"You're signed up — welcome!","欢迎回来！":"Welcome back!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"Sign-in failed: please check the phone number (or email) and password, then try again.","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"Sign-up didn't go through: this phone number or email may already be registered — please sign in instead.","请先去邮箱里点确认链接，再回来登录。":"Please tap the confirmation link in your email first, then come back and sign in.","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"The family account can't be reached right now: you can still browse the demo and keep records on this device; sign-up and sharing take effect once you're back online.","您已登录家庭账号":"You're signed in to the family account","和人生故事共用同一个账号。":"The same account as Life Story.","您的家已经建好了":"Your family is set up","家里的事，一个人管好，兄弟姐妹一起看。":"One person keeps the family's pages in order; the siblings share the care and the view.","先把一位家人加进来，家就建好了。":"Add your first family member, and your family is set up.","分享给家人":"Share with family","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"The family cares for its elders together: you keep everyone's pages in order, then share a chosen part with a sibling or a caretaker. Once they sign up, they see exactly what you shared.","分享哪位家人":"Share which family member","全家人":"Everyone in the family","对方能看什么":"What they can see","全部":"Everything","健康记录":"Health records","用药":"Medicines","照护任务":"Care tasks","对方是谁":"Who is it for","兄弟姐妹":"A sibling","照护者":"A caretaker","只看一看":"View only","生成邀请链接":"Create invite link","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"Send this link to them. It works for 30 days; once they sign up with a phone number and tap confirm, they can see what you shared.","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"Preview link: you're not signed in to the family account, so this link only shows how it will look; links created after you sign in are the real ones.","我发出的分享":"Shares I've sent","还没有发出过分享。":"You haven't sent any shares yet.","等对方打开":"Waiting for them to open it","已被接受":"Accepted","已过期":"Expired","先存进家庭账号":"Save to the family account first","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"This family member is only on this device so far. Save them to the family account first — then a link can be sent.","把这台设备上加的家人存进家庭账号":"Save the family added on this device to the family account","爸爸妈妈想自己登录时":"If Mum or Dad want their own sign-in","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"They can sign up for their own account and claim the page you already made for them — every record is there, nothing to fill in again, and nobody has to approve it.","生成认领链接":"Create a claim link","本人已注册":"They have their own account","本人认领":"Their own claim link","分享给我看的家人":"Family shared with me","只能看，不能改":"View only — nothing can be changed","可以帮忙打勾":"Can help with the daily ticks","看看":"View","{name} 分享给您":"Shared with you by {name}","孩子已经在家庭故事那边了":"Your children are already on the Family Story side","加到健康树":"Add to the health tree","不用再填一次：点一下，孩子就进健康树。":"No typing it all again: one tap, and the child is on the health tree too.","您收到一份家庭健康分享":"You've received a family health share","注册或登录后，就能看到对方分享给您的部分。":"Sign up or sign in to see what they've shared with you.","分享收下了":"Share accepted","现在可以在「家人健康」里看分享给您的家人了。":"You can now find them under Family Health.","这个链接打不开：可能已经过期，或者已经被用过了。":"This link doesn't work: it may have expired, or it has already been used.","没有记录。":"No records yet."},
+"es":{"一个账号，三扇门":"Una cuenta, tres puertas","一次注册，家脉和人生故事都能用。":"Regístrese una vez: la misma cuenta sirve para Jiamai y para Historia de Vida.","自己注册":"Regístrese usted mismo","大人用自己的手机号注册；也可以用邮箱。一次注册，三扇门都能进。":"Los adultos se registran con su propio número de teléfono (también vale el correo). Un solo registro abre las tres puertas.","受邀加入":"Unirse por invitación","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"Los hermanos y cuidadores abren el enlace recibido, se registran con un número de teléfono y tocan confirmar: entonces ven las partes compartidas con ellos.","替家人添加":"Añadir a su familia","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"Los padres y los niños no necesitan registro ni teléfono: un adulto de la familia los añade directamente y sus páginas funcionan enseguida.","用手机号":"Usar un teléfono","用邮箱":"Usar un correo","邮箱":"Correo electrónico","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"Escriba un número de teléfono o un correo, y elija una contraseña (al menos 6 caracteres).","注册好了，欢迎！":"¡Registro completo, bienvenido!","欢迎回来！":"¡Bienvenido de nuevo!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"No se pudo entrar: revise el número de teléfono (o el correo) y la contraseña, e inténtelo otra vez.","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"El registro no se completó: ese teléfono o correo puede estar ya registrado; entre directamente.","请先去邮箱里点确认链接，再回来登录。":"Toque primero el enlace de confirmación en su correo y luego vuelva para entrar.","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"Ahora no se puede conectar con la cuenta familiar: puede ver la demostración y guardar datos en este aparato; el registro y el compartir funcionarán cuando vuelva la conexión.","您已登录家庭账号":"Ya entró en la cuenta familiar","和人生故事共用同一个账号。":"La misma cuenta que Historia de Vida.","您的家已经建好了":"Su familia ya está creada","家里的事，一个人管好，兄弟姐妹一起看。":"Una persona lleva las páginas de la familia; los hermanos comparten el cuidado y la vista.","先把一位家人加进来，家就建好了。":"Añada a su primer familiar y su familia quedará creada.","分享给家人":"Compartir con la familia","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"La familia cuida unida a sus mayores: usted lleva las páginas de todos y comparte una parte elegida con un hermano o un cuidador. Cuando se registren, verán exactamente lo que compartió.","分享哪位家人":"Compartir a qué familiar","全家人":"Toda la familia","对方能看什么":"Qué puede ver","全部":"Todo","健康记录":"Registros de salud","用药":"Medicamentos","照护任务":"Tareas de cuidado","对方是谁":"Para quién es","兄弟姐妹":"Un hermano o hermana","照护者":"Un cuidador","只看一看":"Solo mirar","生成邀请链接":"Crear enlace de invitación","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"Envíe este enlace a esa persona. Vale 30 días; cuando se registre con un número de teléfono y toque confirmar, verá lo que compartió.","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"Enlace de vista previa: aún no ha entrado en la cuenta familiar, así que este enlace solo muestra cómo será; los enlaces creados después de entrar son los de verdad.","我发出的分享":"Lo que he compartido","还没有发出过分享。":"Todavía no ha compartido nada.","等对方打开":"Esperando a que lo abra","已被接受":"Aceptado","已过期":"Vencido","先存进家庭账号":"Primero guárdelo en la cuenta familiar","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"Este familiar aún está solo en este aparato. Guárdelo primero en la cuenta familiar; entonces podrá enviar el enlace.","把这台设备上加的家人存进家庭账号":"Guardar en la cuenta familiar a los familiares añadidos en este aparato","爸爸妈妈想自己登录时":"Si mamá o papá quieren su propia entrada","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"Pueden registrar su propia cuenta y reclamar la página que ya creó para ellos: todos los datos están ahí, sin rellenar nada y sin esperar aprobaciones.","生成认领链接":"Crear enlace de reclamación","本人已注册":"Ya tiene su propia cuenta","本人认领":"Su enlace de reclamación","分享给我看的家人":"Familia compartida conmigo","只能看，不能改":"Solo mirar: no se puede cambiar nada","可以帮忙打勾":"Puede ayudar con las marcas diarias","看看":"Ver","{name} 分享给您":"Compartido con usted por {name}","孩子已经在家庭故事那边了":"Sus hijos ya están en el lado de Historia Familiar","加到健康树":"Añadir al árbol de salud","不用再填一次：点一下，孩子就进健康树。":"Sin escribir todo otra vez: un toque y el niño también está en el árbol de salud.","您收到一份家庭健康分享":"Ha recibido algo compartido de salud familiar","注册或登录后，就能看到对方分享给您的部分。":"Regístrese o entre para ver lo que han compartido con usted.","分享收下了":"Compartido aceptado","现在可以在「家人健康」里看分享给您的家人了。":"Ahora puede verlos en «Salud familiar».","这个链接打不开：可能已经过期，或者已经被用过了。":"Este enlace no funciona: puede haber vencido o ya haberse usado.","没有记录。":"Aún no hay registros."},
+"hi":{"一个账号，三扇门":"एक खाता, तीन दरवाज़े","一次注册，家脉和人生故事都能用。":"एक बार पंजीकरण करें — वही खाता 家脉 और जीवन कहानी दोनों के लिए काम करता है।","自己注册":"खुद पंजीकरण करें","大人用自己的手机号注册；也可以用邮箱。一次注册，三扇门都能进。":"वयस्क अपने फ़ोन नंबर से पंजीकरण करते हैं (ईमेल भी चलता है)। एक पंजीकरण तीनों दरवाज़े खोलता है।","受邀加入":"निमंत्रण से जुड़ें","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"भाई-बहन और देखभालकर्ता मिले लिंक को खोलकर फ़ोन नंबर से पंजीकरण करें और पुष्टि दबाएँ — फिर वे अपने साथ साझा किए हिस्से देख सकते हैं।","替家人添加":"अपने परिवार के सदस्यों को जोड़ें","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"माता-पिता और बच्चों को पंजीकरण या फ़ोन नंबर नहीं चाहिए: परिवार का कोई वयस्क उन्हें सीधे जोड़ देता है, और उनके पृष्ठ तुरंत काम करते हैं।","用手机号":"फ़ोन नंबर से","用邮箱":"ईमेल से","邮箱":"ईमेल","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"कृपया फ़ोन नंबर या ईमेल लिखें, और एक पासवर्ड चुनें (कम से कम 6 अक्षर)।","注册好了，欢迎！":"पंजीकरण हो गया — स्वागत है!","欢迎回来！":"फिर से स्वागत है!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"प्रवेश नहीं हुआ: कृपया फ़ोन नंबर (या ईमेल) और पासवर्ड जाँचकर फिर कोशिश करें।","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"पंजीकरण नहीं हुआ: यह फ़ोन नंबर या ईमेल पहले से पंजीकृत हो सकता है — कृपया सीधे प्रवेश करें।","请先去邮箱里点确认链接，再回来登录。":"कृपया पहले अपने ईमेल में पुष्टि लिंक दबाएँ, फिर वापस आकर प्रवेश करें।","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"अभी परिवार खाते से जुड़ नहीं पा रहा: आप डेमो देख सकते हैं और इस डिवाइस पर रिकॉर्ड रख सकते हैं; कनेक्शन लौटने पर पंजीकरण और साझाकरण काम करेगा।","您已登录家庭账号":"आप परिवार खाते में प्रवेश कर चुके हैं","和人生故事共用同一个账号。":"जीवन कहानी वाला ही खाता।","您的家已经建好了":"आपका परिवार बन गया है","家里的事，一个人管好，兄弟姐妹一起看。":"एक व्यक्ति परिवार के पृष्ठ संभालता है; भाई-बहन देखभाल और नज़र साझा करते हैं।","先把一位家人加进来，家就建好了。":"अपने पहले परिवार सदस्य को जोड़ें, और आपका परिवार बन जाएगा।","分享给家人":"परिवार के साथ साझा करें","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"परिवार मिलकर बड़ों की देखभाल करता है: आप सबके पृष्ठ संभालते हैं, फिर चुना हुआ हिस्सा भाई-बहन या देखभालकर्ता के साथ साझा करते हैं। उनके पंजीकरण के बाद वे ठीक वही देखते हैं जो आपने साझा किया।","分享哪位家人":"किस परिवार सदस्य को साझा करें","全家人":"पूरा परिवार","对方能看什么":"वे क्या देख सकते हैं","全部":"सब कुछ","健康记录":"स्वास्थ्य रिकॉर्ड","用药":"दवाएँ","照护任务":"देखभाल कार्य","对方是谁":"यह किसके लिए है","兄弟姐妹":"भाई या बहन","照护者":"देखभालकर्ता","只看一看":"केवल देखें","生成邀请链接":"निमंत्रण लिंक बनाएँ","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"यह लिंक उन्हें भेजें। यह 30 दिन चलता है; उनके फ़ोन नंबर से पंजीकरण और पुष्टि के बाद वे साझा किया हिस्सा देख सकते हैं।","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"पूर्वावलोकन लिंक: आप अभी परिवार खाते में प्रवेश नहीं किए हैं, इसलिए यह लिंक केवल रूप दिखाता है; प्रवेश के बाद बने लिंक ही असली होंगे।","我发出的分享":"मेरे भेजे साझाकरण","还没有发出过分享。":"आपने अभी कुछ साझा नहीं किया।","等对方打开":"उनके खोलने की प्रतीक्षा","已被接受":"स्वीकार हो गया","已过期":"समय समाप्त","先存进家庭账号":"पहले परिवार खाते में सहेजें","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"यह परिवार सदस्य अभी केवल इस डिवाइस पर है। पहले उसे परिवार खाते में सहेजें — फिर लिंक भेजा जा सकता है।","把这台设备上加的家人存进家庭账号":"इस डिवाइस पर जोड़े परिवार सदस्यों को परिवार खाते में सहेजें","爸爸妈妈想自己登录时":"अगर माँ या पिता अपना प्रवेश चाहते हैं","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"वे अपना खाता बनाकर आपके बनाए उनके पृष्ठ को अपना सकते हैं — सारे रिकॉर्ड वहाँ हैं, कुछ फिर से भरना नहीं, और किसी की मंज़ूरी की प्रतीक्षा नहीं।","生成认领链接":"दावा लिंक बनाएँ","本人已注册":"उनका अपना खाता है","本人认领":"उनका दावा लिंक","分享给我看的家人":"मेरे साथ साझा किया परिवार","只能看，不能改":"केवल देख सकते हैं — कुछ बदल नहीं सकते","可以帮忙打勾":"रोज़ के निशानों में मदद कर सकते हैं","看看":"देखें","{name} 分享给您":"{name} ने आपके साथ साझा किया","孩子已经在家庭故事那边了":"आपके बच्चे परिवार कहानी वाले हिस्से में पहले से हैं","加到健康树":"स्वास्थ्य वृक्ष में जोड़ें","不用再填一次：点一下，孩子就进健康树。":"सब फिर से लिखना नहीं: एक दबाव, और बच्चा स्वास्थ्य वृक्ष में भी आ गया।","您收到一份家庭健康分享":"आपको परिवार स्वास्थ्य साझाकरण मिला है","注册或登录后，就能看到对方分享给您的部分。":"पंजीकरण करें या प्रवेश करें, ताकि आप अपने साथ साझा किया हिस्सा देख सकें।","分享收下了":"साझाकरण स्वीकार हुआ","现在可以在「家人健康」里看分享给您的家人了。":"अब आप उन्हें «परिवार स्वास्थ्य» में देख सकते हैं।","这个链接打不开：可能已经过期，或者已经被用过了。":"यह लिंक काम नहीं करता: इसका समय बीत गया होगा, या यह पहले इस्तेमाल हो चुका है।","没有记录。":"अभी कोई रिकॉर्ड नहीं।"}};
 Object.keys(ADD36).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD36[l]); }); }catch(e){}
 try{ const ADD37={
 "en":{"换手机号":"Change phone number","旧手机号":"Old phone number","新手机号":"New phone number","再输入一次新手机号":"Type the new number again","两次输入的新手机号不一样，请再检查。":"The two new numbers don't match — please check them.","旧手机号对不上：请填您现在登录用的手机号。":"The old number doesn't match: please enter the number you sign in with now.","新手机号和旧的一样，不用换。":"The new number is the same as the old one — nothing to change.","手机号换好了：下次登录请用新手机号。":"Your number is changed: sign in with the new number next time.","换手机号没成功，请联网后再试一次。":"The number couldn't be changed — please try again when you're back online.","他们用自己的手机号、自己设的密码注册，密码只有他们自己知道。":"They sign up with their own phone number and their own password — only they know their password.","帮他重置密码":"Help them reset their password","密码只有本人知道，任何人都看不到——包括您。您也不需要：您本来就能打开他们的页面。":"Only they know their password; nobody can see it — not even you. And you don't need it: you can already open their page.","重设密码的链接已经发出":"The password-reset link has been sent","请让他们按链接设一个新密码；新密码不要告诉任何人。":"Ask them to use the link to set a new password — and not to tell the new password to anyone.","还没有联系电话，暂时不能重设。":"There's no contact phone for them yet, so a reset can't be sent."},
 "es":{"换手机号":"Cambiar el número de teléfono","旧手机号":"Número de teléfono anterior","新手机号":"Número de teléfono nuevo","再输入一次新手机号":"Escriba el nuevo número otra vez","两次输入的新手机号不一样，请再检查。":"Los dos números nuevos no coinciden: revíselos, por favor.","旧手机号对不上：请填您现在登录用的手机号。":"El número anterior no coincide: escriba el número con el que entra ahora.","新手机号和旧的一样，不用换。":"El número nuevo es igual que el anterior: no hay nada que cambiar.","手机号换好了：下次登录请用新手机号。":"Número cambiado: la próxima vez entre con el número nuevo.","换手机号没成功，请联网后再试一次。":"No se pudo cambiar el número: inténtelo otra vez cuando vuelva la conexión.","他们用自己的手机号、自己设的密码注册，密码只有他们自己知道。":"Se registran con su propio número de teléfono y su propia contraseña: solo ellos conocen su contraseña.","帮他重置密码":"Ayudarle a restablecer su contraseña","密码只有本人知道，任何人都看不到——包括您。您也不需要：您本来就能打开他们的页面。":"Solo ellos conocen su contraseña; nadie puede verla, ni siquiera usted. Y no la necesita: usted ya puede abrir su página.","重设密码的链接已经发出":"El enlace para restablecer la contraseña ya se envió","请让他们按链接设一个新密码；新密码不要告诉任何人。":"Pídales que usen el enlace para poner una contraseña nueva, y que no se la digan a nadie.","还没有联系电话，暂时不能重设。":"Aún no hay un teléfono de contacto para ellos, así que no se puede enviar el restablecimiento."},
 "hi":{"换手机号":"फ़ोन नंबर बदलें","旧手机号":"पुराना फ़ोन नंबर","新手机号":"नया फ़ोन नंबर","再输入一次新手机号":"नया नंबर फिर से लिखें","两次输入的新手机号不一样，请再检查。":"दोनों नए नंबर मेल नहीं खाते — कृपया जाँचें।","旧手机号对不上：请填您现在登录用的手机号。":"पुराना नंबर मेल नहीं खाता: कृपया वही नंबर लिखें जिससे आप अभी प्रवेश करते हैं।","新手机号和旧的一样，不用换。":"नया नंबर पुराने जैसा ही है — बदलने की ज़रूरत नहीं।","手机号换好了：下次登录请用新手机号。":"नंबर बदल गया: अगली बार नए नंबर से प्रवेश करें।","换手机号没成功，请联网后再试一次。":"नंबर नहीं बदला जा सका — कनेक्शन लौटने पर फिर कोशिश करें।","他们用自己的手机号、自己设的密码注册，密码只有他们自己知道。":"वे अपने फ़ोन नंबर और अपने पासवर्ड से पंजीकरण करते हैं — पासवर्ड केवल वे ही जानते हैं।","帮他重置密码":"उनका पासवर्ड रीसेट करने में मदद करें","密码只有本人知道，任何人都看不到——包括您。您也不需要：您本来就能打开他们的页面。":"पासवर्ड केवल वे ही जानते हैं; कोई उसे देख नहीं सकता — आप भी नहीं। और आपको उसकी ज़रूरत नहीं: आप उनका पृष्ठ पहले से खोल सकते हैं।","重设密码的链接已经发出":"पासवर्ड रीसेट लिंक भेज दिया गया है","请让他们按链接设一个新密码；新密码不要告诉任何人。":"उनसे कहें कि लिंक से नया पासवर्ड बनाएँ — और नया पासवर्ड किसी को न बताएँ।","还没有联系电话，暂时不能重设。":"अभी उनका संपर्क फ़ोन नहीं है, इसलिए रीसेट नहीं भेजा जा सकता।"}};
 Object.keys(ADD37).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD37[l]); }); }catch(e){}
-// ---------- 配置：和人生故事同一个 Supabase 项目（一个账号，两个门） ----------
+// ---------- 配置：和人生故事同一个 Supabase 项目（一个账号，三扇门） ----------
 // ★ Muse 维护：这里填的是人生故事项目的地址和公开密钥（公开密钥本来就写在网站代码里，和人生故事网站一样）。
 const JM35_CONFIG={ url:"https://lddjmckcecocajxxzumx.supabase.co", key:"sb_publishable_O8ux8xwuFmAIU17lheGO3g_wduIQ35G" };
 const JM35_ON=!!(JM35_CONFIG.url&&JM35_CONFIG.key);
@@ -4515,7 +4281,7 @@ function jm35BaseLink(){ try{ return location.origin+location.pathname; }catch(e
 // ---------- 连接（只在配好后才加载程序库；连不上就安安静静回到本机演示） ----------
 function jm35LoadSb(){
   if(!JM35_ON||JM35.sb||JM35.loading) return; JM35.loading=true;
-  const s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"; s.async=true;
+  const s=document.createElement("script"); s.src="lib/supabase.min.js"; s.async=true;
   s.onload=function(){ try{ JM35.sb=window.supabase.createClient(JM35_CONFIG.url,JM35_CONFIG.key); JM35.sbReady=true; jm35InitAuth(); }catch(e){ JM35.sbFailed=true; } render(); };
   s.onerror=function(){ JM35.sbFailed=true; render(); };
   document.head.appendChild(s);
@@ -4628,8 +4394,8 @@ const _accountHtml35=accountHtml;
 accountHtml=function(){
   if(!JM35_ON) return _accountHtml35();
   let h='<div class="card"><h2>'+esc(t("注册 / 登录"))+'</h2>'
-    +'<p style="margin:2px 0 8px"><b>'+esc(t("一个账号，两个门"))+'</b><br><span class="small">'+esc(t("一次注册，家脉和人生故事都能用。"))+"</span></p>";
-  const paths=[["自己注册","大人用自己的手机号注册；也可以用邮箱。一次注册，两个门都能进。"],["受邀加入","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。"],["替家人注册","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。"]];
+    +'<p style="margin:2px 0 8px"><b>'+esc(t("一个账号，三扇门"))+'</b><br><span class="small">'+esc(t("一次注册，家脉和人生故事都能用。"))+"</span></p>";
+  const paths=[["自己注册","大人用自己的手机号注册；也可以用邮箱。一次注册，三扇门都能进。"],["受邀加入","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。"],["替家人添加","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。"]];
   h+='<div style="margin:8px 0">'+paths.map(function(p,i){ return '<p style="margin:6px 0"><b>'+(i+1)+". "+esc(t(p[0]))+"</b><br><span class=\"small\">"+esc(t(p[1]))+"</span></p>"; }).join("")+"</div>";
   let inviteTok=""; try{ inviteTok=sessionStorage.getItem("jm35-invite")||""; }catch(e){}
   if(inviteTok&&JM35.sbReady&&!JM35.user) h+='<div class="notice"><b>'+esc(t("您收到一份家庭健康分享"))+"</b><br>"+esc(t("注册或登录后，就能看到对方分享给您的部分。"))+"</div>";
@@ -5080,9 +4846,9 @@ body.dark .fincat36{background:#54401f;color:#ffd873}
 // 等姐姐的账目表示例到了再照着调整）。注册还是一次：一个账号，三扇门都开。
 // 语言顺序（Helen 2026-12-09）：新内容先中文 + 英文；es/hi 暂用英文顶着（下面的 es/hi 值就是英文），等后续补译——旧文字四种语言不动。
 try{ const ADD38={
-"en":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
-"es":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家庭财务":"Finanzas familiares","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
-"hi":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家庭财务":"पारिवारिक वित्त","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."}};
+"en":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人添加":"Add family members for them","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
+"es":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家庭财务":"Finanzas familiares","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人添加":"Add family members for them","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
+"hi":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家庭财务":"पारिवारिक वित्त","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人添加":"Add family members for them","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."}};
 Object.keys(ADD38).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD38[l]); }); }catch(e){}
 // ---------- 家页：房子 + 三扇门（门本身就是入口）+ 视频位 + 小青 + 三种注册方式 ----------
 function houseHtml36(){
@@ -5103,7 +4869,7 @@ function houseHtml36(){
     +'<p style="font-size:21px"><b>'+esc(t("一次注册，三扇门都开"))+"</b></p><p>"+esc(t("同一个账号，故事、健康、财务都能进。"))+"</p>"
     +'<div class="srow"><span class="snum">1</span><div><div class="stitle">'+esc(t("自己注册"))+'</div><div class="stext">'+esc(t("大人用自己的手机号注册（也可以用邮箱）。"))+"</div></div></div>"
     +'<div class="srow"><span class="snum">2</span><div><div class="stitle">'+esc(t("邀请家人"))+'</div><div class="stext">'+esc(t("会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。"))+"</div></div></div>"
-    +'<div class="srow"><span class="snum">3</span><div><div class="stitle">'+esc(t("替家人报名"))+'</div><div class="stext">'+esc(t("爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。"))+"</div></div></div>"
+    +'<div class="srow"><span class="snum">3</span><div><div class="stitle">'+esc(t("替家人添加"))+'</div><div class="stext">'+esc(t("爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。"))+"</div></div></div>"
     +'<p><button type="button" class="bigbtn" onclick="go(\'welcome\')">'+esc(t("去注册或登录"))+"</button></p></section>";
   h+="</div>";
   return h;
@@ -5909,5 +5675,247 @@ const _medsHtml312=medsHtml;
 medsHtml=function(){ return _medsHtml312()+vtHtml312(); };
 </script>
 
+<style>
+/* ===== v3.13_MUSE：健康树主色回到石青蓝；财务页金色；复选框 44px；回到家按钮；医生视图 ===== */
+:root{--pine:#3e5c7a;--pine2:#2c4560;--soft:#e8eef5}
+body.dark{--pine:#8fb0d1;--pine2:#b9cfe6;--soft:#24364a}
+.hero{background:linear-gradient(160deg,#eef3f7,#c9d6e3)}
+body.dark .hero{background:linear-gradient(160deg,#1e2c3c,#2c4259)}
+body.finview313{--pine:#b8862f;--pine2:#8a6220;--soft:#f8eed9}
+body.dark.finview313{--pine:#d9ab55;--pine2:#e8c98a;--soft:#3a2f18}
+.finpill310.on{background:#b8862f;border-color:#b8862f}
+/* 第 28 条：全站复选框至少 44×44，整行可点 */
+input[type="checkbox"]{width:44px!important;height:44px!important;min-width:44px;min-height:44px;accent-color:var(--pine)}
+label:has(>input[type="checkbox"]){min-height:48px;cursor:pointer}
+/* 第 12 条：回到家按钮（顶栏最左，样子三站一致，颜色跟本站主色） */
+.homebtn313{display:inline-flex;align-items:center;gap:6px;min-height:44px;height:44px;padding:0 14px 0 10px;border-radius:999px;border:1.5px solid var(--pine2);color:var(--pine2);background:var(--card);font-size:16px;font-weight:700;cursor:pointer;flex:none;margin:0;font-family:inherit}
+.homebtn313 svg{flex:none}
+/* 第 7/8/9 条：三扇门照设计稿——门牌同位同大、门色 = 门后网站的颜色、说明两行底边齐 */
+.door36{padding:0}
+.door36 .plaque36{position:absolute;top:26%;left:50%;transform:translateX(-50%);width:84%;height:52px;font-size:22px}
+.door36::before,.door36::after{content:"";position:absolute;left:14%;right:26%;border:2px solid rgba(255,255,255,.18);border-radius:6px}
+.door36::before{top:56%;height:14%}
+.door36::after{top:75%;height:14%}
+.door36.d-story{background:linear-gradient(180deg,#6b8a6e,#4f6b52 55%,#3d5541);border-color:#3d5541}
+.door36.d-health{border-color:#2c4560}
+.door36.d-money{background:linear-gradient(180deg,#d7aa55,#b8862f 55%,#8a6220);border-color:#8a6220}
+.door36.d-money .plaque36{color:#8a6220}
+.door36 .knob36{top:66%;background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a24a 60%,#7c5a1d);box-shadow:none}
+.hcaps36 span{height:48px}
+@media (max-width:480px){ .door36 .plaque36{height:48px;font-size:19px} }
+/* 第 3 条：急症关口 */
+.emerg313{background:var(--t-high-soft);border:2px solid var(--t-high-fill)}
+/* 第 31 条：给医生看——大字全屏 + 打印 */
+#docview313{position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--ink);overflow:auto;padding:22px 18px 60px}
+#docview313 .dv-in{max-width:760px;margin:0 auto;font-size:24px;line-height:1.6}
+#docview313 h2{font-size:30px}
+@media print{ body>*:not(#docview313){display:none!important} #docview313{position:static;overflow:visible;padding:0} }
+.ver313{font-weight:700}
+</style>
+<script>
+// ================= v3.13_MUSE：Claude 复核清单第一、二、三、六批（Helen 已批准） =================
+// 1 用药只列类别（数据在 demo-data.js / MEDLIST32 已换）；2 B12 等归营养（demo-data.js 已改）；
+// 3 急症关口；4 分诊只用家属原话；5 开场句只填家属写的话；6 看病单去重；
+// 7–11 三扇门照设计稿 + 首页文字 + 用词统一；12 回到家按钮；13 小青答「怎么回家」；
+// 28 复选框 44px（见上方样式）；29 程序库本地化（lib/，见 OCR_LIBS 与 supabase 加载处）；
+// 30 每页版本号；31 给医生看；32 演示数据拆到 demo-data.js。
+try{ const ADDI313={
+"en":{"一个家，三扇门":"One family, three doors","爸妈的健康、一辈子的故事、家里的开销——一家人在这里一起记、一起照应。":"Mom and Dad's health, a lifetime of stories, and the household expenses — the whole family keeps track and looks after things together, right here.","全家的看病":"The family's doctor visits","用药和复查":"Medicines and check-ups","把爸妈的故事":"Mom and Dad's stories","一段段写下来":"Written down, one by one","每一笔开销":"Every expense","一个月一看":"Looked at once a month","回到家":"Home","健康树首页":"Health Tree home","家脉 测试版 v3.13":"Jiamai test version v3.13","这些情况别等看门诊，马上打 120":"Don't wait for a clinic visit in these cases — call 120 right away","吃抗凝药的老人跌倒碰到头":"An older person who takes blood thinners falls and hits their head","突然胸痛":"Sudden chest pain","一侧手脚无力或口角歪斜":"Weakness in an arm or leg on one side, or a crooked mouth","晕倒":"Fainting","喘不上气":"Can't breathe","他最近{words}，是什么原因？":"Recently, he {words} — what could be causing it?","先告诉正在看心脏的医生。":"Tell the heart doctor who already looks after him first.","看看「最近跌倒过」要问的话":"See the questions for “Had a fall recently”","给医生看":"Show the doctor","打印 / 存成 PDF":"Print / save as PDF","关掉":"Close","点左上角的小房子":"Tap the little house at the top left","替家人添加":"Add family members for them"},
+"es":{"一个家，三扇门":"Una familia, tres puertas","爸妈的健康、一辈子的故事、家里的开销——一家人在这里一起记、一起照应。":"La salud de mamá y papá, las historias de toda una vida y los gastos de la casa: la familia lo anota y lo cuida junta, aquí.","全家的看病":"Las visitas al médico de la familia","用药和复查":"Medicamentos y revisiones","把爸妈的故事":"Las historias de mamá y papá","一段段写下来":"Escritas, una a una","每一笔开销":"Cada gasto","一个月一看":"Se revisan una vez al mes","回到家":"Inicio","健康树首页":"Inicio del Árbol de Salud","家脉 测试版 v3.13":"Jiamai, versión de prueba v3.13","这些情况别等看门诊，马上打 120":"En estos casos no espere a la consulta: llame al 120 de inmediato","吃抗凝药的老人跌倒碰到头":"Una persona mayor que toma anticoagulantes se cae y se golpea la cabeza","突然胸痛":"Dolor repentino en el pecho","一侧手脚无力或口角歪斜":"Debilidad en un brazo o una pierna de un lado, o la boca torcida","晕倒":"Desmayo","喘不上气":"No poder respirar","他最近{words}，是什么原因？":"Últimamente, él {words}, ¿cuál puede ser la causa?","先告诉正在看心脏的医生。":"Cuénteselo primero al cardiólogo que ya lo atiende.","看看「最近跌倒过」要问的话":"Ver las preguntas de «Una caída reciente»","给医生看":"Mostrar al médico","打印 / 存成 PDF":"Imprimir / guardar en PDF","关掉":"Cerrar","点左上角的小房子":"Toque la casita de la parte superior izquierda","替家人添加":"Añadir a su familia"},
+"hi":{"一个家，三扇门":"एक परिवार, तीन दरवाज़े","爸妈的健康、一辈子的故事、家里的开销——一家人在这里一起记、一起照应。":"माँ-पिताजी की सेहत, ज़िंदगी भर की कहानियाँ और घर के ख़र्चे — पूरा परिवार यहाँ मिलकर सब लिखता है और संभालता है।","全家的看病":"परिवार की डॉक्टर मुलाक़ातें","用药和复查":"दवाएँ और जाँचें","把爸妈的故事":"माँ-पिताजी की कहानियाँ","一段段写下来":"एक-एक करके लिखी हुई","每一笔开销":"हर ख़र्चा","一个月一看":"महीने में एक बार देखा जाता है","回到家":"घर","健康树首页":"स्वास्थ्य वृक्ष मुखपृष्ठ","家脉 测试版 v3.13":"जियामाई परीक्षण संस्करण v3.13","这些情况别等看门诊，马上打 120":"इन हालतों में क्लिनिक का इंतज़ार न करें — तुरंत 120 पर फ़ोन करें","吃抗凝药的老人跌倒碰到头":"ख़ून पतला करने की दवा लेने वाले बुज़ुर्ग का गिरकर सिर पर चोट लगना","突然胸痛":"अचानक सीने में दर्द","一侧手脚无力或口角歪斜":"एक तरफ़ के हाथ या पैर में कमज़ोरी, या मुँह का टेढ़ा होना","晕倒":"बेहोश हो जाना","喘不上气":"साँस न आना","他最近{words}，是什么原因？":"हाल ही में, उन्हें {words} — इसकी वजह क्या हो सकती है?","先告诉正在看心脏的医生。":"पहले उस हृदय-डॉक्टर को बताएँ जो पहले से उनका इलाज कर रहे हैं।","看看「最近跌倒过」要问的话":"«हाल ही में गिर पड़े थे» के सवाल देखें","给医生看":"डॉक्टर को दिखाएँ","打印 / 存成 PDF":"प्रिंट करें / PDF में सहेजें","关掉":"बंद करें","点左上角的小房子":"ऊपर बाएँ तरफ़ बने छोटे घर को छुएँ","替家人添加":"अपने परिवार के सदस्यों को जोड़ें"}};
+Object.keys(ADDI313).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADDI313[l]); }); }catch(e){}
+// ---------- 第 9/10 条：家页只放房子——新标题、新说明、三扇门两行说明；视频位和注册说明不在家页 ----------
+houseHtml36=function(){
+  const storyHref=STORY_URL+prefQuery();
+  let h='<div class="housewrap36">';
+  h+='<div class="househead36"><h2>'+esc(t("一个家，三扇门"))+'</h2><p>'+esc(t("爸妈的健康、一辈子的故事、家里的开销——一家人在这里一起记、一起照应。"))+"</p></div>";
+  h+='<div class="house36" role="group" aria-label="'+esc(t("家脉 · 全家"))+'"><div class="hroof36"></div><div class="hwall36"><div class="hdoors36">'
+    +'<button type="button" class="door36 d-health" onclick="go(\'welcome\')"><span class="plaque36">'+esc(t("健康树"))+'</span><span class="knob36" aria-hidden="true"></span></button>'
+    +'<a class="door36 d-story" href="'+esc(storyHref)+'"><span class="plaque36">'+esc(t("家庭故事"))+'</span><span class="knob36" aria-hidden="true"></span></a>'
+    +'<button type="button" class="door36 d-money" onclick="go(\'finance\')"><span class="plaque36">'+esc(t("家庭财务"))+'</span><span class="knob36" aria-hidden="true"></span></button>'
+    +'</div><div class="hcaps36"><span>'+esc(t("全家的看病"))+"<br>"+esc(t("用药和复查"))+"</span><span>"+esc(t("把爸妈的故事"))+"<br>"+esc(t("一段段写下来"))+"</span><span>"+esc(t("每一笔开销"))+"<br>"+esc(t("一个月一看"))+"</span></div></div></div>";
+  h+='<p class="househint36">'+esc(t("点一扇门，就进去了。"))+"</p>";
+  h+='<section class="helpercard" aria-label="'+esc(XQ_NAME())+'"><div class="helperhead"><span class="helperavatar" aria-hidden="true">'+esc(XQ_NAME().charAt(0))+'</span><span class="helpername">'+esc(XQ_NAME())+'</span><span class="xq-ai">'+esc(t("小助手"))+'</span></div>'
+    +'<p class="helperline">'+esc(t("有不懂的，问小青"))+'</p>'
+    +'<div class="helperbtns"><button type="button" class="btn-big" onclick="openXqPanel()">'+esc(t("问小青"))+"</button></div></section>";
+  h+="</div>";
+  return h;
+};
+// ---------- 第 12 条：顶栏最左「回到家」；财务页顶栏写「家脉 · 家庭财务」并整页金色 ----------
+const _topbarRender313=topbarRender;
+topbarRender=function(){
+  _topbarRender313();
+  const fin=(view.tab==="finance");
+  document.body.classList.toggle("finview313",fin);
+  const inner=$("#topbar .inner"); if(!inner) return;
+  if(fin){ const sn=inner.querySelector(".sitename"); if(sn) sn.innerHTML=esc(t("家脉"))+" · "+esc(t("家庭财务"))+(LANG!=="en"?'<span class="en">Family Finance</span>':""); }
+  if(view.tab!=="house"&&!inner.querySelector(".homebtn313")){
+    const b=document.createElement("button"); b.type="button"; b.className="homebtn313"; b.setAttribute("onclick","go('house')");
+    b.innerHTML=icon("home",20)+"<span>"+esc(t("回到家"))+"</span>";
+    inner.insertBefore(b,inner.firstChild);
+  }
+};
+// ---------- 第 12 条：底部导航「首页」改名「健康树首页」 ----------
+const _navRender313=navRender;
+navRender=function(){
+  _navRender313();
+  if(view.tab!=="house"){ const s=document.querySelector('#bottomnav [data-nav="welcome"] span'); if(s) s.textContent=t("健康树首页"); }
+};
+// ---------- 第 12 条：财务页里原来的「‹ 回到家」拿掉（顶栏已经有了）；「进入健康树」留在页面里 ----------
+const _financeHtml36v313=financeHtml36;
+financeHtml36=function(){
+  let h=_financeHtml36v313();
+  h=h.replace(/<button type="button" class="btn-pill" onclick="go\('house'\)">[\s\S]*?<\/button> ?/,"");
+  return h;
+};
+// ---------- 第 1 条收尾：类别没有剂量，名单里不留空的剂量粗体 ----------
+const _medsHtml313=medsHtml;
+medsHtml=function(){ return _medsHtml313().replace(/ <b><\/b>/g,"").replace(/<b><\/b>/g,""); };
+adMedLine38=function(name,dose,when,time){ const d=String(dose||"").trim(); return String(name||"")+(d?" "+d:"")+" · "+t(medLabelOf(when))+(time?" "+time:""); };
+// ---------- 第 5 条：开场句的「最近……」只填家属自己写的话；没写就不出这一句 ----------
+adOpeningParts38=function(m,problem,changes,medCount){
+  const fam=String(AD38.extra||"").trim();
+  const change=(fam&&changes&&changes.indexOf(fam)>=0)?fam:"";
+  return { name:(m&&m.label)||"", problem:problem||"", change:change, medCount:medCount||0 };
+};
+// ---------- 第 6 条：看病单里同一句话只留一次（生成时去重，打开老单子时也去重） ----------
+const _adMake38v313=adMake38;
+adMake38=function(){
+  const before=AD38.preps.length;
+  _adMake38v313();
+  if(AD38.preps.length>before){ const p=AD38.preps[0];
+    if(p&&Array.isArray(p.sentences)){ const seen={},out=[]; p.sentences.forEach(q=>{ if(!seen[q]){ seen[q]=1; out.push(q); } }); p.sentences=out; adSave38(); } }
+};
+const _adSheet38v313=adSheet38;
+adSheet38=function(p){
+  if(p&&Array.isArray(p.sentences)){ const seen={},out=[]; p.sentences.forEach(q=>{ if(!seen[q]){ seen[q]=1; out.push(q); } }); p.sentences=out; }
+  let h=_adSheet38v313(p);
+  const i=h.indexOf("</p>");
+  if(i>=0) h=h.slice(0,i+4)+'<p><button type="button" class="bigbtn" onclick="adDoctorView313()">'+esc(t("给医生看"))+"</button></p>"+h.slice(i+4);
+  return h;
+};
+// ---------- 第 31 条：给医生看——大字全屏一页，能打印 / 存成 PDF ----------
+function adDoctorView313(){
+  const p=AD38.preps.find(x=>x.id===AD38.openId); if(!p) return;
+  adDoctorClose313();
+  const sents=(Array.isArray(p.sentences)&&p.sentences.length)?p.sentences:((Array.isArray(p.questions)&&p.questions.length)?p.questions:[]);
+  const opening=p.openingParts?adOpeningFrom38(p.openingParts,false):(p.opening||"");
+  const ASK3=["我主要是什么毛病？","我需要做什么？","为什么这对我重要？"];
+  let h='<div class="dv-in"><p><button type="button" class="ghost" onclick="adDoctorClose313()">✕ '+esc(t("关掉"))+'</button> <button type="button" class="bigbtn" onclick="window.print()">'+esc(t("打印 / 存成 PDF"))+"</button></p>"
+    +"<h2>"+esc(t("看病单"))+" · "+esc(p.memberName||"")+"</h2><p>"+esc(p.date||"")+" · "+esc(p.problem||"")+"</p>"
+    +"<h3>"+esc(t("每次看病，先问这三句"))+"</h3>"+ASK3.map((q,i)=>"<p><b>"+(i+1)+".</b> "+esc(t(q))+"</p>").join("")
+    +(opening?'<h3>'+esc(t("我要说的话"))+'</h3><p style="font-size:26px;line-height:1.55">'+esc(opening)+"</p>":"")
+    +(sents.length?'<ol style="font-size:24px;line-height:1.6;margin-left:26px;padding:0">'+sents.map(q=>"<li>"+esc(t(q))+"</li>").join("")+"<li>"+esc(t("还有什么我们应该知道、但还没有问到的吗？"))+"</li></ol>":"")
+    +(p.changes&&p.changes.length?'<h3>'+esc(t("先告诉医生"))+'</h3><ul style="margin-left:22px;padding:0">'+p.changes.map(c=>"<li>"+esc(c)+"</li>").join("")+"</ul>":"")
+    +'<h3>'+esc(t("现在吃的药"))+"</h3>"+((p.meds&&p.meds.length)?'<ul style="margin-left:22px;padding:0">'+p.meds.map(d=>"<li>"+esc(adMedLine38(d.name,d.dose,d.when,d.time))+"</li>").join("")+"</ul>":'<p>'+esc(t("还没有登记药物"))+"</p>")
+    +(p.notes?'<h3>'+esc(t("医生说的话"))+"</h3><p>"+esc(p.notes)+"</p>":"")
+    +"</div>";
+  const d=document.createElement("div"); d.id="docview313"; d.setAttribute("role","dialog"); d.innerHTML=h;
+  document.body.appendChild(d); window.scrollTo(0,0);
+}
+function adDoctorClose313(){ const d=document.getElementById("docview313"); if(d) d.remove(); }
+// ---------- 第 3 条：急症关口固定在「说说新情况」上方 ----------
+function adEmergHtml313(){
+  const items=["吃抗凝药的老人跌倒碰到头","突然胸痛","一侧手脚无力或口角歪斜","晕倒","喘不上气"];
+  return '<div class="card emerg313"><h3 style="margin-top:0">🚨 '+esc(t("这些情况别等看门诊，马上打 120"))+'</h3><ul style="margin:6px 0 6px 22px;padding:0;font-size:19px">'+items.map(x=>"<li>"+esc(t(x))+"</li>").join("")+"</ul></div>";
+}
+const _askdocHtml38v313=askdocHtml38;
+askdocHtml38=function(){
+  let h=_askdocHtml38v313();
+  const idx=h.indexOf('id="ad-sym"');
+  if(idx>=0){ const cs=h.lastIndexOf('<div class="card">',idx); if(cs>=0) h=h.slice(0,cs)+adEmergHtml313()+h.slice(cs); }
+  return h;
+};
+// ---------- 第 4 条：分诊只用家属自己写的话，不替家属加症状；头晕+跌倒+心律问题 → 先告诉看心脏的医生 ----------
+adSymHtml39=function(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const INP='style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"';
+  let h='<div class="card"><h3>'+esc(t("说说新情况"))+'</h3>'
+    +'<p><label>'+esc(t("最近有什么不舒服，或者新发生的事"))+'<br><textarea id="ad-sym" rows="3" '+INP+' placeholder="'+esc(t("例如：最近喘气费劲，还老咳嗽"))+'">'+esc(AD39.symText||"")+"</textarea></label></p>"
+    +'<p class="small" id="ad-sym-status" aria-live="polite" style="margin:0"></p>'
+    +'<p><button type="button" class="bigbtn" onclick="adSymGo39()">'+esc(t("帮我看看"))+"</button>"
+    +(SR?' <button type="button" class="btn-pill" onclick="adListen39()">'+icon("mic",20)+esc(t("说话"))+"</button>":"")
+    +"</p>";
+  if(AD39.symHit!==null){
+    const words=String(AD39.symAsked||"").trim().replace(/^最近\s*/,"");
+    if(AD39.symHit.length>1) h+='<p><b>'+esc(t("您可能需要看不止一个科，每个问题有自己的科"))+"</b></p>";
+    if(!AD39.symHit.length) h+='<p>'+esc(t("小青还分不出来。可以先看全科或内科，把情况慢慢说给医生听。"))+"</p>";
+    if(words){
+      const fq=t("他最近{words}，是什么原因？").replace("{words}",words);
+      h+='<div style="padding:8px 0;border-top:1px solid var(--line)">'+adRow39(fq, Array.isArray(AD38.qsSel)&&AD38.qsSel.indexOf(fq)>=0)+"</div>";
+    }
+    AD39.symHit.forEach(s=>{
+      const dept=adDept39(s);
+      h+='<div style="padding:8px 0;border-top:1px solid var(--line)"><p style="margin:0 0 4px"><b>'+esc(t("这像是{sys}方面的事").replace("{sys}",sysName(s)))+"</b></p>"
+        +(dept?'<p style="margin:0 0 4px">'+esc(t("建议看这个科"))+"：<b>"+esc(t(dept))+"</b></p>":"");
+      const gen=(AD_SYMQ39[s]||[])[1];
+      if(gen) h+=adRow39(gen, Array.isArray(AD38.qsSel)&&AD38.qsSel.indexOf(gen)>=0);
+      h+="</div>";
+    });
+    const m=adMember38();
+    const heartHist=m?recs(m.id).some(r=>/房颤|房扑|起搏器|心律/.test(String(r.name||"")+String(r.flag||""))):false;
+    if(words&&/头晕/.test(words)&&/跌|摔/.test(words)&&heartHist){
+      h+='<div style="padding:8px 0;border-top:1px solid var(--line)"><p style="margin:0 0 6px"><b>'+esc(t("先告诉正在看心脏的医生。"))+'</b></p><p><button type="button" class="ghost" onclick="adSit39(\'最近跌倒过\')">'+esc(t("看看「最近跌倒过」要问的话"))+"</button></p></div>";
+    }
+    const cross=adCross39();
+    const onC=!Array.isArray(AD38.qsSel)||AD38.qsSel.indexOf(cross)>=0;
+    h+='<div style="padding:8px 0;border-top:1px solid var(--line)">'+adRow39(cross,onC)+"</div>";
+    h+='<p class="small">'+esc(t("这些是信息性建议，不是医疗意见；先和自己的医生确认。"))+"</p>";
+  }
+  h+="</div>";
+  return h;
+};
+// ---------- 第 13 条：小青回答「怎么回家？」 ----------
+try{ XQ_INTENTS.splice(3,0,["gohome",/怎么回家|回到家|回家的路|go home|back home|volver a casa|घर कैसे|घर जाना/i]); XQ_ANS.gohome="点左上角的小房子"; }catch(e){}
+// ---------- 第 30 条：每页底部版本号 ----------
+const _renderInner0v313=renderInner0;
+renderInner0=function(){
+  _renderInner0v313();
+  const foot=$("#site-foot");
+  if(foot) foot.innerHTML=esc(t("家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。"))+'<br><span class="ver313">'+esc(t("家脉 测试版 v3.13"))+"</span>";
+};
+render();
+</script>
+<style>
+/* ===== v3.13.1_MUSE：Claude 冒烟测试五处修复 ===== */
+/* 修复 1：非中文门牌允许两行、字号随语言变小；大字模式门牌稍宽（中文不变） */
+.housewrap36.hw-en .door36 .plaque36,.housewrap36.hw-es .door36 .plaque36,.housewrap36.hw-hi .door36 .plaque36{white-space:normal;line-height:1.15;font-size:15px}
+.housewrap36.hw-es .door36 .plaque36{font-size:14px}
+body.big .door36 .plaque36{width:92%}
+.housewrap36.hw-en .hcaps36 span,.housewrap36.hw-es .hcaps36 span,.housewrap36.hw-hi .hcaps36 span{line-height:1.35}
+</style>
+<script>
+"use strict";
+/* ================= v3.13.1_MUSE：Claude 冒烟测试五处修复 =================
+   1) 非中文门牌溢出：门牌允许两行 + 按语言小字号（上方 CSS，靠 housewrap 的 hw-<lang> 类）；
+      说明改短句（下方词典覆盖）。大字模式门牌加宽到 92%。
+   2) 缺翻译：故事门 es/hi 不再是英文；印地语的「点一扇门」行补上印地语。
+   3) 分诊「最近」重复：已在 adSymHtml39 里把家属原话开头的「最近」先去掉再拼（直接改）。
+   4) 「打开人生故事」链接高度 ≥44px（直接改我的故事页那一行）。
+   5) 财务页隐藏健康树的底部导航（下方 navRender 包装）。 */
+const FIX131={
+"en":{"全家的看病":"Health & medicines","用药和复查":"","把爸妈的故事":"Family stories","一段段写下来":"","每一笔开销":"Monthly spending","一个月一看":"","家脉 测试版 v3.13.1":"Jiamai test version v3.13.1"},
+"es":{"家庭故事":"Historias familiares","点一扇门，就进去了。":"Toque una puerta y entre.","全家的看病":"Salud y medicinas","用药和复查":"","把爸妈的故事":"Historias familiares","一段段写下来":"","每一笔开销":"Gastos del mes","一个月一看":"","家脉 测试版 v3.13.1":"Jiamai, versión de prueba v3.13.1"},
+"hi":{"家庭故事":"पारिवारिक कहानियाँ","点一扇门，就进去了。":"किसी दरवाज़े को छुएँ — अंदर चले जाएँगे।","全家的看病":"सेहत और दवाएँ","用药和复查":"","把爸妈的故事":"परिवार की कहानियाँ","一段段写下来":"","每一笔开销":"महीने का ख़र्च","一个月一看":"","家脉 测试版 v3.13.1":"जियामाई परीक्षण संस्करण v3.13.1"}};
+["en","es","hi"].forEach(l=>{ if(typeof I18N!=="undefined"&&I18N[l]) Object.assign(I18N[l],FIX131[l]); });
+// 家页容器加语言类（门牌 CSS 用）
+const _houseHtml36v131=houseHtml36;
+houseHtml36=function(){ return _houseHtml36v131().replace('<div class="housewrap36">','<div class="housewrap36 hw-'+LANG+'">'); };
+// 修复 5：财务页不显示健康树的底部导航
+const _navRender131=navRender;
+navRender=function(){
+  _navRender131();
+  if(view.tab==="finance"){ const nav=$("#bottomnav"); if(nav) nav.style.display="none"; const app=$("#app"); if(app) app.style.paddingBottom="24px"; }
+};
+// 版本号 v3.13.1
+const _renderInner0v131=renderInner0;
+renderInner0=function(){
+  _renderInner0v131();
+  const vs=document.querySelector("#site-foot .ver313");
+  if(vs) vs.textContent=t("家脉 测试版 v3.13.1");
+};
+render();
+</script>
 </body>
 </html>
+
