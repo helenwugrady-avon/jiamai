@@ -351,6 +351,15 @@ body.dark .fnode.sel{background:#4a3a20}body.dark .consent,body.dark .hicard{bac
 .ln-row>div:nth-of-type(1),.ln-row>div:nth-of-type(2),.ln-row>div:nth-of-type(5),.ln-row>div:nth-of-type(6),.ln-row>.ocrbadge{grid-column:1/-1}
 .ln-row label{font-size:15px}
 .ln-row.auto{border-color:#e9a96b}
+/* ===== v2.6_MUSE：欢迎页 + 小助手按钮修复（Grok 建议修法） ===== */
+#xq-fab{right:12px;bottom:calc(var(--nav,76px) + 12px + env(safe-area-inset-bottom))}
+@media (max-width:480px){
+  #xq-fab{width:56px;height:56px;min-height:56px;padding:0;border-radius:50%;justify-content:center;gap:0}
+  #xq-fab>span:not(.fabav){display:none}
+  #xq-fab .fabdot{top:0;right:0}
+}
+.ftree-row{padding-right:72px}
+.welcomebtns p{margin:10px 0}
 </style>
 </head>
 <body>
@@ -3806,6 +3815,108 @@ function renderInner(){
   else if(changed) window.scrollTo(0,0);
   if(changed&&V_AUTO&&voiceOn()) speakNow(xqText(),"view");
 }
+
+// ================= v2.6_MUSE：欢迎页（落地屏：Grok 方案 + Helen 合并）+ 小助手按钮修复 =================
+try{ const ADD6={"en": {"我不是医生：不做诊断，不给用药或治疗建议。": "I'm not a doctor: I don't diagnose, and I give no medication or treatment advice.", "怎么用": "How to use", "选人": "Pick a person", "读报告或填写": "Read a report or type it in", "核对": "Check it"}, "es": {"我不是医生：不做诊断，不给用药或治疗建议。": "No soy médica: no diagnostico ni doy consejos de medicación o tratamiento.", "怎么用": "Cómo se usa", "选人": "Elegir a la persona", "读报告或填写": "Leer un informe o escribir los datos", "核对": "Revisar"}, "hi": {"我不是医生：不做诊断，不给用药或治疗建议。": "मैं डॉक्टर नहीं हूँ: मैं निदान नहीं करती, न दवा या इलाज की सलाह देती हूँ।", "怎么用": "कैसे इस्तेमाल करें", "选人": "व्यक्ति चुनें", "读报告或填写": "रिपोर्ट पढ़ें या भरें", "核对": "जाँचें"}}; Object.keys(ADD6).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD6[l]); }); }catch(e){}
+// ---------- 欢迎页：打开网站先看到这一屏（不是底部导航里的标签） ----------
+function goWelcome(){ view.tab="welcome"; render(); }
+function welcomeHtml(){
+  const greet=t("您好，我是小青，家脉的小助手。");
+  const notdoc=t("我不是医生：不做诊断，不给用药或治疗建议。");
+  let h='<div class="hero"><div class="in"><h2 class="ht">'+t("一家人，一起种一棵健康树")+'</h2><p>'+t("把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒")+'</p></div></div>';
+  h+='<section class="helpercard" aria-label="'+esc(XQ_NAME())+'"><div class="helperhead"><span class="helperavatar" aria-hidden="true">'+esc(XQ_NAME().charAt(0))+'</span><span class="helpername">'+esc(XQ_NAME())+'</span><span class="xq-ai">'+esc(t("小助手"))+'</span></div>'
+    +'<p class="helperline">'+esc(greet)+'</p><p class="helperline">'+esc(notdoc)+'</p>'
+    +(ttsOK()?'<div class="helperbtns">'+speakBtn("welcome",greet+" "+notdoc,t("🔊 点这里，听小青说话"),"btn-big")+"</div>":"")
+    +"</section>";
+  h+='<div class="card welcomebtns">'
+    +'<p><button type="button" class="btn-big" onclick="go(\'myhealth\')">'+esc(t("我的健康"))+"</button></p>"
+    +'<p><button type="button" class="btn-big" onclick="go(\'family\')">'+esc(t("家人健康"))+"</button></p>"
+    +'<p><button type="button" class="btn-big" onclick="go(\'upload\')">'+esc(t("数据录入"))+"</button></p></div>";
+  h+=accountHtml();
+  h+='<p style="text-align:center"><button class="ghost" onclick="go(\'demo\')">'+t("先看看演示")+"</button></p>";
+  h+='<div class="card"><h2>'+t("显示")+'</h2><p><button type="button" class="ghost" onclick="toggleBig()">'+esc(t(BIG?"字变小":"字更大"))+'</button> <button type="button" class="ghost" onclick="toggleDark()">'+esc(t(DARK?"浅色":"深色"))+"</button></p></div>";
+  h+='<div class="card"><h2>'+t("怎么用")+'</h2><ol style="margin:6px 0 6px 22px;padding:0"><li>'+t("选人")+"</li><li>"+t("读报告或填写")+"</li><li>"+t("核对")+"</li></ol></div>";
+  return h;
+}
+// ---------- 顶栏：点站名回到欢迎页（其余同 v2.5） ----------
+function topbarRender(){
+  let tb=$("#topbar"); if(!tb){ tb=document.createElement("header"); tb.id="topbar"; const app=$("#app"); app.parentNode.insertBefore(tb,app); }
+  tb.innerHTML='<div class="inner"><button type="button" class="sitename" onclick="goWelcome()">'+esc(t("家脉"))+" · "+esc(t("健康树"))+(LANG!=="en"?'<span class="en">Family Health Tree</span>':"")+"</button>"
+   +'<div class="langgroup"><button type="button" class="langchip" onclick="go(\'settings\')" aria-label="'+esc(t("语言"))+'">🌐 '+LANGNAME[LANG]+'</button>'
+   +'<button type="button" class="langchip gearbtn'+(view.tab==="settings"?" on":"")+'" id="gear-btn" onclick="go(\'settings\')">'+icon("gear",22)+"<span>"+esc(t("设置"))+"</span></button></div></div>";
+}
+// ---------- 底部导航：欢迎页上先藏起来（小助手按钮照常显示），进站后同 v2.5.1 ----------
+function navRender(){
+  let nav=$("#bottomnav"); if(!nav){ nav=document.createElement("nav"); nav.id="bottomnav"; document.body.appendChild(nav); }
+  const app=$("#app");
+  const tbh=($("#topbar")||{}).offsetHeight||60; document.documentElement.style.setProperty("--tb",tbh+"px");
+  if(view.tab==="welcome"){
+    nav.style.display="none"; nav.innerHTML="";
+    document.documentElement.style.setProperty("--nav","0px");
+    if(app) app.style.paddingBottom="104px";
+    fabRender();
+    return;
+  }
+  nav.style.display="";
+  nav.setAttribute("aria-label",t("主要页面"));
+  const act=activeNav();
+  nav.innerHTML='<div class="inner">'+NAV6.map(x=>'<button type="button" data-nav="'+x[0]+'" class="'+(act===x[0]?"on":"")+'"'+(act===x[0]?' aria-current="page"':"")+' onclick="go(\''+x[0]+'\')">'+icon(x[2],30)+"<span>"+esc(t(x[1]))+"</span></button>").join("")+"</div>";
+  const nh=nav.offsetHeight||74; if(app) app.style.paddingBottom=(nh+96)+"px";
+  document.documentElement.style.setProperty("--nav",nh+"px");
+  fabRender();
+}
+// ---------- 小助手在欢迎页上说的话 ----------
+function xqLines(){
+  const v=view.tab, out=[];
+  if(v==="person"){ const l=personLines(view.person); if(view.person===S.meId) l[0]={txt:t("这是你自己的健康页，用的是示例数据。")}; return l.concat([{txt:t("要加新的检查结果，点「＋ 给他/她录入数据」，我会一步一步带您做。")}]); }
+  if(v==="welcome") return [{txt:t("您好，我是小青，家脉的小助手。")},{txt:t("我不是医生：不做诊断，不给用药或治疗建议。")}];
+  if(v==="me") out.push({txt:t("您好，我是小青，家脉的小助手。")},{txt:t("先告诉我哪一位是您自己：点家谱上的名字。")});
+  else if(v==="family") out.push({txt:t("这是家人健康：家谱上点一位家人，就能看他的健康页。灰色的是还没有数据的家人，家谱里没有的人，点「＋ 添加家人」。")});
+  else if(v==="entry") out.push({txt:UP.member? tf("现在是给{name}录入数据。照着四步做：第二步选怎么加，第三步填数值，第四步保存。",{name:(member(UP.member)||{}).label||""}) : t("请先在家谱上点选要录入的人")});
+  else if(v==="freq") out.push({txt:t("这里记常测的几个数，比如血压、体重。填上数值和日期，点保存，再去核对。")});
+  else if(v==="settings") out.push({txt:t("这是设置：改字的大小和颜色、语言、声音、谁是你自己、导入导出家谱、隐私说明，都在这里。")});
+  if(v==="family"){ const n=S.batches.filter(b=>b.status==="待核对").length; if(n) out.push({txt:tf("有 {n} 批记录在等核对。",{n:n})}); upcoming(14).slice(0,3).forEach(x=>out.push({txt:t("提醒：")+remLine(x)})); }
+  return out;
+}
+// ---------- 渲染：欢迎页排在六个主页面之前 ----------
+function renderInner(){
+  ensureMe();
+  const legacy={dash:"family",tree:"family",archive:"family",setup:"family",entry:"upload",me:"myhealth",xq:"myhealth"};
+  if(legacy[view.tab]) view.tab=legacy[view.tab];
+  const sig=view.tab+"|"+(view.person||"")+"|"+(UP.member||"");
+  const changed=sig!==V_SIG; V_SIG=sig;
+  if(view.hiBatch&&view.tab!=="person") view.hiBatch=null;
+  renderInner0();
+  document.body.classList.toggle("big",BIG); document.body.classList.toggle("dark",DARK);
+  const app=$("#app");
+  if(view.tab==="welcome") app.innerHTML=welcomeHtml();
+  else if(view.tab==="home") app.innerHTML=homeHtml();
+  else if(view.tab==="demo") app.innerHTML=demoHtml();
+  else if(view.tab==="myhealth") app.innerHTML=myHealthHtml();
+  else if(view.tab==="mystory") app.innerHTML=mystoryHtml();
+  else if(view.tab==="family") app.innerHTML=familyViewHtml();
+  else if(view.tab==="upload") app.innerHTML=entryHtml();
+  else if(view.tab==="settings") app.innerHTML=backBtnHtml2("home")+settingsHtml();
+  if(view.tab==="person"){
+    const m=member(view.person);
+    const head=app.querySelector(".person-head");
+    if(head&&m){ head.insertAdjacentHTML("afterend",'<p style="margin:12px 0"><button type="button" class="btn-big" id="entry-btn" onclick="startEntry('+jsq(m.id)+')">'+esc(tf("＋ 给{name}录入数据",{name:m.label}))+"</button></p>"+hiCardHtml(m.id)+xqAlertInline());
+      if(m.id===S.meId) head.insertAdjacentHTML("beforebegin",'<div class="hero"><div class="in"><h2 class="ht">'+t("一家人，一起种一棵健康树")+"</h2><p>"+t("把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒")+"</p></div></div>"); }
+    if(view.person!==S.meId) app.insertAdjacentHTML("afterbegin",backBtnHtml2(view.personFrom251||"family"));
+  }
+  if(view.tab==="freq") app.insertAdjacentHTML("afterbegin",backBtnHtml2("upload"));
+  if(STATE_RESET&&!$("#reset-note")) app.insertAdjacentHTML("afterbegin",'<div class="notice" id="reset-note">'+esc(t("存储的数据无法读取，已换回示例数据。"))+"</div>");
+  topbarRender(); navRender(); updSpeakBtns();
+  if(view.tab==="person"&&view.hiBatch){ const c=$("#hi-card"); if(c) setTimeout(()=>c.scrollIntoView({block:"start"}),30); }
+  else if(changed) window.scrollTo(0,0);
+  if(changed&&V_AUTO&&voiceOn()) speakNow(xqText(),"view");
+}
+// ---------- 起始页：网址带 ?tab= 时直达对应页面，否则先看欢迎页 ----------
+(function(){
+  let tp=null; try{ tp=new URLSearchParams(window.location.search).get("tab"); }catch(e){}
+  const m={me:"myhealth",family:"family",entry:"upload",home:"home",demo:"demo",myhealth:"myhealth",mystory:"mystory",upload:"upload",settings:"settings",dash:"family",tree:"family",archive:"family",setup:"family",welcome:"welcome"};
+  view.tab=(tp&&m[tp])?m[tp]:"welcome";
+})();
 
 S=loadState(); ensureMe();
 render();
