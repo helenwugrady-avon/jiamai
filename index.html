@@ -3934,19 +3934,12 @@ function activeNav(){
   if(v==="myhealth"||v==="family"||v==="upload") return v;
   return "";
 }
-// ---------- 底部导航：正好 3 个带字标签（图标 + 文字，点中高亮）；欢迎页上隐藏 ----------
+// ---------- 底部导航：正好 3 个带字标签（图标 + 文字，点中高亮）；欢迎页上也一直显示（同人生故事） ----------
 function navRender(){
   const NAVT=[["myhealth","我的健康","heart"],["family","家人健康","users"],["upload","数据录入","pen"]];
   let nav=$("#bottomnav"); if(!nav){ nav=document.createElement("nav"); nav.id="bottomnav"; document.body.appendChild(nav); }
   const app=$("#app");
   const tbh=($("#topbar")||{}).offsetHeight||60; document.documentElement.style.setProperty("--tb",tbh+"px");
-  if(view.tab==="welcome"){
-    nav.style.display="none"; nav.innerHTML="";
-    document.documentElement.style.setProperty("--nav","0px");
-    if(app) app.style.paddingBottom="104px";
-    fabRender();
-    return;
-  }
   nav.style.display="";
   nav.setAttribute("aria-label",t("主要页面"));
   const act=activeNav();
@@ -3971,10 +3964,6 @@ function welcomeHtml(){
     +'<p class="helperline">'+esc(greet)+'</p><p class="helperline">'+esc(notdoc)+'</p>'
     +(ttsOK()?'<div class="helperbtns">'+speakBtn("welcome",greet+" "+notdoc,t("🔊 点这里，听小青说话"),"btn-big")+"</div>":"")
     +"</section>";
-  h+='<div class="card welcomebtns">'
-    +'<p><button type="button" class="btn-big" onclick="go(\'myhealth\')">'+esc(t("我的健康"))+"</button></p>"
-    +'<p><button type="button" class="btn-big" onclick="go(\'family\')">'+esc(t("家人健康"))+"</button></p>"
-    +'<p><button type="button" class="btn-big" onclick="go(\'upload\')">'+esc(t("数据录入"))+"</button></p></div>";
   h+=accountHtml();
   h+='<p style="text-align:center"><button class="ghost" onclick="go(\'demo\')">'+t("先看看演示")+'</button> <button class="ghost" onclick="go(\'mystory\')">'+t("我的故事")+'</button></p>';
   h+='<div class="card"><h2>'+t("显示")+'</h2><p><button type="button" class="ghost" onclick="toggleBig()">'+esc(t(BIG?"字变小":"字更大"))+'</button> <button type="button" class="ghost" onclick="toggleDark()">'+esc(t(DARK?"浅色":"深色"))+"</button></p></div>";
