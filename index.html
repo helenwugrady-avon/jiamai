@@ -4474,5 +4474,722 @@ medsHtml=function(){
 };
 render();
 </script>
+<script>
+
+// ================= v3.5_MUSE：一个账号，两个门（真实账号 + 代管家人 + 按范围分享） =================
+// 家脉和人生故事共用同一个账号系统、同一个数据库（人生故事的 Supabase 项目）：
+// 在这边注册的账号，那边也能用；选了「两者都用」，家人、代管成员、家人关系和分享都自动带过去，不用重填、不用重邀。
+// 爸爸妈妈和孩子不用注册、不用邀请：家里的大人直接把他们加进来（health_members），页面马上能用；
+// 他们以后想自己登录，是「认领」自己已有的页面，可选、不用等批准。邀请链接只发给会有自己账号的大人（兄弟姐妹、照护者）。
+// 分享要选范围：全部 / 健康记录 / 用药 / 照护任务；照护者只能看分享到的部分，能打勾、能录常用数值，看不到没分享的病史。
+// 没登录（或连不上）时：和 v3.4 一模一样，本机演示照常用；分享面板生成的是「预览链接」，登录后生成的才是真的。
+try{ const ADD36={
+"en":{"一个账号，两个门":"One account, two doors","一次注册，家脉和人生故事都能用。":"Sign up once — the same account works for Jiamai and for Life Story.","自己注册":"Sign up yourself","大人用自己的手机号注册；也可以用邮箱。一次注册，两个门都能进。":"Adults sign up with their own phone number (email works too). One sign-up opens both doors.","受邀加入":"Join by invite","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"Siblings and caretakers open the link they received, sign up with a phone number and tap confirm — then they see the parts shared with them.","替家人注册":"Sign up for your family","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"Parents and children need no sign-up and no phone number: an adult in the family adds them directly, and their pages work right away.","用手机号":"Use a phone number","用邮箱":"Use an email","邮箱":"Email","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"Please enter a phone number or email, and choose a password (at least 6 characters).","注册好了，欢迎！":"You're signed up — welcome!","欢迎回来！":"Welcome back!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"Sign-in failed: please check the phone number (or email) and password, then try again.","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"Sign-up didn't go through: this phone number or email may already be registered — please sign in instead.","请先去邮箱里点确认链接，再回来登录。":"Please tap the confirmation link in your email first, then come back and sign in.","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"The family account can't be reached right now: you can still browse the demo and keep records on this device; sign-up and sharing take effect once you're back online.","您已登录家庭账号":"You're signed in to the family account","和人生故事共用同一个账号。":"The same account as Life Story.","您的家已经建好了":"Your family is set up","家里的事，一个人管好，兄弟姐妹一起看。":"One person keeps the family's pages in order; the siblings share the care and the view.","先把一位家人加进来，家就建好了。":"Add your first family member, and your family is set up.","分享给家人":"Share with family","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"The family cares for its elders together: you keep everyone's pages in order, then share a chosen part with a sibling or a caretaker. Once they sign up, they see exactly what you shared.","分享哪位家人":"Share which family member","全家人":"Everyone in the family","对方能看什么":"What they can see","全部":"Everything","健康记录":"Health records","用药":"Medicines","照护任务":"Care tasks","对方是谁":"Who is it for","兄弟姐妹":"A sibling","照护者":"A caretaker","只看一看":"View only","生成邀请链接":"Create invite link","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"Send this link to them. It works for 30 days; once they sign up with a phone number and tap confirm, they can see what you shared.","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"Preview link: you're not signed in to the family account, so this link only shows how it will look; links created after you sign in are the real ones.","我发出的分享":"Shares I've sent","还没有发出过分享。":"You haven't sent any shares yet.","等对方打开":"Waiting for them to open it","已被接受":"Accepted","已过期":"Expired","先存进家庭账号":"Save to the family account first","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"This family member is only on this device so far. Save them to the family account first — then a link can be sent.","把这台设备上加的家人存进家庭账号":"Save the family added on this device to the family account","爸爸妈妈想自己登录时":"If Mum or Dad want their own sign-in","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"They can sign up for their own account and claim the page you already made for them — every record is there, nothing to fill in again, and nobody has to approve it.","生成认领链接":"Create a claim link","本人已注册":"They have their own account","本人认领":"Their own claim link","分享给我看的家人":"Family shared with me","只能看，不能改":"View only — nothing can be changed","可以帮忙打勾":"Can help with the daily ticks","看看":"View","{name} 分享给您":"Shared with you by {name}","孩子已经在家庭故事那边了":"Your children are already on the Family Story side","加到健康树":"Add to the health tree","不用再填一次：点一下，孩子就进健康树。":"No typing it all again: one tap, and the child is on the health tree too.","您收到一份家庭健康分享":"You've received a family health share","注册或登录后，就能看到对方分享给您的部分。":"Sign up or sign in to see what they've shared with you.","分享收下了":"Share accepted","现在可以在「家人健康」里看分享给您的家人了。":"You can now find them under Family Health.","这个链接打不开：可能已经过期，或者已经被用过了。":"This link doesn't work: it may have expired, or it has already been used.","没有记录。":"No records yet."},
+"es":{"一个账号，两个门":"Una cuenta, dos puertas","一次注册，家脉和人生故事都能用。":"Regístrese una vez: la misma cuenta sirve para Jiamai y para Historia de Vida.","自己注册":"Regístrese usted mismo","大人用自己的手机号注册；也可以用邮箱。一次注册，两个门都能进。":"Los adultos se registran con su propio número de teléfono (también vale el correo). Un solo registro abre las dos puertas.","受邀加入":"Unirse por invitación","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"Los hermanos y cuidadores abren el enlace recibido, se registran con un número de teléfono y tocan confirmar: entonces ven las partes compartidas con ellos.","替家人注册":"Registrar a su familia","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"Los padres y los niños no necesitan registro ni teléfono: un adulto de la familia los añade directamente y sus páginas funcionan enseguida.","用手机号":"Usar un teléfono","用邮箱":"Usar un correo","邮箱":"Correo electrónico","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"Escriba un número de teléfono o un correo, y elija una contraseña (al menos 6 caracteres).","注册好了，欢迎！":"¡Registro completo, bienvenido!","欢迎回来！":"¡Bienvenido de nuevo!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"No se pudo entrar: revise el número de teléfono (o el correo) y la contraseña, e inténtelo otra vez.","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"El registro no se completó: ese teléfono o correo puede estar ya registrado; entre directamente.","请先去邮箱里点确认链接，再回来登录。":"Toque primero el enlace de confirmación en su correo y luego vuelva para entrar.","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"Ahora no se puede conectar con la cuenta familiar: puede ver la demostración y guardar datos en este aparato; el registro y el compartir funcionarán cuando vuelva la conexión.","您已登录家庭账号":"Ya entró en la cuenta familiar","和人生故事共用同一个账号。":"La misma cuenta que Historia de Vida.","您的家已经建好了":"Su familia ya está creada","家里的事，一个人管好，兄弟姐妹一起看。":"Una persona lleva las páginas de la familia; los hermanos comparten el cuidado y la vista.","先把一位家人加进来，家就建好了。":"Añada a su primer familiar y su familia quedará creada.","分享给家人":"Compartir con la familia","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"La familia cuida unida a sus mayores: usted lleva las páginas de todos y comparte una parte elegida con un hermano o un cuidador. Cuando se registren, verán exactamente lo que compartió.","分享哪位家人":"Compartir a qué familiar","全家人":"Toda la familia","对方能看什么":"Qué puede ver","全部":"Todo","健康记录":"Registros de salud","用药":"Medicamentos","照护任务":"Tareas de cuidado","对方是谁":"Para quién es","兄弟姐妹":"Un hermano o hermana","照护者":"Un cuidador","只看一看":"Solo mirar","生成邀请链接":"Crear enlace de invitación","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"Envíe este enlace a esa persona. Vale 30 días; cuando se registre con un número de teléfono y toque confirmar, verá lo que compartió.","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"Enlace de vista previa: aún no ha entrado en la cuenta familiar, así que este enlace solo muestra cómo será; los enlaces creados después de entrar son los de verdad.","我发出的分享":"Lo que he compartido","还没有发出过分享。":"Todavía no ha compartido nada.","等对方打开":"Esperando a que lo abra","已被接受":"Aceptado","已过期":"Vencido","先存进家庭账号":"Primero guárdelo en la cuenta familiar","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"Este familiar aún está solo en este aparato. Guárdelo primero en la cuenta familiar; entonces podrá enviar el enlace.","把这台设备上加的家人存进家庭账号":"Guardar en la cuenta familiar a los familiares añadidos en este aparato","爸爸妈妈想自己登录时":"Si mamá o papá quieren su propia entrada","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"Pueden registrar su propia cuenta y reclamar la página que ya creó para ellos: todos los datos están ahí, sin rellenar nada y sin esperar aprobaciones.","生成认领链接":"Crear enlace de reclamación","本人已注册":"Ya tiene su propia cuenta","本人认领":"Su enlace de reclamación","分享给我看的家人":"Familia compartida conmigo","只能看，不能改":"Solo mirar: no se puede cambiar nada","可以帮忙打勾":"Puede ayudar con las marcas diarias","看看":"Ver","{name} 分享给您":"Compartido con usted por {name}","孩子已经在家庭故事那边了":"Sus hijos ya están en el lado de Historia Familiar","加到健康树":"Añadir al árbol de salud","不用再填一次：点一下，孩子就进健康树。":"Sin escribir todo otra vez: un toque y el niño también está en el árbol de salud.","您收到一份家庭健康分享":"Ha recibido algo compartido de salud familiar","注册或登录后，就能看到对方分享给您的部分。":"Regístrese o entre para ver lo que han compartido con usted.","分享收下了":"Compartido aceptado","现在可以在「家人健康」里看分享给您的家人了。":"Ahora puede verlos en «Salud familiar».","这个链接打不开：可能已经过期，或者已经被用过了。":"Este enlace no funciona: puede haber vencido o ya haberse usado.","没有记录。":"Aún no hay registros."},
+"hi":{"一个账号，两个门":"एक खाता, दो दरवाज़े","一次注册，家脉和人生故事都能用。":"एक बार पंजीकरण करें — वही खाता 家脉 और जीवन कहानी दोनों के लिए काम करता है।","自己注册":"खुद पंजीकरण करें","大人用自己的手机号注册；也可以用邮箱。一次注册，两个门都能进。":"वयस्क अपने फ़ोन नंबर से पंजीकरण करते हैं (ईमेल भी चलता है)। एक पंजीकरण दोनों दरवाज़े खोलता है।","受邀加入":"निमंत्रण से जुड़ें","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。":"भाई-बहन और देखभालकर्ता मिले लिंक को खोलकर फ़ोन नंबर से पंजीकरण करें और पुष्टि दबाएँ — फिर वे अपने साथ साझा किए हिस्से देख सकते हैं।","替家人注册":"अपने परिवार के लिए पंजीकरण करें","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。":"माता-पिता और बच्चों को पंजीकरण या फ़ोन नंबर नहीं चाहिए: परिवार का कोई वयस्क उन्हें सीधे जोड़ देता है, और उनके पृष्ठ तुरंत काम करते हैं।","用手机号":"फ़ोन नंबर से","用邮箱":"ईमेल से","邮箱":"ईमेल","请先填手机号或邮箱，再设一个密码（至少 6 位）。":"कृपया फ़ोन नंबर या ईमेल लिखें, और एक पासवर्ड चुनें (कम से कम 6 अक्षर)।","注册好了，欢迎！":"पंजीकरण हो गया — स्वागत है!","欢迎回来！":"फिर से स्वागत है!","登录失败：请检查手机号（或邮箱）和密码，再试一次。":"प्रवेश नहीं हुआ: कृपया फ़ोन नंबर (या ईमेल) और पासवर्ड जाँचकर फिर कोशिश करें।","注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。":"पंजीकरण नहीं हुआ: यह फ़ोन नंबर या ईमेल पहले से पंजीकृत हो सकता है — कृपया सीधे प्रवेश करें।","请先去邮箱里点确认链接，再回来登录。":"कृपया पहले अपने ईमेल में पुष्टि लिंक दबाएँ, फिर वापस आकर प्रवेश करें।","暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。":"अभी परिवार खाते से जुड़ नहीं पा रहा: आप डेमो देख सकते हैं और इस डिवाइस पर रिकॉर्ड रख सकते हैं; कनेक्शन लौटने पर पंजीकरण और साझाकरण काम करेगा।","您已登录家庭账号":"आप परिवार खाते में प्रवेश कर चुके हैं","和人生故事共用同一个账号。":"जीवन कहानी वाला ही खाता।","您的家已经建好了":"आपका परिवार बन गया है","家里的事，一个人管好，兄弟姐妹一起看。":"एक व्यक्ति परिवार के पृष्ठ संभालता है; भाई-बहन देखभाल और नज़र साझा करते हैं।","先把一位家人加进来，家就建好了。":"अपने पहले परिवार सदस्य को जोड़ें, और आपका परिवार बन जाएगा।","分享给家人":"परिवार के साथ साझा करें","一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。":"परिवार मिलकर बड़ों की देखभाल करता है: आप सबके पृष्ठ संभालते हैं, फिर चुना हुआ हिस्सा भाई-बहन या देखभालकर्ता के साथ साझा करते हैं। उनके पंजीकरण के बाद वे ठीक वही देखते हैं जो आपने साझा किया।","分享哪位家人":"किस परिवार सदस्य को साझा करें","全家人":"पूरा परिवार","对方能看什么":"वे क्या देख सकते हैं","全部":"सब कुछ","健康记录":"स्वास्थ्य रिकॉर्ड","用药":"दवाएँ","照护任务":"देखभाल कार्य","对方是谁":"यह किसके लिए है","兄弟姐妹":"भाई या बहन","照护者":"देखभालकर्ता","只看一看":"केवल देखें","生成邀请链接":"निमंत्रण लिंक बनाएँ","把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。":"यह लिंक उन्हें भेजें। यह 30 दिन चलता है; उनके फ़ोन नंबर से पंजीकरण और पुष्टि के बाद वे साझा किया हिस्सा देख सकते हैं।","预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。":"पूर्वावलोकन लिंक: आप अभी परिवार खाते में प्रवेश नहीं किए हैं, इसलिए यह लिंक केवल रूप दिखाता है; प्रवेश के बाद बने लिंक ही असली होंगे।","我发出的分享":"मेरे भेजे साझाकरण","还没有发出过分享。":"आपने अभी कुछ साझा नहीं किया।","等对方打开":"उनके खोलने की प्रतीक्षा","已被接受":"स्वीकार हो गया","已过期":"समय समाप्त","先存进家庭账号":"पहले परिवार खाते में सहेजें","这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。":"यह परिवार सदस्य अभी केवल इस डिवाइस पर है। पहले उसे परिवार खाते में सहेजें — फिर लिंक भेजा जा सकता है।","把这台设备上加的家人存进家庭账号":"इस डिवाइस पर जोड़े परिवार सदस्यों को परिवार खाते में सहेजें","爸爸妈妈想自己登录时":"अगर माँ या पिता अपना प्रवेश चाहते हैं","他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。":"वे अपना खाता बनाकर आपके बनाए उनके पृष्ठ को अपना सकते हैं — सारे रिकॉर्ड वहाँ हैं, कुछ फिर से भरना नहीं, और किसी की मंज़ूरी की प्रतीक्षा नहीं।","生成认领链接":"दावा लिंक बनाएँ","本人已注册":"उनका अपना खाता है","本人认领":"उनका दावा लिंक","分享给我看的家人":"मेरे साथ साझा किया परिवार","只能看，不能改":"केवल देख सकते हैं — कुछ बदल नहीं सकते","可以帮忙打勾":"रोज़ के निशानों में मदद कर सकते हैं","看看":"देखें","{name} 分享给您":"{name} ने आपके साथ साझा किया","孩子已经在家庭故事那边了":"आपके बच्चे परिवार कहानी वाले हिस्से में पहले से हैं","加到健康树":"स्वास्थ्य वृक्ष में जोड़ें","不用再填一次：点一下，孩子就进健康树。":"सब फिर से लिखना नहीं: एक दबाव, और बच्चा स्वास्थ्य वृक्ष में भी आ गया।","您收到一份家庭健康分享":"आपको परिवार स्वास्थ्य साझाकरण मिला है","注册或登录后，就能看到对方分享给您的部分。":"पंजीकरण करें या प्रवेश करें, ताकि आप अपने साथ साझा किया हिस्सा देख सकें।","分享收下了":"साझाकरण स्वीकार हुआ","现在可以在「家人健康」里看分享给您的家人了。":"अब आप उन्हें «परिवार स्वास्थ्य» में देख सकते हैं।","这个链接打不开：可能已经过期，或者已经被用过了。":"यह लिंक काम नहीं करता: इसका समय बीत गया होगा, या यह पहले इस्तेमाल हो चुका है।","没有记录。":"अभी कोई रिकॉर्ड नहीं।"}};
+Object.keys(ADD36).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD36[l]); }); }catch(e){}
+try{ const ADD37={
+"en":{"换手机号":"Change phone number","旧手机号":"Old phone number","新手机号":"New phone number","再输入一次新手机号":"Type the new number again","两次输入的新手机号不一样，请再检查。":"The two new numbers don't match — please check them.","旧手机号对不上：请填您现在登录用的手机号。":"The old number doesn't match: please enter the number you sign in with now.","新手机号和旧的一样，不用换。":"The new number is the same as the old one — nothing to change.","手机号换好了：下次登录请用新手机号。":"Your number is changed: sign in with the new number next time.","换手机号没成功，请联网后再试一次。":"The number couldn't be changed — please try again when you're back online.","他们用自己的手机号、自己设的密码注册，密码只有他们自己知道。":"They sign up with their own phone number and their own password — only they know their password.","帮他重置密码":"Help them reset their password","密码只有本人知道，任何人都看不到——包括您。您也不需要：您本来就能打开他们的页面。":"Only they know their password; nobody can see it — not even you. And you don't need it: you can already open their page.","重设密码的链接已经发出":"The password-reset link has been sent","请让他们按链接设一个新密码；新密码不要告诉任何人。":"Ask them to use the link to set a new password — and not to tell the new password to anyone.","还没有联系电话，暂时不能重设。":"There's no contact phone for them yet, so a reset can't be sent."},
+"es":{"换手机号":"Cambiar el número de teléfono","旧手机号":"Número de teléfono anterior","新手机号":"Número de teléfono nuevo","再输入一次新手机号":"Escriba el nuevo número otra vez","两次输入的新手机号不一样，请再检查。":"Los dos números nuevos no coinciden: revíselos, por favor.","旧手机号对不上：请填您现在登录用的手机号。":"El número anterior no coincide: escriba el número con el que entra ahora.","新手机号和旧的一样，不用换。":"El número nuevo es igual que el anterior: no hay nada que cambiar.","手机号换好了：下次登录请用新手机号。":"Número cambiado: la próxima vez entre con el número nuevo.","换手机号没成功，请联网后再试一次。":"No se pudo cambiar el número: inténtelo otra vez cuando vuelva la conexión.","他们用自己的手机号、自己设的密码注册，密码只有他们自己知道。":"Se registran con su propio número de teléfono y su propia contraseña: solo ellos conocen su contraseña.","帮他重置密码":"Ayudarle a restablecer su contraseña","密码只有本人知道，任何人都看不到——包括您。您也不需要：您本来就能打开他们的页面。":"Solo ellos conocen su contraseña; nadie puede verla, ni siquiera usted. Y no la necesita: usted ya puede abrir su página.","重设密码的链接已经发出":"El enlace para restablecer la contraseña ya se envió","请让他们按链接设一个新密码；新密码不要告诉任何人。":"Pídales que usen el enlace para poner una contraseña nueva, y que no se la digan a nadie.","还没有联系电话，暂时不能重设。":"Aún no hay un teléfono de contacto para ellos, así que no se puede enviar el restablecimiento."},
+"hi":{"换手机号":"फ़ोन नंबर बदलें","旧手机号":"पुराना फ़ोन नंबर","新手机号":"नया फ़ोन नंबर","再输入一次新手机号":"नया नंबर फिर से लिखें","两次输入的新手机号不一样，请再检查。":"दोनों नए नंबर मेल नहीं खाते — कृपया जाँचें।","旧手机号对不上：请填您现在登录用的手机号。":"पुराना नंबर मेल नहीं खाता: कृपया वही नंबर लिखें जिससे आप अभी प्रवेश करते हैं।","新手机号和旧的一样，不用换。":"नया नंबर पुराने जैसा ही है — बदलने की ज़रूरत नहीं।","手机号换好了：下次登录请用新手机号。":"नंबर बदल गया: अगली बार नए नंबर से प्रवेश करें।","换手机号没成功，请联网后再试一次。":"नंबर नहीं बदला जा सका — कनेक्शन लौटने पर फिर कोशिश करें।","他们用自己的手机号、自己设的密码注册，密码只有他们自己知道。":"वे अपने फ़ोन नंबर और अपने पासवर्ड से पंजीकरण करते हैं — पासवर्ड केवल वे ही जानते हैं।","帮他重置密码":"उनका पासवर्ड रीसेट करने में मदद करें","密码只有本人知道，任何人都看不到——包括您。您也不需要：您本来就能打开他们的页面。":"पासवर्ड केवल वे ही जानते हैं; कोई उसे देख नहीं सकता — आप भी नहीं। और आपको उसकी ज़रूरत नहीं: आप उनका पृष्ठ पहले से खोल सकते हैं।","重设密码的链接已经发出":"पासवर्ड रीसेट लिंक भेज दिया गया है","请让他们按链接设一个新密码；新密码不要告诉任何人。":"उनसे कहें कि लिंक से नया पासवर्ड बनाएँ — और नया पासवर्ड किसी को न बताएँ।","还没有联系电话，暂时不能重设。":"अभी उनका संपर्क फ़ोन नहीं है, इसलिए रीसेट नहीं भेजा जा सकता।"}};
+Object.keys(ADD37).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD37[l]); }); }catch(e){}
+// ---------- 配置：和人生故事同一个 Supabase 项目（一个账号，两个门） ----------
+// ★ Muse 维护：这里填的是人生故事项目的地址和公开密钥（公开密钥本来就写在网站代码里，和人生故事网站一样）。
+const JM35_CONFIG={ url:"https://lddjmckcecocajxxzumx.supabase.co", key:"sb_publishable_O8ux8xwuFmAIU17lheGO3g_wduIQ35G" };
+const JM35_ON=!!(JM35_CONFIG.url&&JM35_CONFIG.key);
+const JM35_PHONE_DOMAIN="@phone.jiamai.local";
+const JM35_STORE_KEY="jiamai-cloud35-v1";
+const JM35_INVITES_KEY="jiamai-invites35-v1";
+const JM35={ sb:null, sbReady:false, sbFailed:false, user:null, myName:"", myPhone:"", loading:false, loaded:false,
+  cloudIds:{}, memberProfile:{}, memberWard:{}, memberContact:{}, claimedIds:{}, ownCount:0,
+  myInvites:null, myShares:[], sharedMembers:{}, wards:[], lastLink:"", lastLinkPreview:false,
+  authTab:"reg", method:"phone", msg:"", msgOk:false };
+let JM35STORE={ memberMap:{}, syncedBatches:{}, medSnap:{} };
+try{ const x=JSON.parse(localStorage.getItem(JM35_STORE_KEY)||"null"); if(x&&typeof x==="object"){ JM35STORE.memberMap=x.memberMap||{}; JM35STORE.syncedBatches=x.syncedBatches||{}; JM35STORE.medSnap=x.medSnap||{}; } }catch(e){}
+function jm35StoreSave(){ try{ localStorage.setItem(JM35_STORE_KEY,JSON.stringify(JM35STORE)); }catch(e){} }
+function jm35IsUuid(s){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||"")); }
+function jm35CloudId(localId){ if(jm35IsUuid(localId)) return localId; return JM35STORE.memberMap[localId]||null; }
+function jm35SignedIn(){ return !!(JM35.sbReady&&JM35.user); }
+function jm35Token(){ try{ const b=new Uint8Array(24); (window.crypto||{}).getRandomValues?crypto.getRandomValues(b):b.forEach((v,i)=>{ b[i]=Math.floor(Math.random()*256); }); return Array.from(b).map(x=>("0"+x.toString(16)).slice(-2)).join(""); }catch(e){ let s=""; for(let i=0;i<48;i++) s+="0123456789abcdef"[Math.floor(Math.random()*16)]; return s; } }
+function jm35BaseLink(){ try{ return location.origin+location.pathname; }catch(e){ return ""; } }
+// ---------- 连接（只在配好后才加载程序库；连不上就安安静静回到本机演示） ----------
+function jm35LoadSb(){
+  if(!JM35_ON||JM35.sb||JM35.loading) return; JM35.loading=true;
+  const s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"; s.async=true;
+  s.onload=function(){ try{ JM35.sb=window.supabase.createClient(JM35_CONFIG.url,JM35_CONFIG.key); JM35.sbReady=true; jm35InitAuth(); }catch(e){ JM35.sbFailed=true; } render(); };
+  s.onerror=function(){ JM35.sbFailed=true; render(); };
+  document.head.appendChild(s);
+}
+function jm35InitAuth(){
+  if(!JM35.sb) return;
+  JM35.sb.auth.getSession().then(function(r){ jm35ApplySession(r&&r.data?r.data.session:null); }).catch(function(){});
+  JM35.sb.auth.onAuthStateChange(function(ev,session){ if(ev==="SIGNED_IN"||ev==="SIGNED_OUT") jm35ApplySession(session); });
+}
+function jm35ApplySession(session){
+  JM35.user=session?session.user:null;
+  if(JM35.user){ jm35LoadCloud(); } else { JM35.loaded=false; render(); }
+}
+// ---------- 注册 / 登录（大人：手机号 + 名字；邮箱也可以。和人生故事同一套） ----------
+function jm35SetAuthTab(m){ JM35.authTab=m; JM35.msg=""; render(); }
+function jm35SetMethod(m){ JM35.method=m; JM35.msg=""; render(); }
+function jm35AccountEmail(){
+  if(JM35.method==="email"){ return String((($("#jm35-acct")||{}).value)||"").trim(); }
+  const ccEl=$("#jm35-cc"); const cc=ccEl?String(ccEl.value||"+86"):"+86";
+  const digits=String((($("#jm35-acct")||{}).value)||"").replace(/\D/g,"");
+  const ccd=cc.replace(/\D/g,"");
+  if(!digits) return "";
+  return (digits.indexOf(ccd)===0?digits:ccd+digits)+JM35_PHONE_DOMAIN;
+}
+function jm35PhoneDisplay(){
+  if(JM35.method!=="phone") return "";
+  const ccEl=$("#jm35-cc"); const cc=ccEl?String(ccEl.value||"+86"):"+86";
+  const digits=String((($("#jm35-acct")||{}).value)||"").replace(/\D/g,"");
+  return digits?(cc+digits):"";
+}
+function jm35ProfileSave(name,phone){
+  if(!JM35.sb||!JM35.user) return;
+  const row={ id:JM35.user.id, display_name:name||"", phone:phone||null, site_mode:(["health","story","both"].indexOf(S.mode)>=0?S.mode:"both") };
+  JM35.sb.from("profiles").upsert(row).then(function(r){ if(r&&r.error){ const r2={ id:row.id, display_name:row.display_name, phone:row.phone }; JM35.sb.from("profiles").upsert(r2).then(function(){}).catch(function(){}); } }).catch(function(){});
+}
+function jm35SignUp(){
+  if(!JM35.sbReady){ JM35.msg=t("暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。"); JM35.msgOk=false; render(); return; }
+  const first=String((($("#jm35-first")||{}).value)||"").trim(), last=String((($("#jm35-last")||{}).value)||"").trim();
+  const pass=String((($("#jm35-pass")||{}).value)||"");
+  const email=jm35AccountEmail();
+  if(!email||pass.length<6){ JM35.msg=t("请先填手机号或邮箱，再设一个密码（至少 6 位）。"); JM35.msgOk=false; render(); return; }
+  const name=fullNameOf251(first,last);
+  JM35.sb.auth.signUp({ email:email, password:pass }).then(function(res){
+    if(res&&res.error){ JM35.msg=t("注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。"); JM35.msgOk=false; render(); return; }
+    const session=res&&res.data?res.data.session:null;
+    if(session){ jm35ProfileSave(name,jm35PhoneDisplay()); JM35.msg=t("注册好了，欢迎！"); JM35.msgOk=true; jm35ApplySession(session); }
+    else { JM35.msg=t("请先去邮箱里点确认链接，再回来登录。"); JM35.msgOk=true; JM35.authTab="login"; render(); }
+  }).catch(function(){ JM35.msg=t("注册没成功：这个手机号或邮箱可能已经注册过，请直接登录。"); JM35.msgOk=false; render(); });
+}
+function jm35SignIn(){
+  if(!JM35.sbReady){ JM35.msg=t("暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。"); JM35.msgOk=false; render(); return; }
+  const pass=String((($("#jm35-pass")||{}).value)||"");
+  const email=jm35AccountEmail();
+  if(!email||!pass){ JM35.msg=t("请先填手机号或邮箱，再设一个密码（至少 6 位）。"); JM35.msgOk=false; render(); return; }
+  JM35.sb.auth.signInWithPassword({ email:email, password:pass }).then(function(res){
+    if(res&&res.error){ JM35.msg=t("登录失败：请检查手机号（或邮箱）和密码，再试一次。"); JM35.msgOk=false; render(); return; }
+    JM35.msg=t("欢迎回来！"); JM35.msgOk=true;
+    jm35ApplySession(res&&res.data?res.data.session:null);
+  }).catch(function(){ JM35.msg=t("登录失败：请检查手机号（或邮箱）和密码，再试一次。"); JM35.msgOk=false; render(); });
+}
+function jm35SignOut(){ if(JM35.sb) JM35.sb.auth.signOut().catch(function(){}); JM35.user=null; JM35.loaded=false; JM35.msg=""; render(); }
+// ---------- 换手机号：手机号就是登录身份，所以换的是账号本身（旧号 1 栏 + 新号 2 栏 + 国家区号） ----------
+function jm35FullDigits(cc,raw){
+  const ccd=String(cc||"+86").replace(/\D/g,""), d=String(raw||"").replace(/\D/g,"");
+  if(!d) return "";
+  return d.indexOf(ccd)===0?d:ccd+d;
+}
+function jm35PhoneModal(){
+  openModal("<h2>"+esc(t("换手机号"))+"</h2>"
+    +'<label>'+esc(t("国家 / 地区"))+'</label><select id="jm35-ph-cc-old">'+countryOptions251(regCC251)+"</select>"
+    +'<label>'+esc(t("旧手机号"))+'</label><input id="jm35-ph-old" inputmode="tel" autocomplete="tel">'
+    +'<label>'+esc(t("国家 / 地区"))+'</label><select id="jm35-ph-cc-new">'+countryOptions251(regCC251)+"</select>"
+    +'<label>'+esc(t("新手机号"))+'</label><input id="jm35-ph-new" inputmode="tel" autocomplete="tel">'
+    +'<label>'+esc(t("再输入一次新手机号"))+'</label><input id="jm35-ph-new2" inputmode="tel" autocomplete="tel">'
+    +'<p><button type="button" class="bigbtn" onclick="jm35DoChangePhone()">'+esc(t("保存"))+'</button> <button type="button" class="ghost bigbtn" onclick="closeModal()">'+esc(t("取消"))+"</button></p>");
+}
+function jm35DoChangePhone(){
+  const oldFull=jm35FullDigits((($("#jm35-ph-cc-old")||{}).value)||"+86",(($("#jm35-ph-old")||{}).value)||"");
+  const newFull=jm35FullDigits((($("#jm35-ph-cc-new")||{}).value)||"+86",(($("#jm35-ph-new")||{}).value)||"");
+  const new2Full=jm35FullDigits((($("#jm35-ph-cc-new")||{}).value)||"+86",(($("#jm35-ph-new2")||{}).value)||"");
+  const myDigits=String(JM35.myPhone||"").replace(/\D/g,"");
+  if(!oldFull||(myDigits&&oldFull!==myDigits)){ xqSay(t("旧手机号对不上：请填您现在登录用的手机号。")); return; }
+  if(!newFull||newFull!==new2Full){ xqSay(t("两次输入的新手机号不一样，请再检查。")); return; }
+  if(newFull===myDigits||newFull===oldFull){ xqSay(t("新手机号和旧的一样，不用换。")); return; }
+  if(!JM35.sb||!JM35.user){ xqSay(t("换手机号没成功，请联网后再试一次。")); return; }
+  const newDisplay="+"+newFull, newEmail=newFull+JM35_PHONE_DOMAIN;
+  const fail=function(){ xqSay(t("换手机号没成功，请联网后再试一次。")); };
+  const after=function(){
+    JM35.myPhone=newDisplay;
+    JM35.sb.from("profiles").update({ phone:newDisplay }).eq("id",JM35.user.id).then(function(){}).catch(function(){});
+    closeModal(); xqSay(t("手机号换好了：下次登录请用新手机号。")); render();
+  };
+  const isPhoneAcct=String((JM35.user&&JM35.user.email)||"").indexOf(JM35_PHONE_DOMAIN)>0;
+  if(isPhoneAcct){
+    JM35.sb.auth.updateUser({ email:newEmail }).then(function(r){ if(r&&r.error) fail(); else after(); }).catch(fail);
+  } else after();
+}
+// ---------- 帮家人重置密码：密码只有本人知道；管理员只能「帮他重置」，永远看不到密码 ----------
+function jm35HelpReset(mid){
+  const c=JM35.memberContact[mid]||{};
+  let email=c.email||"";
+  if(!email&&c.phone){ const d=String(c.phone).replace(/\D/g,""); if(d) email=d+JM35_PHONE_DOMAIN; }
+  if(!email){ xqSay(t("还没有联系电话，暂时不能重设。")); return; }
+  const sent=function(){ xqSay(t("重设密码的链接已经发出")+"："+t("请让他们按链接设一个新密码；新密码不要告诉任何人。")); };
+  if(!JM35.sb){ xqSay(t("暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。")); return; }
+  JM35.sb.auth.resetPasswordForEmail(email).then(sent).catch(sent);
+}
+// ---------- 欢迎页账号卡（配好后用这一张；没配好时还是 v3.4 的本机卡） ----------
+const _accountHtml35=accountHtml;
+accountHtml=function(){
+  if(!JM35_ON) return _accountHtml35();
+  let h='<div class="card"><h2>'+esc(t("注册 / 登录"))+'</h2>'
+    +'<p style="margin:2px 0 8px"><b>'+esc(t("一个账号，两个门"))+'</b><br><span class="small">'+esc(t("一次注册，家脉和人生故事都能用。"))+"</span></p>";
+  const paths=[["自己注册","大人用自己的手机号注册；也可以用邮箱。一次注册，两个门都能进。"],["受邀加入","兄弟姐妹和照护者收到链接后，用手机号注册并点确认，就能看到分享给他们的部分。"],["替家人注册","爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。"]];
+  h+='<div style="margin:8px 0">'+paths.map(function(p,i){ return '<p style="margin:6px 0"><b>'+(i+1)+". "+esc(t(p[0]))+"</b><br><span class=\"small\">"+esc(t(p[1]))+"</span></p>"; }).join("")+"</div>";
+  let inviteTok=""; try{ inviteTok=sessionStorage.getItem("jm35-invite")||""; }catch(e){}
+  if(inviteTok&&JM35.sbReady&&!JM35.user) h+='<div class="notice"><b>'+esc(t("您收到一份家庭健康分享"))+"</b><br>"+esc(t("注册或登录后，就能看到对方分享给您的部分。"))+"</div>";
+  if(JM35.user){
+    h+='<p style="font-size:21px"><b>'+esc(welcomeText(JM35.myName||""))+"</b></p>"
+      +'<p class="small">'+esc(t("您已登录家庭账号"))+" · "+esc(t("和人生故事共用同一个账号。"))+"</p>"
+      +'<p class="small">'+esc(t("您的选择（可以改）"))+'</p><div>'+modeBtns(S.mode,"pickMode")+"</div>"
+      +(JM35.ownCount>0
+        ? '<p><b>'+esc(t("您的家已经建好了"))+"</b><br><span class=\"small\">"+esc(t("家里的事，一个人管好，兄弟姐妹一起看。"))+"</span></p>"
+        : '<p><button class="bigbtn" onclick="go(\'family\')">'+esc(t("建立我的家"))+"</button><br><span class=\"small\">"+esc(t("先把一位家人加进来，家就建好了。"))+"</span></p>")
+      +(JM35.myPhone?'<p class="small">'+esc(t("手机号"))+"："+esc(JM35.myPhone)+"</p>":"")
+      +'<p><button class="ghost" onclick="jm35PhoneModal()">'+esc(t("换手机号"))+'</button> <button class="ghost" onclick="jm35SignOut()">'+esc(t("退出"))+"</button></p></div>";
+    return h;
+  }
+  h+='<div><button class="'+(JM35.authTab==="reg"?"":"soft")+'" onclick="jm35SetAuthTab(\'reg\')">'+esc(t("注册"))+'</button>'
+    +'<button class="'+(JM35.authTab==="login"?"":"soft")+'" onclick="jm35SetAuthTab(\'login\')">'+esc(t("登录"))+"</button></div>"
+    +'<div style="margin:8px 0"><button type="button" class="'+(JM35.method==="phone"?"":"soft")+'" onclick="jm35SetMethod(\'phone\')">'+esc(t("用手机号"))+'</button>'
+    +'<button type="button" class="'+(JM35.method==="email"?"":"soft")+'" onclick="jm35SetMethod(\'email\')">'+esc(t("用邮箱"))+"</button></div>";
+  if(JM35.authTab==="reg"){
+    h+='<div class="fblock"><label>'+esc(t("名"))+'</label><input id="jm35-first" autocomplete="given-name"></div>'
+      +'<div class="fblock"><label>'+esc(t("姓"))+'</label><input id="jm35-last" autocomplete="family-name"></div>';
+  }
+  if(JM35.method==="phone"){
+    h+='<div class="fblock"><label>'+esc(t("国家 / 地区"))+'</label><select id="jm35-cc" onchange="setRegCC251(this.value)">'+countryOptions251(regCC251)+"</select></div>"
+      +'<div class="fblock"><label>'+esc(t("手机号"))+'</label><input id="jm35-acct" inputmode="tel" autocomplete="tel"></div>';
+  }else{
+    h+='<div class="fblock"><label>'+esc(t("邮箱"))+'</label><input id="jm35-acct" inputmode="email" autocomplete="email"></div>';
+  }
+  h+='<div class="fblock"><label>'+esc(t("密码"))+'</label><input id="jm35-pass" type="password" autocomplete="'+(JM35.authTab==="reg"?"new-password":"current-password")+'"></div>';
+  if(JM35.authTab==="reg"){
+    h+='<p class="small">'+esc(t("您的选择（可以改）"))+'</p><div>'+modeBtns(S.mode,"pickMode")+"</div>"
+      +'<p><button class="bigbtn" onclick="jm35SignUp()">'+esc(t("注册"))+"</button></p>";
+  }else{
+    h+='<p><button class="bigbtn" onclick="jm35SignIn()">'+esc(t("登录"))+"</button></p>";
+  }
+  if(JM35.msg) h+='<p class="'+(JM35.msgOk?"":"flag f-bad")+'"><b>'+esc(JM35.msg)+"</b></p>";
+  if(!JM35.sbReady) h+='<p class="small">'+esc(t("暂时连不上家庭账号：您可以先看演示、在本机记录；联网后注册和分享才会真的生效。"))+"</p>";
+  h+="</div>";
+  return h;
+};
+// ---------- 登录后：把这个账号在共用数据库里的家，自动装进健康页 ----------
+function jm35GenForOffset(off){ const g=meGen()-(+off||0); return Math.max(-2,Math.min(6,g)); }
+function jm35RowToLocal(row){
+  return { id:row.id, label:String(row.display_name||"").slice(0,40),
+    sex:row.sex==="f"?"女":(row.sex==="m"?"男":""),
+    age:(typeof row.birth_year==="number"&&row.birth_year>1900)?(new Date().getFullYear()-row.birth_year):null,
+    gen:jm35GenForOffset(row.generation_offset), joined:true,
+    rel:relOK(row.relation_key||""), side:(typeof row.side==="string"?row.side:"") };
+}
+function jm35RewriteRefs(oldId,newId){
+  if(oldId===newId) return;
+  S.records.forEach(function(r){ if(r.member===oldId) r.member=newId; if(r.owner_person_id===oldId) r.owner_person_id=newId; if(r.entered_by_person_id===oldId) r.entered_by_person_id=newId; });
+  if(S.medlist&&S.medlist[oldId]){ S.medlist[newId]=S.medlist[oldId]; delete S.medlist[oldId]; }
+  if(S.archives&&S.archives[oldId]){ S.archives[newId]=S.archives[oldId]; delete S.archives[oldId]; }
+  if(S.missing&&S.missing[oldId]){ S.missing[newId]=S.missing[oldId]; delete S.missing[oldId]; }
+  if(S.freq&&S.freq[oldId]){ S.freq[newId]=S.freq[oldId]; delete S.freq[oldId]; }
+  if(S.meId===oldId) S.meId=newId;
+}
+function jm35MergeMember(row){
+  const loc=jm35RowToLocal(row);
+  let m=member(row.id);
+  if(!m&&row.local_id&&member(row.local_id)&&row.local_id!==row.id){
+    jm35RewriteRefs(row.local_id,row.id);
+    JM35STORE.memberMap[row.local_id]=row.id; jm35StoreSave();
+    m=member(row.id);
+  }
+  if(m){ m.label=loc.label; m.sex=loc.sex; m.age=loc.age; m.gen=loc.gen; m.rel=loc.rel; m.side=loc.side; m.joined=true; }
+  else { S.members.push(loc); if(!S.archives[row.id]) S.archives[row.id]=[]; }
+  JM35.cloudIds[row.id]=true;
+  JM35.memberProfile[row.id]=row.profile_id||null;
+  JM35.memberContact[row.id]={ phone:row.contact_phone||"", email:row.login_email||"" };
+  if(row.ward_id) JM35.memberWard[row.id]=row.ward_id;
+  return member(row.id);
+}
+function jm35MergeRecords(memberId,rows){
+  (rows||[]).forEach(function(r){
+    if(S.records.some(function(x){ return x.sbId===r.id; })) return;
+    S.records.push({ member:memberId, dim:r.dim||"", system:r.system||"", name:r.name||"", value:r.value||"", unit:r.unit||"",
+      ref:r.ref||"", flag:r.flag||"", date:r.record_date||"", source:r.source||"", by:r.entered_by_name||"",
+      checked:!!r.checked, tierSet:["high","mid","low","ok","info"].indexOf(r.tier_set)>=0?r.tier_set:undefined,
+      sbId:r.id, seedRec:false, addedAt:Date.parse(r.created_at)||Date.now() });
+  });
+}
+function jm35MergeMeds(memberId,rows){
+  const cur=(S.medlist&&Array.isArray(S.medlist[memberId]))?S.medlist[memberId]:null;
+  if(cur&&cur.length) { JM35STORE.medSnap[memberId]=JSON.stringify(cur); return; }
+  const list=(rows||[]).map(function(r){ const d={ name:r.name||"", dose:r.dose||"", when:r.when_key||"am", time:r.time_text||"" };
+    if(r.start_date) d.start=r.start_date; if(r.end_date) d.end=r.end_date; if(r.stopped) d.stopped=true; return d; });
+  if(!S.medlist||typeof S.medlist!=="object") S.medlist={};
+  S.medlist[memberId]=list;
+  JM35STORE.medSnap[memberId]=JSON.stringify(list);
+}
+function jm35MergeTicks(memberId,rows){
+  if(!rows||!rows.length) return;
+  const all=medTickStore(); const day=medToday();
+  if(!all[day]) all[day]={};
+  rows.forEach(function(r){ if(r.ticked) all[day][memberId+"|"+r.slot_key]=true; });
+  try{ localStorage.setItem(MEDTICK_KEY,JSON.stringify(all)); }catch(e){}
+}
+function jm35LoadCloud(){
+  if(!JM35.sb||!JM35.user||JM35.loading) return; JM35.loading=true;
+  const sb=JM35.sb, me=JM35.user.id;
+  const done=function(){ JM35.loading=false; JM35.loaded=true; save(); render(); };
+  const step=function(p,fn){ return p.then(function(r){ try{ fn(r&&r.data); }catch(e){} }).catch(function(){}); };
+  let chain=Promise.resolve();
+  // 先收下邀请（如果有）：收下后，下面的加载自然会带上新分享
+  let tok=""; try{ tok=sessionStorage.getItem("jm35-invite")||""; }catch(e){}
+  if(tok){
+    chain=chain.then(function(){ return sb.rpc("accept_health_invite",{ p_token:tok }).then(function(r){
+      try{ sessionStorage.removeItem("jm35-invite"); }catch(e){}
+      if(r&&r.error){ xqSay(t("这个链接打不开：可能已经过期，或者已经被用过了。")); }
+      else { xqSay(t("分享收下了")+" "+t("现在可以在「家人健康」里看分享给您的家人了。")); }
+    }).catch(function(){ try{ sessionStorage.removeItem("jm35-invite"); }catch(e){} }); });
+  }
+  chain=chain.then(function(){ return step(sb.from("profiles").select("display_name,phone,site_mode").eq("id",me).single(),function(d){
+    if(d){ JM35.myName=d.display_name||""; JM35.myPhone=d.phone||""; if(["health","story","both"].indexOf(d.site_mode)>=0&&d.site_mode!==S.mode){ S.mode=d.site_mode; } }
+  }); });
+  const memberIds=[];
+  const loadMembers=function(query){ return step(query,function(rows){
+    (rows||[]).forEach(function(row){ jm35MergeMember(row); if(memberIds.indexOf(row.id)<0) memberIds.push(row.id); });
+  }); };
+  chain=chain.then(function(){ return loadMembers(sb.from("health_members").select("*").eq("owner_id",me)).then(function(){
+    JM35.ownCount=memberIds.length; }); });
+  chain=chain.then(function(){ return loadMembers(sb.from("health_members").select("*").eq("profile_id",me)).then(function(){
+    memberIds.forEach(function(id){ if(JM35.memberProfile[id]===me) JM35.claimedIds[id]=true; }); }); });
+  chain=chain.then(function(){
+    if(!memberIds.length) return;
+    return step(sb.from("health_records").select("*").in("member_id",memberIds).order("created_at",{ascending:true}),function(rows){
+      memberIds.forEach(function(id){ jm35MergeRecords(id,(rows||[]).filter(function(r){ return r.member_id===id; })); });
+    }).then(function(){ return step(sb.from("health_meds").select("*").in("member_id",memberIds).order("sort",{ascending:true}).order("created_at",{ascending:true}),function(rows){
+      memberIds.forEach(function(id){ jm35MergeMeds(id,(rows||[]).filter(function(r){ return r.member_id===id; })); });
+    }); }).then(function(){ return step(sb.from("health_medticks").select("*").in("member_id",memberIds).eq("tick_date",medToday()),function(rows){
+      memberIds.forEach(function(id){ jm35MergeTicks(id,(rows||[]).filter(function(r){ return r.member_id===id; })); });
+    }); });
+  });
+  // 家人关系（故事那边已经确认的）：同一个人只出现一次——代管页在，就不再添一个影子
+  chain=chain.then(function(){ return step(sb.rpc("my_family"),function(rows){
+    (rows||[]).forEach(function(f){
+      const exists=S.members.some(function(m){ return JM35.memberProfile[m.id]===f.other_id||m.label===f.other_name; });
+      if(exists) return;
+      const id="fp"+f.other_id;
+      if(member(id)) return;
+      S.members.push({ id:id, label:String(f.other_name||"").slice(0,40), sex:"", age:null, gen:jm35GenForOffset(f.gen_offset), joined:true, rel:relOK(f.i_call_them||""), side:f.side||"" });
+      if(!S.archives[id]) S.archives[id]=[];
+    });
+  }); });
+  chain=chain.then(function(){ return step(sb.rpc("my_family_wards"),function(rows){
+    JM35.wards=rows||[];
+  }); });
+  chain=chain.then(function(){ return step(sb.from("health_shares").select("*").eq("grantee_id",me).eq("status","active"),function(rows){
+    JM35.myShares=rows||[];
+    const owners={}; JM35.myShares.forEach(function(s){ owners[s.owner_id]=true; });
+    const oids=Object.keys(owners);
+    if(!oids.length) return;
+    return step(sb.from("health_members").select("*").in("owner_id",oids),function(mrows){
+      (mrows||[]).forEach(function(row){
+        const sh=JM35.myShares.filter(function(s){ return s.owner_id===row.owner_id&&(s.member_id===row.id||!s.member_id); })
+          .sort(function(a,b){ return (a.member_id?0:1)-(b.member_id?0:1); })[0];
+        if(sh) JM35.sharedMembers[row.id]={ row:row, share:sh };
+      });
+    });
+  }); });
+  chain=chain.then(function(){ return step(sb.from("health_invites").select("*").eq("owner_id",me).order("created_at",{ascending:false}),function(rows){
+    JM35.myInvites=rows||[];
+  }); });
+  chain.then(done).catch(done);
+}
+// ---------- 写回云端（只在登录后；失败就安安静静留在本机） ----------
+function jm35LocalToRow(m){
+  const yr=new Date().getFullYear();
+  return { owner_id:JM35.user.id, display_name:m.label, relation_key:m.rel||"", side:m.side||"",
+    generation_offset:Math.max(-2,Math.min(2,meGen()-(m.gen||2))),
+    sex:m.sex==="女"?"f":(m.sex==="男"?"m":""), birth_year:(typeof m.age==="number"&&m.age>0)?(yr-m.age):null,
+    local_id:jm35IsUuid(m.id)?"":m.id };
+}
+function jm35PushMember(m){
+  if(!jm35SignedIn()||!m||JM35.cloudIds[m.id]) return;
+  JM35.sb.from("health_members").insert(jm35LocalToRow(m)).select().single().then(function(r){
+    if(r&&r.data){ const row=r.data; JM35STORE.memberMap[m.id]=row.id; jm35StoreSave(); jm35RewriteRefs(m.id,row.id); JM35.cloudIds[row.id]=true; JM35.memberProfile[row.id]=row.profile_id||null; JM35.ownCount++; save(); render(); }
+  }).catch(function(){});
+}
+function jm35PushLocalMembers(){
+  if(!jm35SignedIn()) return;
+  S.members.filter(function(m){ return m.joined&&["p1","p2","c1","c2"].indexOf(m.id)<0&&!JM35.cloudIds[m.id]&&!jm35CloudId(m.id); }).forEach(function(m){ jm35PushMember(m); });
+  xqSay(t("把这台设备上加的家人存进家庭账号"));
+}
+function jm35SyncMeds(localMid){
+  if(!jm35SignedIn()) return;
+  const cid=jm35CloudId(localMid); if(!cid) return;
+  const list=(S.medlist&&Array.isArray(S.medlist[localMid]))?S.medlist[localMid]:(medList(localMid)||[]);
+  const snap=JSON.stringify(list);
+  if(JM35STORE.medSnap[localMid]===snap) return;
+  JM35STORE.medSnap[localMid]=snap; jm35StoreSave();
+  const rows=list.map(function(d,i){ return { member_id:cid, name:d.name||"", dose:d.dose||"", when_key:d.when||"am", time_text:d.time||"",
+    start_date:d.start||null, end_date:d.end||null, stopped:!!d.stopped, sort:i }; });
+  JM35.sb.from("health_meds").delete().eq("member_id",cid).then(function(){
+    if(rows.length) JM35.sb.from("health_meds").insert(rows).then(function(){}).catch(function(){});
+  }).catch(function(){});
+}
+function jm35SyncAllMeds(){ if(!jm35SignedIn()) return; Object.keys(S.medlist||{}).forEach(function(mid){ jm35SyncMeds(mid); }); }
+function jm35SyncBatch(bid){
+  if(!jm35SignedIn()||JM35STORE.syncedBatches[bid]) return;
+  const rows=S.records.filter(function(r){ return r.batch===bid&&r.checked&&jm35CloudId(r.member)&&!r.sbId; });
+  if(!rows.length){ JM35STORE.syncedBatches[bid]=1; jm35StoreSave(); return; }
+  const ins=rows.map(function(r){ return { member_id:jm35CloudId(r.member), dim:r.dim||"", system:r.system||"", name:r.name||"", value:r.value||"",
+    unit:r.unit||"", ref:r.ref||"", flag:r.flag||"", record_date:r.date||"", source:r.source||"",
+    entered_by:JM35.user.id, entered_by_name:byName(r)||"", checked:true, tier_set:r.tierSet||null, batch_ref:bid }; });
+  JM35.sb.from("health_records").insert(ins).select().then(function(res){
+    if(res&&res.data){ res.data.forEach(function(row,i){ rows[i].sbId=row.id; }); JM35STORE.syncedBatches[bid]=1; jm35StoreSave(); save(); }
+  }).catch(function(){});
+}
+// ---------- 钩子：加家人 / 核对批次 / 保存（用药） / 打勾 ----------
+const _addMember35=addMember;
+addMember=function(){ const before=S.members.length; _addMember35(); if(S.members.length>before) jm35PushMember(S.members[S.members.length-1]); };
+const _approveBatch35=approveBatch;
+approveBatch=function(id){ _approveBatch35(id); jm35SyncBatch(id); };
+const _save35=save;
+save=function(){ _save35(); jm35SyncAllMeds(); };
+const _medTick35=medTick;
+medTick=function(el){
+  _medTick35(el);
+  if(!jm35SignedIn()||!el) return;
+  const k=el.getAttribute("data-k")||""; const parts=k.split("|"); if(parts.length<2) return;
+  const cid=jm35CloudId(parts[0]); if(!cid) return;
+  JM35.sb.from("health_medticks").upsert({ member_id:cid, tick_date:medToday(), slot_key:parts.slice(1).join("|"), ticked:!!el.checked, ticked_by:JM35.user.id },
+    { onConflict:"member_id,tick_date,slot_key" }).then(function(){}).catch(function(){});
+};
+// ---------- 分享面板（家人健康页最后） ----------
+function jm35ScopeOf(sel){ return sel==="all"?{ all:true, modules:[] }:{ all:false, modules:[sel] }; }
+function jm35ScopeText(all,modules){
+  if(all) return t("全部");
+  return (modules||[]).map(function(m){ return t(m==="health"?"健康记录":(m==="meds"?"用药":"照护任务")); }).join(" · ")||t("全部");
+}
+function jm35RoleText(r){ return t(r==="sibling"?"兄弟姐妹":(r==="caretaker"?"照护者":(r==="self"?"本人认领":"只看一看"))); }
+function jm35LocalInvites(){ try{ const x=JSON.parse(localStorage.getItem(JM35_INVITES_KEY)||"[]"); return Array.isArray(x)?x:[]; }catch(e){ return []; } }
+function jm35LocalInvitesSave(list){ try{ localStorage.setItem(JM35_INVITES_KEY,JSON.stringify(list)); }catch(e){} }
+function jm35MemberName(id){ if(!id) return t("全家人"); const m=member(id); return m?m.label:t("全家人"); }
+function jm35CreateInvite(){
+  const midSel=($("#jm35-sh-member")||{}).value||"";
+  const scopeSel=($("#jm35-sh-scope")||{}).value||"all";
+  const roleSel=($("#jm35-sh-role")||{}).value||"sibling";
+  const sc=jm35ScopeOf(scopeSel);
+  const finish=function(token,preview){
+    JM35.lastLink=jm35BaseLink()+"?invite="+token; JM35.lastLinkPreview=!!preview; render();
+  };
+  if(jm35SignedIn()){
+    const cid=midSel?jm35CloudId(midSel):null;
+    if(midSel&&!cid){ xqSay(t("先存进家庭账号")+"："+t("这位家人还只在这台设备上。先把家人存进家庭账号，才能把链接发出去。")); return; }
+    JM35.sb.from("health_invites").insert({ owner_id:JM35.user.id, member_id:cid, role:roleSel, scope_all:sc.all, modules:sc.modules }).select().single()
+      .then(function(r){ if(r&&r.data){ JM35.myInvites=[r.data].concat(JM35.myInvites||[]); finish(r.data.token,false); } })
+      .catch(function(){});
+    return;
+  }
+  const inv={ token:jm35Token(), member:midSel||"", memberName:jm35MemberName(midSel), role:roleSel, all:sc.all, modules:sc.modules,
+    created:new Date().toISOString().slice(0,10), status:"preview" };
+  const list=jm35LocalInvites(); list.unshift(inv); jm35LocalInvitesSave(list.slice(0,20));
+  finish(inv.token,true);
+}
+function jm35CreateClaim(mid){
+  if(!jm35SignedIn()) return;
+  JM35.sb.from("health_invites").insert({ owner_id:JM35.user.id, member_id:mid, role:"self", scope_all:true, modules:[] }).select().single()
+    .then(function(r){ if(r&&r.data){ JM35.myInvites=[r.data].concat(JM35.myInvites||[]); JM35.lastLink=jm35BaseLink()+"?invite="+r.data.token; JM35.lastLinkPreview=false; render(); } })
+    .catch(function(){});
+}
+function jm35InviteStatus(iv){
+  if(iv.status==="preview") return t("等对方打开");
+  if(iv.status==="accepted") return t("已被接受");
+  if(iv.status==="revoked") return t("已过期");
+  if(iv.expires_at&&String(iv.expires_at).slice(0,10)<medToday()) return t("已过期");
+  return t("等对方打开");
+}
+function jm35SharePanelHtml(){
+  const signedIn=jm35SignedIn();
+  let h='<div class="card" id="jm35-share"><h2>'+esc(t("分享给家人"))+"</h2>"
+    +'<p class="small">'+esc(t("一家人一起照顾长辈：您把家人的页面管好，再选一部分分享给兄弟姐妹或照护者。他们注册后，就能看到您分享的部分。"))+"</p>";
+  const localExtra=S.members.filter(function(m){ return m.joined&&["p1","p2","c1","c2"].indexOf(m.id)<0&&!JM35.cloudIds[m.id]&&!jm35CloudId(m.id); });
+  if(signedIn&&localExtra.length){
+    h+='<p><button type="button" class="ghost" onclick="jm35PushLocalMembers()">'+esc(t("把这台设备上加的家人存进家庭账号"))+"</button></p>";
+  }
+  const joined=S.members.filter(function(m){ return m.joined; });
+  h+='<label>'+esc(t("分享哪位家人"))+'</label><select id="jm35-sh-member">'
+    +'<option value="">'+esc(t("全家人"))+"</option>"
+    +joined.map(function(m){ return '<option value="'+esc(m.id)+'">'+esc(m.label)+"</option>"; }).join("")+"</select>"
+    +'<label>'+esc(t("对方能看什么"))+'</label><select id="jm35-sh-scope">'
+    +'<option value="all">'+esc(t("全部"))+'</option><option value="health">'+esc(t("健康记录"))+'</option><option value="meds">'+esc(t("用药"))+'</option><option value="care">'+esc(t("照护任务"))+"</option></select>"
+    +'<label>'+esc(t("对方是谁"))+'</label><select id="jm35-sh-role">'
+    +'<option value="sibling">'+esc(t("兄弟姐妹"))+'</option><option value="caretaker">'+esc(t("照护者"))+'</option><option value="viewer">'+esc(t("只看一看"))+"</option></select>"
+    +'<p><button type="button" class="bigbtn" onclick="jm35CreateInvite()">'+esc(t("生成邀请链接"))+"</button></p>";
+  if(JM35.lastLink){
+    h+='<label>'+esc(t("生成邀请链接"))+'</label><input readonly value="'+esc(JM35.lastLink)+'" onclick="this.select()">'
+      +'<p class="small">'+esc(t("把这个链接发给对方。链接 30 天内有效；对方用手机号注册并点确认后，就能看到您分享的部分。"))+"</p>"
+      +(JM35.lastLinkPreview?'<p class="small"><b>'+esc(t("预览链接：现在还没有连上家庭账号，这个链接只是让您先看看样子；登录后生成的链接才是真的。"))+"</b></p>":"");
+  }
+  const invites=signedIn?(JM35.myInvites||[]):jm35LocalInvites();
+  h+="<h3>"+esc(t("我发出的分享"))+"</h3>";
+  if(!invites.length) h+='<p class="small">'+esc(t("还没有发出过分享。"))+"</p>";
+  invites.forEach(function(iv){
+    const who=iv.member_id?jm35MemberName(iv.member_id):(iv.memberName||t("全家人"));
+    h+='<p style="margin:6px 0"><b>'+esc(who)+"</b> · "+esc(jm35RoleText(iv.role))+" · "+esc(jm35ScopeText(iv.scope_all,iv.modules))
+      +'<br><span class="small">'+esc(jm35InviteStatus(iv))+"</span></p>";
+  });
+  // 认领：页面早就能用；本人想自己登录时，才用这个可选链接把账号连上
+  h+="<h3>"+esc(t("爸爸妈妈想自己登录时"))+"</h3>"
+    +'<p class="small">'+esc(t("他们可以自己注册一个账号，再认领您已经建好的页面——记录都在，不用重新填，也不用等谁批准。"))+"</p>"
+    +'<p class="small">'+esc(t("他们用自己的手机号、自己设的密码注册，密码只有他们自己知道。"))+"</p>";
+  if(signedIn){
+    joined.filter(function(m){ return JM35.cloudIds[m.id]; }).forEach(function(m){
+      if(JM35.memberProfile[m.id]) h+='<p style="margin:6px 0"><b>'+esc(m.label)+'</b> <span class="small">'+esc(t("本人已注册"))+"</span><br>"
+        +'<span class="small">'+esc(t("密码只有本人知道，任何人都看不到——包括您。您也不需要：您本来就能打开他们的页面。"))+"</span><br>"
+        +'<button type="button" class="ghost" onclick="jm35HelpReset(\''+esc(m.id)+'\')">'+esc(t("帮他重置密码"))+"</button></p>";
+      else h+='<p style="margin:6px 0"><b>'+esc(m.label)+'</b> <button type="button" class="ghost" onclick="jm35CreateClaim(\''+esc(m.id)+'\')">'+esc(t("生成认领链接"))+"</button></p>";
+    });
+  }
+  h+="</div>";
+  return h;
+}
+function jm35WardsHtml(){
+  if(!jm35SignedIn()||!JM35.wards.length) return "";
+  const mine=JM35.wards.filter(function(w){ return w.guardian_id===JM35.user.id; })
+    .filter(function(w){ return !Object.keys(JM35.memberWard).some(function(k){ return JM35.memberWard[k]===w.ward_id; }); });
+  if(!mine.length) return "";
+  let h='<div class="card"><h2>'+esc(t("孩子已经在家庭故事那边了"))+"</h2>"
+    +'<p class="small">'+esc(t("不用再填一次：点一下，孩子就进健康树。"))+"</p>";
+  mine.forEach(function(w){
+    h+='<p style="margin:8px 0"><b>'+esc(w.child_name)+'</b> <button type="button" class="ghost" onclick="jm35AddWard(\''+esc(w.ward_id)+'\')">'+esc(t("加到健康树"))+"</button></p>";
+  });
+  return h+"</div>";
+}
+function jm35AddWard(wardId){
+  if(!jm35SignedIn()) return;
+  const w=JM35.wards.find(function(x){ return x.ward_id===wardId; }); if(!w) return;
+  const r=REL25[w.relation_key];
+  JM35.sb.from("health_members").insert({ owner_id:JM35.user.id, ward_id:wardId, display_name:w.child_name,
+    relation_key:w.relation_key||"", side:w.side||"", generation_offset:r?r[1]:-1, birth_year:w.birth_year||null }).select().single()
+    .then(function(res){ if(res&&res.data){ jm35MergeMember(res.data); JM35.ownCount++; save(); render(); } }).catch(function(){});
+}
+function jm35SharedHtml(){
+  const ids=Object.keys(JM35.sharedMembers);
+  if(!jm35SignedIn()||!ids.length) return "";
+  let h='<div class="card"><h2>'+esc(t("分享给我看的家人"))+"</h2>";
+  ids.forEach(function(id){
+    const sm=JM35.sharedMembers[id];
+    h+='<p style="margin:10px 0"><b>'+esc(sm.row.display_name)+'</b> <span class="small">'+esc(jm35ScopeText(sm.share.scope_all,sm.share.modules))
+      +" · "+esc(sm.share.role==="caretaker"?t("可以帮忙打勾"):t("只能看，不能改"))+'</span><br>'
+      +'<button type="button" class="ghost" onclick="jm35OpenShared(\''+esc(id)+'\')">'+esc(t("看看"))+"</button></p>";
+  });
+  return h+"</div>";
+}
+function jm35OpenShared(mid){
+  const sm=JM35.sharedMembers[mid]; if(!sm||!JM35.sb) return;
+  const canHealth=sm.share.scope_all||(sm.share.modules||[]).indexOf("health")>=0;
+  const canMeds=sm.share.scope_all||(sm.share.modules||[]).indexOf("meds")>=0||(sm.share.modules||[]).indexOf("care")>=0;
+  const canTick=sm.share.role==="caretaker";
+  const name=sm.row.display_name;
+  const renderModal=function(recs,meds,ticks){
+    let h="<h2>"+esc(name)+'</h2><p class="small">'+esc(jm35ScopeText(sm.share.scope_all,sm.share.modules))+" · "+esc(canTick?t("可以帮忙打勾"):t("只能看，不能改"))+"</p>";
+    if(canHealth){
+      h+="<h3>"+esc(t("健康记录"))+"</h3>";
+      if(!recs.length) h+='<p class="small">'+esc(t("没有记录。"))+"</p>";
+      recs.slice(0,30).forEach(function(r){ h+='<p style="margin:4px 0">'+esc(r.record_date||"")+" · "+esc(r.name||"")+" <b>"+esc(r.value||"")+"</b> "+esc(r.unit||"")+"</p>"; });
+    }
+    if(canMeds){
+      h+="<h3>"+esc(t("今天的药"))+"</h3>";
+      if(!meds.length) h+='<p class="small">'+esc(t("没有记录。"))+"</p>";
+      meds.filter(function(d){ return !d.stopped; }).forEach(function(d,i){
+        const slot=d.when_key||"am"; const k=slot+"|"+i;
+        const on=ticks.some(function(x){ return x.slot_key===k&&x.ticked; });
+        h+='<div style="padding:6px 0"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:28px;height:28px;flex:none" '+(canTick?'onchange="jm35SharedTick(\''+esc(mid)+'\',\''+esc(k)+'\',this.checked)"':"disabled")+(on?" checked":"")+"><span>"+esc(d.name||"")+" <b>"+esc(d.dose||"")+"</b></span></label></div>";
+      });
+    }
+    h+='<p><button type="button" class="ghost bigbtn" onclick="closeModal()">'+esc(t("取消"))+"</button></p>";
+    openModal(h);
+  };
+  const q=[];
+  q.push(canHealth?JM35.sb.from("health_records").select("*").eq("member_id",mid).order("created_at",{ascending:false}).limit(30).then(function(r){ return r&&r.data||[]; }).catch(function(){ return []; }):Promise.resolve([]));
+  q.push(canMeds?JM35.sb.from("health_meds").select("*").eq("member_id",mid).order("sort",{ascending:true}).then(function(r){ return r&&r.data||[]; }).catch(function(){ return []; }):Promise.resolve([]));
+  q.push(canMeds?JM35.sb.from("health_medticks").select("*").eq("member_id",mid).eq("tick_date",medToday()).then(function(r){ return r&&r.data||[]; }).catch(function(){ return []; }):Promise.resolve([]));
+  Promise.all(q).then(function(res){ renderModal(res[0],res[1],res[2]); }).catch(function(){ renderModal([],[],[]); });
+}
+function jm35SharedTick(mid,slotKey,on){
+  if(!JM35.sb||!JM35.user) return;
+  JM35.sb.from("health_medticks").upsert({ member_id:mid, tick_date:medToday(), slot_key:slotKey, ticked:!!on, ticked_by:JM35.user.id },
+    { onConflict:"member_id,tick_date,slot_key" }).then(function(){}).catch(function(){});
+}
+// ---------- 家人健康页：最后依次加上「孩子（故事那边已有）」「分享给我看的家人」「分享给家人」 ----------
+const _familyViewHtml35=familyViewHtml;
+familyViewHtml=function(){ return _familyViewHtml35()+jm35WardsHtml()+jm35SharedHtml()+jm35SharePanelHtml(); };
+// ---------- 邀请链接：打开带 ?invite= 的链接时先收好，登录后自动收下 ----------
+try{ const it=new URLSearchParams(window.location.search).get("invite"); if(it) sessionStorage.setItem("jm35-invite",it); }catch(e){}
+jm35LoadSb();
+render();
+
+</script>
+<style>
+/* ===== v3.6_MUSE：家（房子页）——暖色房子、三扇门各是各的入口；家脉钱（家庭财务）页 ===== */
+.housewrap36{max-width:760px;margin:0 auto}
+.househead36{text-align:center;margin:6px 0 2px}
+.househead36 h2{font-size:34px;margin:4px 0 2px;color:#5a3d1a}
+.househead36 p{font-size:19px;margin:2px 0;color:#6b5232}
+body.dark .househead36 h2{color:#f0d9a8}
+body.dark .househead36 p{color:#d8c096}
+.house36{margin:14px auto 4px;max-width:720px}
+.hroof36{height:74px;background:linear-gradient(180deg,#96683c,#7A5230);clip-path:polygon(50% 0,100% 100%,0 100%);margin:0 6%}
+.hwall36{background:linear-gradient(180deg,#f2dfba,#e9d0a2);border:3px solid #b0824c;border-top:none;border-radius:0 0 16px 16px;padding:20px 16px 14px;box-shadow:0 10px 24px rgba(122,82,48,.25)}
+body.dark .hwall36{background:linear-gradient(180deg,#7d6240,#6b5232);border-color:#54401f}
+.hdoors36{display:flex;gap:12px}
+.door36{flex:1 1 0;min-width:0;height:212px;border-radius:104px 104px 10px 10px;position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 6px 12px;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),inset 0 -14px 24px rgba(0,0,0,.12)}
+.door36:active{transform:translateY(1px)}
+.door36 .plaque36{font-size:22px;font-weight:700;line-height:1.25;text-align:center;padding:6px 10px;border-radius:10px}
+.door36 .dsub36{margin-top:8px;font-size:16px;font-weight:600;padding:2px 10px;border-radius:8px}
+.door36 .knob36{position:absolute;right:12px;top:56%;width:13px;height:13px;border-radius:50%;background:rgba(0,0,0,.38);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.door36.d-story{background:linear-gradient(180deg,#f2ba82,#e9a96b 55%,#dc9347);border:5px solid #3d5541}
+.door36.d-story .plaque36{background:#3d5541;color:#ffe9c9}
+.door36.d-health{background:linear-gradient(180deg,#4d7195,#3e5c7a 60%,#2c4560);border:5px solid #22384e}
+.door36.d-health .plaque36{background:rgba(253,251,247,.94);color:#2c4560}
+.door36.d-money{background:linear-gradient(180deg,#dcb04e,#C9973F 60%,#a87c2a);border:5px solid #7c5a1d}
+.door36.d-money .plaque36{background:rgba(66,45,8,.88);color:#ffd873}
+.door36.d-money .dsub36{background:rgba(255,248,225,.85);color:#6b4a12}
+.hcaps36{display:flex;gap:12px;margin-top:10px}
+.hcaps36 span{flex:1 1 0;min-width:0;text-align:center;font-size:16px;color:#5a4632}
+body.dark .hcaps36 span{color:#ecd9ae}
+.househint36{text-align:center;font-size:18px;color:#6b5232;margin:10px 0 0}
+body.dark .househint36{color:#d8c096}
+.video36{background:linear-gradient(180deg,#5a4632,#42321f);color:#ffe9c9;text-align:center;padding:26px 16px;border-radius:14px;margin:14px 0}
+.video36 .vtitle{font-size:23px;font-weight:700}
+.video36 .vsoon{margin-top:8px;font-size:18px;opacity:.92}
+.signup36 .srow{display:flex;gap:12px;margin:12px 0;align-items:flex-start}
+.signup36 .snum{flex:none;width:40px;height:40px;border-radius:50%;background:#7A5230;color:#ffe9c9;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.signup36 .stitle{font-size:21px;font-weight:700}
+.signup36 .stext{font-size:18px;margin-top:2px}
+.finbar36{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.finbar36 .barwrap{flex:1 1 120px;background:rgba(0,0,0,.08);border-radius:8px;height:20px;overflow:hidden}
+.finbar36 .barfill{height:100%;background:linear-gradient(90deg,#dcb04e,#C9973F);border-radius:8px}
+.finrow36{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.finrow36 .grow{flex:1 1 auto;min-width:0}
+.fincat36{flex:none;font-size:15px;background:#f3e3bb;color:#6b4a12;border-radius:8px;padding:2px 9px}
+body.dark .fincat36{background:#54401f;color:#ffd873}
+.findel36{flex:none;min-height:44px}
+.fin36 input[type="month"]{font-size:19px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:480px){ .door36{height:188px;padding-top:24px} .door36 .plaque36{font-size:19px} .hroof36{height:56px} }
+</style>
+
+<script>
+// ================= v3.6_MUSE：一个家，三扇门（家庭故事 / 健康树 / 家脉钱） =================
+// 进站先看「家」页：一栋暖色的房子，三扇门并排、各是各的入口——点门本身就进门（不是另外的按钮）。
+// 故事门（杏色 + 深绿，人生故事的颜色）→ 人生故事网站；健康门（石青）→ 本站原来的欢迎页和 5 个标签；
+// 钱门（古金）→ 新增的简单财务页「家脉钱」（本机保存 jiamai-finance-v1；分类先用常用分类 + 永远有「其他」，
+// 等姐姐的账目表示例到了再照着调整）。注册还是一次：一个账号，三扇门都开。
+// 语言顺序（Helen 2026-12-09）：新内容先中文 + 英文；es/hi 暂用英文顶着（下面的 es/hi 值就是英文），等后续补译——旧文字四种语言不动。
+try{ const ADD38={
+"en":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One house, three doors","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
+"es":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One house, three doors","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
+"hi":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One house, three doors","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."}};
+Object.keys(ADD38).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD38[l]); }); }catch(e){}
+// ---------- 家页：房子 + 三扇门（门本身就是入口）+ 视频位 + 小青 + 三种注册方式 ----------
+function houseHtml36(){
+  const storyHref=STORY_URL+prefQuery();
+  let h='<div class="housewrap36">';
+  h+='<div class="househead36"><h2>'+esc(t("家脉 · 全家"))+'</h2><p>'+esc(t("一个家，三扇门"))+" · "+esc(t("故事、健康、家里的钱，都收在这个家里。"))+"</p></div>";
+  h+='<div class="house36" role="group" aria-label="'+esc(t("家脉 · 全家"))+'"><div class="hroof36"></div><div class="hwall36"><div class="hdoors36">'
+    +'<a class="door36 d-story" href="'+esc(storyHref)+'"><span class="plaque36">'+esc(t("家庭故事"))+'</span><span class="knob36" aria-hidden="true"></span></a>'
+    +'<button type="button" class="door36 d-health" onclick="go(\'welcome\')"><span class="plaque36">'+esc(t("健康树"))+'</span><span class="knob36" aria-hidden="true"></span></button>'
+    +'<button type="button" class="door36 d-money" onclick="go(\'finance\')"><span class="plaque36">'+esc(t("家脉钱"))+'</span><span class="dsub36">'+esc(t("家庭财务"))+'</span><span class="knob36" aria-hidden="true"></span></button>'
+    +'</div><div class="hcaps36"><span>'+esc(t("写下你和家人的故事"))+"</span><span>"+esc(t("全家人的健康记录，一棵树看变化"))+"</span><span>"+esc(t("记下家里的每一笔开销，按月看清楚"))+"</span></div></div></div>";
+  h+='<p class="househint36">'+esc(t("点一扇门，就进去了。"))+"</p>";
+  h+='<div class="video36" role="note"><div class="vtitle">'+esc(t("▶ 看一看：三扇门怎么用"))+'</div><div class="vsoon">'+esc(t("视频马上就来"))+"</div></div>";
+  h+='<section class="helpercard" aria-label="'+esc(XQ_NAME())+'"><div class="helperhead"><span class="helperavatar" aria-hidden="true">'+esc(XQ_NAME().charAt(0))+'</span><span class="helpername">'+esc(XQ_NAME())+'</span><span class="xq-ai">'+esc(t("小助手"))+'</span></div>'
+    +'<p class="helperline">'+esc(t("有不懂的，问小青"))+'</p>'
+    +'<div class="helperbtns"><button type="button" class="btn-big" onclick="openXqPanel()">'+esc(t("问小青"))+"</button></div></section>";
+  h+='<section class="card signup36"><h2>'+esc(t("怎么注册"))+'</h2>'
+    +'<p style="font-size:21px"><b>'+esc(t("一次注册，三扇门都开"))+"</b></p><p>"+esc(t("同一个账号，故事、健康、财务都能进。"))+"</p>"
+    +'<div class="srow"><span class="snum">1</span><div><div class="stitle">'+esc(t("自己注册"))+'</div><div class="stext">'+esc(t("大人用自己的手机号注册（也可以用邮箱）。"))+"</div></div></div>"
+    +'<div class="srow"><span class="snum">2</span><div><div class="stitle">'+esc(t("邀请家人"))+'</div><div class="stext">'+esc(t("会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。"))+"</div></div></div>"
+    +'<div class="srow"><span class="snum">3</span><div><div class="stitle">'+esc(t("替家人报名"))+'</div><div class="stext">'+esc(t("爸爸妈妈和孩子不用注册、不用手机号：家里的大人直接把他们加进来，页面马上能用。"))+"</div></div></div>"
+    +'<p><button type="button" class="bigbtn" onclick="go(\'welcome\')">'+esc(t("去注册或登录"))+"</button></p></section>";
+  h+="</div>";
+  return h;
+}
+// ---------- 家脉钱（家庭财务）：本机记账，按月汇总（像信用卡账单） ----------
+const FIN_KEY36="jiamai-finance-v1";
+const FIN_CATS36=["餐饮","住房","交通","医疗","日用品","其他"];
+let FIN36={entries:[]};
+try{ const fx=JSON.parse(localStorage.getItem(FIN_KEY36)||"null"); if(fx&&Array.isArray(fx.entries)) FIN36=fx; }catch(e){}
+let FIN_MONTH36=(function(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); })();
+let FIN_MSG36="";
+function finSave36(){ try{ localStorage.setItem(FIN_KEY36,JSON.stringify(FIN36)); }catch(e){} }
+function finToday36(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function finFmt36(n){ const v=Math.round((+n||0)*100)/100; return "¥"+(v%1===0?String(v):v.toFixed(2)); }
+function finMonth36(v){ if(/^\d{4}-\d{2}$/.test(v||"")) FIN_MONTH36=v; render(); }
+function finAdd36(){
+  const item=String((($("#fin-item")||{}).value)||"").trim();
+  const amt=parseFloat((($("#fin-amt")||{}).value)||"");
+  const cat=(($("#fin-cat")||{}).value)||"其他";
+  const date=(($("#fin-date")||{}).value)||finToday36();
+  if(!item||!(amt>0)){ FIN_MSG36=t("请填写买了什么和金额。"); render(); return; }
+  FIN_MSG36="";
+  FIN36.entries.push({ id:"f"+Date.now().toString(36)+Math.floor(Math.random()*999), item:item, amount:Math.round(amt*100)/100, cat:(FIN_CATS36.indexOf(cat)>=0?cat:"其他"), date:date });
+  finSave36();
+  if(/^\d{4}-\d{2}/.test(date)) FIN_MONTH36=date.slice(0,7);
+  render();
+}
+function finDel36(id){ FIN36.entries=FIN36.entries.filter(e=>e.id!==id); finSave36(); render(); }
+function financeHtml36(){
+  const list=FIN36.entries.filter(e=>String(e.date||"").slice(0,7)===FIN_MONTH36)
+    .slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const total=list.reduce((s,e)=>s+(+e.amount||0),0);
+  const byCat={}; list.forEach(e=>{ byCat[e.cat]=(byCat[e.cat]||0)+(+e.amount||0); });
+  const maxCat=Math.max(1,...Object.values(byCat));
+  let h='<div class="fin36">';
+  h+='<p class="backbtn"><button type="button" class="btn-pill" onclick="go(\'house\')">'+icon("back",22)+esc(t("回到家"))+'</button> <button type="button" class="btn-pill" onclick="go(\'welcome\')">'+esc(t("进入健康树"))+"</button></p>";
+  h+='<div class="househead36"><h2>'+esc(t("家脉钱"))+'</h2><p>'+esc(t("家庭财务"))+" · "+esc(t("记下家里的每一笔开销，按月看清楚"))+"</p></div>";
+  h+='<p class="small" style="text-align:center">'+esc(t("这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。"))+"</p>";
+  h+='<section class="card"><h2>'+esc(t("按分类看"))+'</h2>'
+    +'<p><label>'+esc(t("月份"))+' <input type="month" id="fin-month" value="'+esc(FIN_MONTH36)+'" onchange="finMonth36(this.value)"></label></p>'
+    +'<p style="font-size:22px">'+esc(t("本月总花费"))+'：<b>'+esc(finFmt36(total))+"</b></p>";
+  if(list.length){
+    FIN_CATS36.forEach(c=>{ if(!byCat[c]) return;
+      h+='<div class="finbar36"><span class="fincat36">'+esc(t(c))+'</span><span class="barwrap"><span class="barfill" style="display:block;width:'+Math.round(byCat[c]/maxCat*100)+'%"></span></span><b>'+esc(finFmt36(byCat[c]))+"</b></div>";
+    });
+  } else { h+='<p class="small">'+esc(t("这个月还没有记录。"))+"</p>"; }
+  h+="</section>";
+  h+='<section class="card"><h2>'+esc(t("记一笔"))+"</h2>"
+    +(FIN_MSG36?'<p class="notice">'+esc(FIN_MSG36)+"</p>":"")
+    +'<p><label>'+esc(t("买了什么"))+'<br><input type="text" id="fin-item" style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"></label></p>'
+    +'<p><label>'+esc(t("金额（元）"))+'<br><input type="number" id="fin-amt" min="0" step="0.01" inputmode="decimal" style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"></label></p>'
+    +'<p><label>'+esc(t("分类"))+'<br><select id="fin-cat" style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)">'
+    +FIN_CATS36.map(c=>'<option value="'+esc(c)+'">'+esc(t(c))+"</option>").join("")+"</select></label></p>"
+    +'<p><label>'+esc(t("日期"))+'<br><input type="date" id="fin-date" value="'+esc(finToday36())+'" style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"></label></p>'
+    +'<p><button type="button" class="bigbtn" onclick="finAdd36()">'+esc(t("添加"))+"</button></p>"
+    +'<p class="small">'+esc(t("分类先照常用的来；等家里的账目表示例到了，再照着示例调整。"))+"</p></section>";
+  if(list.length){
+    h+='<section class="card"><h2>'+esc(FIN_MONTH36)+"</h2>";
+    list.forEach(e=>{
+      h+='<div class="finrow36"><span class="small">'+esc(e.date||"")+'</span><span class="grow">'+esc(e.item||"")+'</span><span class="fincat36">'+esc(t(e.cat||"其他"))+"</span><b>"+esc(finFmt36(e.amount))+'</b><button type="button" class="ghost findel36" onclick="finDel36('+jsq(e.id)+')">'+esc(t("删除"))+"</button></div>";
+    });
+    h+="</section>";
+  }
+  h+="</div>";
+  return h;
+}
+// ---------- 渲染：新增 house（家页）与 finance（家脉钱）两个视图，其余照旧 ----------
+const _renderInner36=renderInner;
+renderInner=function(){
+  if(view.tab==="house"||view.tab==="finance"){
+    ensureMe();
+    renderInner0();
+    document.body.classList.toggle("big",BIG); document.body.classList.toggle("dark",DARK);
+    const app=$("#app");
+    app.innerHTML=(view.tab==="house")?houseHtml36():financeHtml36();
+    if(STATE_RESET&&!$("#reset-note")) app.insertAdjacentHTML("afterbegin",'<div class="notice" id="reset-note">'+esc(t("存储的数据无法读取，已换回示例数据。"))+"</div>");
+    topbarRender(); navRender(); updSpeakBtns();
+    window.scrollTo(0,0);
+    return;
+  }
+  _renderInner36();
+};
+// ---------- 起始页：直接带 ?tab= / ?invite= 的链接照旧直达；否则先进「家」页 ----------
+try{ const q36=new URLSearchParams(window.location.search); if(!q36.get("tab")&&!q36.get("invite")) view.tab="house"; }catch(e){ view.tab="house"; }
+render();
+</script>
+
 </body>
 </html>
