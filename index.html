@@ -1284,7 +1284,17 @@ function seed(){
       p1:["血压记录（档案中为空模板）","血糖与血脂（档案中为空模板）","肝肾功能（档案中为空模板）","血常规（档案中为空模板）","身体成分（档案中为空模板）","用药清单已收到（微信截图，已核对）"],
       p2:["用药清单","认知评估（MMSE/MoCA 未做）","心理筛查（PHQ-9/GAD-7 未做）","睡眠评估（PSQI 未做）"]
     },
-    meds:{p1:"用药 8 种（早上 6 种 / 晚上 1 种 / 一天 3 次 1 种）",p2:"用药清单待补"}
+    meds:{p1:"用药 8 种（早上 6 种 / 晚上 1 种 / 一天 3 次 1 种）",p2:"用药清单待补"},
+    medlist:{p1:[
+      {name:"利伐沙班",dose:"15mg",when:"am"},
+      {name:"达格列净片",dose:"10mg",when:"am"},
+      {name:"螺内酯",dose:"20mg",when:"am"},
+      {name:"呋塞米",dose:"20mg",when:"am"},
+      {name:"盐酸多奈哌齐片",dose:"5mg",when:"am"},
+      {name:"盐酸美金刚",dose:"10mg",when:"am"},
+      {name:"阿托伐他汀钙片",dose:"10mg",when:"pm"},
+      {name:"尼麦角林片",dose:"10mg",when:"tid"}
+    ]}
   };
 }
 // 风险分层（示例，由医疗团队确认）
@@ -1531,6 +1541,9 @@ function normalizeState(x){
   Object.keys(x.archives).forEach(k=>{ if(!Array.isArray(x.archives[k])) x.archives[k]=[]; });
   Object.keys(x.missing).forEach(k=>{ if(!Array.isArray(x.missing[k])) x.missing[k]=[]; });
   if(!x.meds||typeof x.meds!=="object") x.meds={};
+  if(!x.medlist||typeof x.medlist!=="object"||Array.isArray(x.medlist)) x.medlist={};
+  Object.keys(x.medlist).forEach(k=>{ if(!ids[k]||!Array.isArray(x.medlist[k])){ delete x.medlist[k]; return; }
+    x.medlist[k]=x.medlist[k].filter(d=>d&&typeof d==="object"&&d.name!=null&&["am","mid","pm","bed","bid","tid","qid","eod","weekly","prn"].indexOf(d.when)>=0).map(d=>({name:str(d.name).slice(0,40),dose:str(d.dose).slice(0,20),when:d.when,time:/^[0-9]{1,2}:[0-9]{2}$/.test(str(d.time))?str(d.time):""})); });
   if(x.freq&&(typeof x.freq!=="object"||Array.isArray(x.freq))) x.freq={};
   if(["health","story","both"].indexOf(x.mode)<0) x.mode="both";
   return x;
@@ -4075,6 +4088,212 @@ function welcomeHtml(){
   h+='<div class="card"><h2>'+t("怎么用")+'</h2><ol style="margin:6px 0 6px 22px;padding:0"><li>'+t("选人")+"</li><li>"+t("读报告或填写")+"</li><li>"+t("核对")+"</li></ol></div>";
   return h;
 }
+render();
+</script>
+
+<script>
+// ================= v3.2_MUSE：用药管理（全家今日用药表 · 按时间分组 · 吃了打勾；只记录医生开好的药，不改剂量、不给建议） =================
+try{ const ADD32={
+"en":{"用药管理":"Medication","今天的药":"Today's medicines","今天":"Today","早上":"Morning","中午":"Midday","晚上":"Evening","一天三次":"Three times a day","第1次":"1st dose","第2次":"2nd dose","第3次":"3rd dose","今天全家人要吃的药都在这里。吃完一样，就在方框里打个勾。":"All of today's family medicines are here. When a dose has been taken, tick its box.","每个人的全部用药":"Everyone's full medicine list","用药清单待补":"Medicine list still to be added","无用药记录":"No medicines on record","今天谁要吃什么药，一页看清；吃了打勾。":"See who takes what today, all on one page — tick each dose when it is taken.","这里只记录医生开好的药，吃了就打勾；不改剂量、不给用药建议。":"This page only records medicines prescribed by a doctor — tick a dose when it is taken. Doses are never changed here, and no medication advice is given."},
+"es":{"用药管理":"Medicamentos","今天的药":"Medicamentos de hoy","今天":"Hoy","早上":"Mañana","中午":"Mediodía","晚上":"Noche","一天三次":"Tres veces al día","第1次":"1.ª dosis","第2次":"2.ª dosis","第3次":"3.ª dosis","今天全家人要吃的药都在这里。吃完一样，就在方框里打个勾。":"Aquí están todos los medicamentos de hoy de la familia. Cuando se tome una dosis, marque su casilla.","每个人的全部用药":"Lista completa de medicamentos","用药清单待补":"Lista de medicamentos pendiente","无用药记录":"Sin medicamentos registrados","今天谁要吃什么药，一页看清；吃了打勾。":"Vea quién toma qué hoy, todo en una página; marque cada dosis al tomarla.","这里只记录医生开好的药，吃了就打勾；不改剂量、不给用药建议。":"Esta página solo registra los medicamentos recetados por un médico: marque cada dosis al tomarla. Aquí nunca se cambian las dosis ni se dan consejos de medicación."},
+"hi":{"用药管理":"दवाएँ","今天的药":"आज की दवाएँ","今天":"आज","早上":"सुबह","中午":"दोपहर","晚上":"शाम","一天三次":"दिन में तीन बार","第1次":"पहली खुराक","第2次":"दूसरी खुराक","第3次":"तीसरी खुराक","今天全家人要吃的药都在这里。吃完一样，就在方框里打个勾。":"आज के पूरे परिवार की दवाएँ यहाँ हैं। खुराक लेने के बाद उसके खाने में निशान लगाएँ।","每个人的全部用药":"सभी की पूरी दवा सूची","用药清单待补":"दवा सूची अभी जोड़नी बाकी है","无用药记录":"कोई दवा दर्ज नहीं है","今天谁要吃什么药，一页看清；吃了打勾。":"आज कौन क्या दवा लेगा, सब एक ही पृष्ठ पर देखें; खुराक लेने पर निशान लगाएँ।","这里只记录医生开好的药，吃了就打勾；不改剂量、不给用药建议。":"यह पृष्ठ केवल डॉक्टर द्वारा लिखी गई दवाएँ दर्ज करता है — खुराक लेने पर निशान लगाएँ। यहाँ खुराक कभी नहीं बदली जाती और दवा की सलाह नहीं दी जाती।"}};
+Object.keys(ADD32).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD32[l]); }); }catch(e){}
+ICON24.pill='<path d="M10.5 3.6 20.4 13.5a5.25 5.25 0 0 1-7.4 7.4L3.6 11.5a5.25 5.25 0 0 1 6.9-7.9z"/><path d="m7.2 7.2 9.6 9.6"/>';
+// ---------- 结构化用药清单：优先读 S.medlist（seed 已带）；旧存档没有时用这份兜底（与 seed 完全一致） ----------
+const MEDLIST32={p1:[
+  {name:"利伐沙班",dose:"15mg",when:"am"},
+  {name:"达格列净片",dose:"10mg",when:"am"},
+  {name:"螺内酯",dose:"20mg",when:"am"},
+  {name:"呋塞米",dose:"20mg",when:"am"},
+  {name:"盐酸多奈哌齐片",dose:"5mg",when:"am"},
+  {name:"盐酸美金刚",dose:"10mg",when:"am"},
+  {name:"阿托伐他汀钙片",dose:"10mg",when:"pm"},
+  {name:"尼麦角林片",dose:"10mg",when:"tid"}
+]};
+function medList(id){
+  if(S&&S.medlist&&Array.isArray(S.medlist[id])&&S.medlist[id].length) return S.medlist[id];
+  return MEDLIST32[id]||null;
+}
+try{ if(S&&!S.medlist) S.medlist=JSON.parse(JSON.stringify(MEDLIST32)); }catch(e){}
+// ---------- 今日打勾：按日期存（jiamai-medticks-v1），新的一天自动空白，昨天的勾不带过来 ----------
+const MEDTICK_KEY="jiamai-medticks-v1";
+function medToday(){ const d=new Date(); const p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function medTickStore(){ try{ const x=JSON.parse(localStorage.getItem(MEDTICK_KEY)||"{}"); return (x&&typeof x==="object"&&!Array.isArray(x))?x:{}; }catch(e){ return {}; } }
+function medTicks(){ const all=medTickStore(); const td=all[medToday()]; return (td&&typeof td==="object"&&!Array.isArray(td))?td:{}; }
+function medTick(el){
+  const k=el.getAttribute("data-k"); if(!k) return;
+  const day=medToday(); const all=medTickStore();
+  if(!all[day]||typeof all[day]!=="object"||Array.isArray(all[day])) all[day]={};
+  if(el.checked) all[day][k]=true; else delete all[day][k];
+  Object.keys(all).forEach(d=>{ if(d!==day) delete all[d]; });
+  try{ localStorage.setItem(MEDTICK_KEY,JSON.stringify(all)); }catch(e){}
+}
+// ---------- 用药管理页：今天的全家用药表（按时间 → 按人）+ 每人全部用药 ----------
+const MED_WHEN32=[["am","早上"],["mid","中午"],["pm","晚上"],["tid","一天三次"]];
+function medsEntryCardHtml(){
+  return '<div class="card"><h2>'+icon("pill",26)+" "+esc(t("用药管理"))+'</h2><p>'+esc(t("今天谁要吃什么药，一页看清；吃了打勾。"))
+   +'</p><p><button type="button" class="btn-big" id="meds-entry-btn" onclick="go(\'meds\')">'+icon("pill",26)+" "+esc(t("用药管理"))+" · "+esc(t("今天的药"))+"</button></p></div>";
+}
+function medsHtml(){
+  const ticks=medTicks();
+  const joined=S.members.filter(m=>m.joined);
+  const withList=joined.filter(m=>{ const l=medList(m.id); return l&&l.length; });
+  let h='<div class="card"><h2>'+icon("pill",26)+" "+esc(t("用药管理"))+'</h2>'
+   +'<p class="small">'+esc(t("今天"))+" · "+esc(medToday())+"</p>"
+   +"<p>"+esc(t("今天全家人要吃的药都在这里。吃完一样，就在方框里打个勾。"))+"</p></div>";
+  MED_WHEN32.forEach(w=>{
+    const rows=[];
+    withList.forEach(m=>{ medList(m.id).forEach((d,i)=>{ if(d.when===w[0]) rows.push({m:m,d:d,i:i}); }); });
+    if(!rows.length) return;
+    h+='<div class="card"><h3>'+esc(t(w[1]))+"</h3>";
+    let curMid=null;
+    rows.forEach(r=>{
+      if(r.m.id!==curMid){ curMid=r.m.id; h+='<p style="margin:12px 0 2px"><b>'+esc(r.m.label)+"</b></p>"; }
+      if(r.d.when==="tid"){
+        h+='<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0"><span>'+esc(r.d.name)+" <b>"+esc(r.d.dose)+"</b></span>"
+         +[1,2,3].map(n=>{ const k=r.m.id+"|tid|"+r.i+"|"+n; return '<label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" style="width:28px;height:28px" data-k="'+esc(k)+'" onchange="medTick(this)"'+(ticks[k]?" checked":"")+"> "+esc(t("第"+n+"次"))+"</label>"; }).join("")
+         +"</div>";
+      }else{
+        const k=r.m.id+"|"+r.d.when+"|"+r.i;
+        h+='<div style="padding:6px 0"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:28px;height:28px;flex:none" data-k="'+esc(k)+'" onchange="medTick(this)"'+(ticks[k]?" checked":"")+'><span>'+esc(r.d.name)+" <b>"+esc(r.d.dose)+"</b></span></label></div>";
+      }
+    });
+    h+="</div>";
+  });
+  if(!withList.length) h+='<div class="card"><p>'+esc(t("无用药记录"))+"</p></div>";
+  h+='<div class="card"><h2>'+esc(t("每个人的全部用药"))+"</h2>";
+  joined.forEach(m=>{
+    const l=medList(m.id);
+    h+="<h3>"+esc(m.label)+"</h3>";
+    if(l&&l.length){
+      MED_WHEN32.forEach(w=>{ const ds=l.filter(d=>d.when===w[0]); if(!ds.length) return;
+        h+='<p style="margin:4px 0"><b>'+esc(t(w[1]))+"</b>："+ds.map(d=>esc(d.name)+" "+esc(d.dose)).join("；")+"</p>"; });
+    }else if(S.meds&&S.meds[m.id]){ h+='<p class="small">'+esc(t("用药清单待补"))+"</p>"; }
+    else{ h+='<p class="small">'+esc(t("无用药记录"))+"</p>"; }
+  });
+  h+="</div>";
+  h+='<div class="notice">'+esc(t("这里只记录医生开好的药，吃了就打勾；不改剂量、不给用药建议。"))+"<br>"+esc(t("信息性建议：这些建议只是信息，不是医疗意见；如果您自己管理，请先与自己的医生沟通确认后再做。任何建议都不涉及开始、停用或更改药物。"))+"</div>";
+  return h;
+}
+// ---------- 入口一：家人健康页最上方加一张醒目的用药管理卡 ----------
+const _familyViewHtml32=familyViewHtml;
+familyViewHtml=function(){ return medsEntryCardHtml()+_familyViewHtml32(); };
+// ---------- 导航高亮：用药管理页归到「家人健康」 ----------
+const _activeNav32=activeNav;
+activeNav=function(){ if(view.tab==="meds") return "family"; return _activeNav32(); };
+// ---------- 渲染：新增 meds 视图；个人页（有药的人）补一个用药管理按钮 ----------
+const _renderInner32=renderInner;
+renderInner=function(){
+  if(view.tab==="meds"){
+    ensureMe();
+    renderInner0();
+    document.body.classList.toggle("big",BIG); document.body.classList.toggle("dark",DARK);
+    const app=$("#app");
+    app.innerHTML=backBtnHtml2("family")+medsHtml();
+    if(STATE_RESET&&!$("#reset-note")) app.insertAdjacentHTML("afterbegin",'<div class="notice" id="reset-note">'+esc(t("存储的数据无法读取，已换回示例数据。"))+"</div>");
+    topbarRender(); navRender(); updSpeakBtns();
+    window.scrollTo(0,0);
+    return;
+  }
+  _renderInner32();
+  if(view.tab==="person"&&view.person&&medList(view.person)&&!document.getElementById("meds-btn")){
+    const btn='<p style="margin:12px 0"><button type="button" class="btn-big" id="meds-btn" onclick="go(\'meds\')">'+icon("pill",26)+" "+esc(t("用药管理"))+" · "+esc(t("今天的药"))+"</button></p>";
+    const eb=document.getElementById("entry-btn");
+    if(eb&&eb.parentElement) eb.parentElement.insertAdjacentHTML("afterend",btn);
+    else{ const head=document.querySelector(".person-head"); if(head) head.insertAdjacentHTML("afterend",btn); }
+  }
+};
+render();
+</script>
+
+<script>
+// ================= v3.2.1_MUSE：用药时间因人而异——每种药带自己的时间/频率标签，不强求全家同一个时间表 =================
+// 支持：早上 / 中午 / 晚上 / 睡前 / 一天两次 / 一天三次 / 一天四次 / 隔天 / 每周一次 / 按需，可再带一个具体钟点（如 7:00）。
+// 今日表按时段（早上→中午→晚上→睡前）分组、时段内按人；一天两次出现在早+晚，一天三次出现在早+中+晚，一天四次出现在早+中+晚+睡前——每个时段各有自己的勾，按日期存。
+// 隔天 / 每周一次 / 按需 没有固定时段，在今日表最后按自己的频率单独成组。患者1 的真实清单不变（早上 6 / 晚上 1 / 一天三次 1）。
+try{ const ADD33={
+"en":{"睡前":"Bedtime","一天两次":"Twice a day","一天四次":"Four times a day","隔天":"Every other day","每周一次":"Once a week","按需":"As needed"},
+"es":{"睡前":"Al acostarse","一天两次":"Dos veces al día","一天四次":"Cuatro veces al día","隔天":"Cada dos días","每周一次":"Una vez por semana","按需":"Según necesidad"},
+"hi":{"睡前":"सोने से पहले","一天两次":"दिन में दो बार","一天四次":"दिन में चार बार","隔天":"एक दिन छोड़कर","每周一次":"सप्ताह में एक बार","按需":"ज़रूरत पड़ने पर"}};
+Object.keys(ADD33).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD33[l]); }); }catch(e){}
+const MED_SLOTS32=[["am","早上"],["mid","中午"],["pm","晚上"],["bed","睡前"]];
+const MED_FREQ_SLOTS32={am:["am"],mid:["mid"],pm:["pm"],bed:["bed"],bid:["am","pm"],tid:["am","mid","pm"],qid:["am","mid","pm","bed"],eod:[],weekly:[],prn:[]};
+const MED_LABELS32=[["am","早上"],["mid","中午"],["pm","晚上"],["bed","睡前"],["bid","一天两次"],["tid","一天三次"],["qid","一天四次"],["eod","隔天"],["weekly","每周一次"],["prn","按需"]];
+function medLabelOf(when){ for(let i=0;i<MED_LABELS32.length;i++) if(MED_LABELS32[i][0]===when) return MED_LABELS32[i][1]; return when||""; }
+medsHtml=function(){
+  const ticks=medTicks();
+  const joined=S.members.filter(m=>m.joined);
+  const withList=joined.filter(m=>{ const l=medList(m.id); return l&&l.length; });
+  function row(m,d,i,slot){
+    const k=m.id+"|"+slot+"|"+i;
+    let lab=esc(d.name)+" <b>"+esc(d.dose)+"</b>";
+    if(d.when!==slot) lab+=" · "+esc(t(medLabelOf(d.when)));
+    if(d.time) lab+=" · "+esc(d.time);
+    return '<div style="padding:6px 0"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:28px;height:28px;flex:none" data-k="'+esc(k)+'" onchange="medTick(this)"'+(ticks[k]?" checked":"")+'><span>'+lab+"</span></label></div>";
+  }
+  function group(heading,rows,slot){
+    if(!rows.length) return "";
+    let g='<div class="card"><h3>'+esc(t(heading))+"</h3>";
+    let curMid=null;
+    rows.forEach(r=>{ if(r.m.id!==curMid){ curMid=r.m.id; g+='<p style="margin:12px 0 2px"><b>'+esc(r.m.label)+"</b></p>"; } g+=row(r.m,r.d,r.i,slot); });
+    return g+"</div>";
+  }
+  let h='<div class="card"><h2>'+icon("pill",26)+" "+esc(t("用药管理"))+'</h2>'
+   +'<p class="small">'+esc(t("今天"))+" · "+esc(medToday())+"</p>"
+   +"<p>"+esc(t("今天全家人要吃的药都在这里。吃完一样，就在方框里打个勾。"))+"</p></div>";
+  // 今日表：先按时段分组（时段内按人）；多频次的药出现在它的每个时段里，各有各的勾，不会被并成一个时段
+  MED_SLOTS32.forEach(s=>{
+    const rows=[];
+    withList.forEach(m=>{ medList(m.id).forEach((d,i)=>{ const sl=MED_FREQ_SLOTS32[d.when]||[]; if(sl.indexOf(s[0])>=0) rows.push({m:m,d:d,i:i}); }); });
+    h+=group(s[1],rows,s[0]);
+  });
+  // 没有固定时段的（隔天 / 每周一次 / 按需）：按自己的频率单独成组
+  ["eod","weekly","prn"].forEach(w=>{
+    const rows=[];
+    withList.forEach(m=>{ medList(m.id).forEach((d,i)=>{ if(d.when===w) rows.push({m:m,d:d,i:i}); }); });
+    h+=group(medLabelOf(w),rows,w);
+  });
+  if(!withList.length) h+='<div class="card"><p>'+esc(t("无用药记录"))+"</p></div>";
+  // 每人全部用药：按这个人自己的时间/频率标签分组（患者1 仍是 早上 6 / 晚上 1 / 一天三次 1）
+  h+='<div class="card"><h2>'+esc(t("每个人的全部用药"))+"</h2>";
+  joined.forEach(m=>{
+    const l=medList(m.id);
+    h+="<h3>"+esc(m.label)+"</h3>";
+    if(l&&l.length){
+      MED_LABELS32.forEach(w=>{ const ds=l.filter(d=>d.when===w[0]); if(!ds.length) return;
+        h+='<p style="margin:4px 0"><b>'+esc(t(w[1]))+"</b>："+ds.map(d=>esc(d.name)+" "+esc(d.dose)+(d.time?" "+esc(d.time):"")).join("；")+"</p>"; });
+    }else if(S.meds&&S.meds[m.id]){ h+='<p class="small">'+esc(t("用药清单待补"))+"</p>"; }
+    else{ h+='<p class="small">'+esc(t("无用药记录"))+"</p>"; }
+  });
+  h+="</div>";
+  h+='<div class="notice">'+esc(t("这里只记录医生开好的药，吃了就打勾；不改剂量、不给用药建议。"))+"<br>"+esc(t("信息性建议：这些建议只是信息，不是医疗意见；如果您自己管理，请先与自己的医生沟通确认后再做。任何建议都不涉及开始、停用或更改药物。"))+"</div>";
+  return h;
+};
+render();
+</script>
+
+<script>
+// ================= v3.2.2_MUSE：底部导航加「用药」标签，共 5 个（首页 / 我的健康 / 家人健康 / 用药 / 数据录入） =================
+try{ const ADD34={"en":{"用药":"Meds"},"es":{"用药":"Medicamentos"},"hi":{"用药":"दवाएँ"}};
+Object.keys(ADD34).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD34[l]); }); }catch(e){}
+// ---------- 高亮：「用药」页亮「用药」标签（覆盖 v3.2 里归到家人健康的旧规则） ----------
+const _activeNav322=activeNav;
+activeNav=function(){ if(view.tab==="meds") return "meds"; return _activeNav322(); };
+// ---------- 底部导航：正好 5 个带字标签（图标 + 文字，点中高亮）；「用药」直接打开用药管理页 ----------
+navRender=function(){
+  const NAVT=[["welcome","首页","home"],["myhealth","我的健康","heart"],["family","家人健康","users"],["meds","用药","pill"],["upload","数据录入","pen"]];
+  let nav=$("#bottomnav"); if(!nav){ nav=document.createElement("nav"); nav.id="bottomnav"; document.body.appendChild(nav); }
+  const app=$("#app");
+  const tbh=($("#topbar")||{}).offsetHeight||60; document.documentElement.style.setProperty("--tb",tbh+"px");
+  nav.style.display="";
+  nav.setAttribute("aria-label",t("主要页面"));
+  const act=activeNav();
+  nav.innerHTML='<div class="inner">'+NAVT.map(x=>'<button type="button" data-nav="'+x[0]+'" class="'+(act===x[0]?"on":"")+'"'+(act===x[0]?' aria-current="page"':"")+' onclick="go(\''+x[0]+'\')">'+icon(x[2],30)+"<span>"+esc(t(x[1]))+"</span></button>").join("")+"</div>";
+  const nh=nav.offsetHeight||74; if(app) app.style.paddingBottom=(nh+96)+"px";
+  document.documentElement.style.setProperty("--nav",nh+"px");
+  fabRender();
+};
+navRender();
 render();
 </script>
 </body>
