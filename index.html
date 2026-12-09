@@ -5640,5 +5640,137 @@ navRender();
 render();
 </script>
 
+<style>
+/* ===== v3.10：家庭财务——支付账户小按钮、汇总表、饼图、分类明细 ===== */
+.finpill310{font-size:18px;padding:8px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px;font-family:inherit}
+.finpill310.on{background:#C9973F;border-color:#C9973F;color:#fff;font-weight:700}
+.fintab310{width:100%;border-collapse:collapse;font-size:18px;margin-top:10px}
+.fintab310 th,.fintab310 td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+.fintab310 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fintab310 tr.finsum310{cursor:pointer}
+.findot310{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;flex:none}
+.finpiewrap310{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.finpie310svg{flex:none}
+.finleg310{flex:1 1 150px;min-width:150px}
+.finlegrow310{display:flex;align-items:center;padding:8px 4px;cursor:pointer;font-size:18px;border-bottom:1px solid var(--line)}
+.finlegrow310 .grow{flex:1 1 auto;min-width:0}
+.finacct310{flex:none;font-size:14px;background:#e8eef4;color:#2c4560;border-radius:8px;padding:2px 8px}
+body.dark .finacct310{background:#22384e;color:#bcd2e8}
+.finmnav310{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+
+<script>
+// ================= v3.10_MUSE：家庭财务照家里账本的样子重做 =================
+// Helen 拿来的 7 月账本（分类汇总表 + 一类一张明细表）就是样子：分类换成账本的七类——
+// 医疗 / 餐饮 / 车辆及维修 / 采购食品 / 采购用品 / 水电气物业管理费 / 其他；每笔多记一个「支付账户」
+// （账户1 / 账户2，照账本明细表的样子）；按月先看汇总表（分类 / 金额 / 占比）加一张饼图
+// （本页现画的 SVG，不用外部库），点汇总表的一行或图例，就打开那一类的明细——和账本翻到那一页一样。
+try{ const ADD310={
+"en":{"餐饮":"Eating out","车辆及维修":"Car and repairs","采购食品":"Groceries","采购用品":"Household goods","水电气物业管理费":"Utilities and property fees","账户1":"Account 1","账户2":"Account 2","支付账户":"Paid from","占比":"Share","分类照家里账本的样子。":"The categories follow the family's own ledger."},
+"es":{"餐饮":"Comer fuera","车辆及维修":"Coche y reparaciones","采购食品":"Comestibles","采购用品":"Artículos del hogar","水电气物业管理费":"Servicios básicos y administración","账户1":"Cuenta 1","账户2":"Cuenta 2","支付账户":"Pagado desde","占比":"Porcentaje","分类照家里账本的样子。":"Las categorías siguen el libro de cuentas de la familia."},
+"hi":{"餐饮":"बाहर खाना","车辆及维修":"कार और मरम्मत","采购食品":"किराना सामान","采购用品":"घरेलू सामान","水电气物业管理费":"उपयोगिता और रखरखाव शुल्क","账户1":"खाता 1","账户2":"खाता 2","支付账户":"भुगतान खाता","占比":"हिस्सा","分类照家里账本的样子。":"श्रेणियाँ परिवार के अपने खाते जैसी हैं।"}};
+Object.keys(ADD310).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD310[l]); }); }catch(e){}
+// ---- 分类：换成账本的七类（FIN_CATS36 是 const 数组，就地换内容，顺序照分类汇总表） ----
+FIN_CATS36.length=0;
+["医疗","餐饮","车辆及维修","采购食品","采购用品","水电气物业管理费","其他"].forEach(c=>FIN_CATS36.push(c));
+// 每类一个固定颜色：汇总表、图例、饼图共用，换月份也不变
+const FIN_COLORS310={"医疗":"#c25e4e","餐饮":"#e9a13b","车辆及维修":"#5b7fa6","采购食品":"#6a9a4f","采购用品":"#7f6fb0","水电气物业管理费":"#4f9a94","其他":"#9a8f7a"};
+// ---- 旧分类名迁移（加载时一次）：交通→车辆及维修、日用品→采购用品、住房→水电气物业管理费；对不上七类的归「其他」 ----
+(function(){
+  const mig={"交通":"车辆及维修","日用品":"采购用品","住房":"水电气物业管理费"};
+  let changed=false;
+  FIN36.entries.forEach(e=>{ if(mig[e.cat]){ e.cat=mig[e.cat]; changed=true; } else if(FIN_CATS36.indexOf(e.cat)<0){ e.cat="其他"; changed=true; } });
+  if(changed) finSave36();
+})();
+// ---- 还没有任何记录时（第一次打开）：放几笔通用示例，让汇总表和饼图先活起来 ----
+// 是编的示例（买菜、挂号之类），不是家里真实账目；用户把记录全删光也不会再塞回来（seeded310 记着）。
+(function(){
+  if(FIN36.entries.length||FIN36.seeded310) return;
+  const td=finToday36();
+  const ex=[["挂号",16,"医疗","2"],["营养品",150,"医疗","1"],["午餐",35,"餐饮","2"],["加油",200,"车辆及维修","1"],["停车费",10,"车辆及维修","2"],["买菜",86,"采购食品","1"],["洗衣液",28,"采购用品","1"],["电费",120,"水电气物业管理费","1"],["快递",12,"其他","2"]];
+  ex.forEach((x,i)=>FIN36.entries.push({id:"fex310"+i,item:x[0],amount:x[1],cat:x[2],acct:x[3],date:td}));
+  FIN36.seeded310=true; finSave36();
+})();
+let FIN_ACCT36="1";   // 记一笔时选的支付账户（默认账户1）
+let FIN_OPEN36="";    // 正在看明细的分类（"" = 没打开）
+function finAcct36(a){ FIN_ACCT36=(a==="2")?"2":"1"; document.querySelectorAll(".finpill310").forEach(b=>b.classList.toggle("on",b.getAttribute("data-acct")===FIN_ACCT36)); }
+function finOpen36(c){ FIN_OPEN36=(FIN_OPEN36===c)?"":c; render(); }
+function finShift310(dlt){ const p=String(FIN_MONTH36||"").split("-"); let y=parseInt(p[0],10)||2026, m=(parseInt(p[1],10)||1)+dlt; while(m<1){ m+=12; y--; } while(m>12){ m-=12; y++; } FIN_MONTH36=y+"-"+String(m).padStart(2,"0"); render(); }
+function finShare310(amt,total){ return total>0?(amt/total*100).toFixed(1):"0.0"; }
+function finPie310(rows,total){
+  const cx=90, cy=90, r=84;
+  if(rows.length===1) return '<svg class="finpie310svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="'+esc(t("按分类看"))+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+FIN_COLORS310[rows[0].cat]+'" onclick="finOpen36('+jsq(rows[0].cat)+')"><title>'+esc(t(rows[0].cat))+"</title></circle></svg>";
+  let a0=-Math.PI/2, paths="";
+  rows.forEach(rw=>{
+    const frac=total>0?rw.amt/total:0, a1=a0+frac*Math.PI*2;
+    const x0=(cx+r*Math.cos(a0)).toFixed(1), y0=(cy+r*Math.sin(a0)).toFixed(1), x1=(cx+r*Math.cos(a1)).toFixed(1), y1=(cy+r*Math.sin(a1)).toFixed(1);
+    paths+='<path d="M'+cx+" "+cy+" L"+x0+" "+y0+" A"+r+" "+r+" 0 "+(frac>0.5?1:0)+" 1 "+x1+" "+y1+' Z" fill="'+FIN_COLORS310[rw.cat]+'" stroke="#fff" stroke-width="2" onclick="finOpen36('+jsq(rw.cat)+')"><title>'+esc(t(rw.cat))+"</title></path>";
+    a0=a1;
+  });
+  return '<svg class="finpie310svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="'+esc(t("按分类看"))+'">'+paths+"</svg>";
+}
+// ---- 记一笔：在 v3.6 的基础上多存支付账户；记完自动打开那一类的明细，让人马上看见 ----
+finAdd36=function(){
+  const item=String((($("#fin-item")||{}).value)||"").trim();
+  const amt=parseFloat((($("#fin-amt")||{}).value)||"");
+  const cat=(($("#fin-cat")||{}).value)||"其他";
+  const date=(($("#fin-date")||{}).value)||finToday36();
+  if(!item||!(amt>0)){ FIN_MSG36=t("请填写买了什么和金额。"); render(); return; }
+  FIN_MSG36="";
+  const cc=(FIN_CATS36.indexOf(cat)>=0?cat:"其他");
+  FIN36.entries.push({ id:"f"+Date.now().toString(36)+Math.floor(Math.random()*999), item:item, amount:Math.round(amt*100)/100, cat:cc, acct:(FIN_ACCT36==="2"?"2":"1"), date:date });
+  finSave36();
+  if(/^\d{4}-\d{2}/.test(date)) FIN_MONTH36=date.slice(0,7);
+  FIN_OPEN36=cc;
+  render();
+};
+// ---- 财务页：汇总（月份箭头 + 总花费 + 饼图/图例 + 汇总表）→ 点开的分类明细 → 记一笔 ----
+financeHtml36=function(){
+  const list=FIN36.entries.filter(e=>String(e.date||"").slice(0,7)===FIN_MONTH36)
+    .slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const total=list.reduce((s,e)=>s+(+e.amount||0),0);
+  const byCat={}; list.forEach(e=>{ const c=(FIN_CATS36.indexOf(e.cat)>=0?e.cat:"其他"); byCat[c]=(byCat[c]||0)+(+e.amount||0); });
+  const rows=FIN_CATS36.filter(c=>byCat[c]>0).map(c=>({cat:c,amt:Math.round(byCat[c]*100)/100})).sort((a,b)=>b.amt-a.amt);
+  const inpS='style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"';
+  let h='<div class="fin36">';
+  h+='<p class="backbtn"><button type="button" class="btn-pill" onclick="go(\'house\')">'+icon("back",22)+esc(t("回到家"))+'</button> <button type="button" class="btn-pill" onclick="go(\'welcome\')">'+esc(t("进入健康树"))+"</button></p>";
+  h+='<div class="househead36"><h2>'+esc(t("家庭财务"))+'</h2><p>'+esc(t("记下家里的每一笔开销，按月看清楚"))+"</p></div>";
+  h+='<p class="small" style="text-align:center">'+esc(t("这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。"))+"</p>";
+  h+='<section class="card"><h2>'+esc(t("按分类看"))+'</h2>'
+    +'<div class="finmnav310"><button type="button" class="btn-pill" onclick="finShift310(-1)" aria-label="‹">‹</button><label>'+esc(t("月份"))+' <input type="month" id="fin-month" value="'+esc(FIN_MONTH36)+'" onchange="finMonth36(this.value)"></label><button type="button" class="btn-pill" onclick="finShift310(1)" aria-label="›">›</button></div>'
+    +'<p style="font-size:22px">'+esc(t("本月总花费"))+'：<b>'+esc(finFmt36(total))+"</b></p>";
+  if(rows.length){
+    h+='<div class="finpiewrap310">'+finPie310(rows,total)+'<div class="finleg310">'
+      +rows.map(rw=>'<div class="finlegrow310" onclick="finOpen36('+jsq(rw.cat)+')"><span class="findot310" style="background:'+FIN_COLORS310[rw.cat]+'"></span><span class="grow">'+esc(t(rw.cat))+'</span><b>'+finShare310(rw.amt,total)+"%</b></div>").join("")
+      +"</div></div>";
+    h+='<table class="fintab310"><tr><th>'+esc(t("分类"))+'</th><th class="num">'+esc(t("金额（元）"))+'</th><th class="num">'+esc(t("占比"))+"</th></tr>"
+      +rows.map(rw=>'<tr class="finsum310" onclick="finOpen36('+jsq(rw.cat)+')"><td><span class="findot310" style="background:'+FIN_COLORS310[rw.cat]+'"></span>'+esc(t(rw.cat))+'</td><td class="num">'+esc(finFmt36(rw.amt))+'</td><td class="num">'+finShare310(rw.amt,total)+"%</td></tr>").join("")
+      +"</table>";
+  } else { h+='<p class="small">'+esc(t("这个月还没有记录。"))+"</p>"; }
+  h+="</section>";
+  const dl=list.filter(e=>((FIN_CATS36.indexOf(e.cat)>=0?e.cat:"其他")===FIN_OPEN36));
+  if(FIN_OPEN36&&dl.length){
+    h+='<section class="card"><h2>'+esc(t(FIN_OPEN36))+" · "+esc(FIN_MONTH36)+"</h2>";
+    dl.forEach(e=>{
+      h+='<div class="finrow36"><span class="small">'+esc(e.date||"")+'</span><span class="grow">'+esc(e.item||"")+'</span><span class="finacct310">'+esc(t(e.acct==="2"?"账户2":"账户1"))+"</span><b>"+esc(finFmt36(e.amount))+'</b><button type="button" class="ghost findel36" onclick="finDel36('+jsq(e.id)+')">'+esc(t("删除"))+"</button></div>";
+    });
+    h+="</section>";
+  }
+  h+='<section class="card"><h2>'+esc(t("记一笔"))+"</h2>"
+    +(FIN_MSG36?'<p class="notice">'+esc(FIN_MSG36)+"</p>":"")
+    +'<p><label>'+esc(t("买了什么"))+'<br><input type="text" id="fin-item" '+inpS+'></label></p>'
+    +'<p><label>'+esc(t("金额（元）"))+'<br><input type="number" id="fin-amt" min="0" step="0.01" inputmode="decimal" '+inpS+'></label></p>'
+    +'<p><label>'+esc(t("分类"))+'<br><select id="fin-cat" '+inpS+">"
+    +FIN_CATS36.map(c=>'<option value="'+esc(c)+'">'+esc(t(c))+"</option>").join("")+"</select></label></p>"
+    +'<p>'+esc(t("支付账户"))+'<br><span style="display:inline-flex;gap:10px;margin-top:4px"><button type="button" class="finpill310'+(FIN_ACCT36==="2"?"":" on")+'" data-acct="1" onclick="finAcct36(\'1\')">'+esc(t("账户1"))+'</button><button type="button" class="finpill310'+(FIN_ACCT36==="2"?" on":"")+'" data-acct="2" onclick="finAcct36(\'2\')">'+esc(t("账户2"))+"</button></span></p>"
+    +'<p><label>'+esc(t("日期"))+'<br><input type="date" id="fin-date" value="'+esc(finToday36())+'" '+inpS+'></label></p>'
+    +'<p><button type="button" class="bigbtn" onclick="finAdd36()">'+esc(t("添加"))+"</button></p>"
+    +'<p class="small">'+esc(t("分类照家里账本的样子。"))+"</p></section>";
+  h+="</div>";
+  return h;
+};
+render();
+</script>
+
 </body>
 </html>
