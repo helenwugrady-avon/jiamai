@@ -5772,5 +5772,142 @@ financeHtml36=function(){
 render();
 </script>
 
+<script>
+// ================= v3.11_MUSE：怎么问医生 · 第三步——把这次看病记回健康树（闭环） =================
+// Helen 的闭环：看病单上「医生说的话」不能只躺在单子里。存好医生的话、填了下次复查日期，
+// 点「记入健康树」：医生的话作为一条记录进本人的健康树（source「看病单」；系统用单子上选的
+// 系统，没选系统就是未分系统——和站内录入未分系统时的存法一样，system 留空；checked 直接为真，
+// 因为是家里人亲手确认记入的，不是待核对的录入批次）；有复查日期的，顺手在 S.reminders 里
+// 建一条「复查」提醒——和站内原有的提醒同一个地方、同一个样子（addReminder 也是这么加的）。
+// 记过的单子标 recorded + recordedAt，按钮变「已记入健康树 ✓」且禁用，不会重复记。
+// 老单子（v3.8–v3.10，只有 questions[]/notes 的）一样能记：followup/recorded 没有就是未记。
+try{ const ADD311={
+"en":{"下次复查日期":"Next check-up date","记入健康树":"Save into the health tree","已记入健康树":"Saved into the health tree","存好医生说的话、填了复查日期，就能记入健康树。":"Save the doctor's words and set a check-up date, and you can record them into the health tree."},
+"es":{"下次复查日期":"Fecha de la próxima revisión","记入健康树":"Guardarlo en el árbol de salud","已记入健康树":"Guardado en el árbol de salud","存好医生说的话、填了复查日期，就能记入健康树。":"Guarde lo que dijo el médico y ponga una fecha de revisión, y podrá registrarlo en el árbol de salud."},
+"hi":{"下次复查日期":"अगली जाँच की तारीख़","记入健康树":"स्वास्थ्य वृक्ष में दर्ज करें","已记入健康树":"स्वास्थ्य वृक्ष में दर्ज हो गया","存好医生说的话、填了复查日期，就能记入健康树。":"डॉक्टर की बातें सहेजें और जाँच की तारीख़ डालें, फिर आप इन्हें स्वास्थ्य वृक्ष में दर्ज कर सकते हैं।"}};
+Object.keys(ADD311).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD311[l]); }); }catch(e){}
+// 复查日期归「保存医生说的话」一起存：先把日期收进单子，再走原来的保存（它会 adSave38 落盘）
+const _adSaveNotes38v311=adSaveNotes38;
+adSaveNotes38=function(){
+  const p=AD38.preps.find(x=>x.id===AD38.openId);
+  const fd=$("#ad-follow");
+  if(p&&fd) p.followup=fd.value||"";
+  _adSaveNotes38v311();
+};
+// 看病单最后一张卡（医生说的话）里补一段：复查日期 + 记入健康树（靠 wrap adSheet38 拼进卡内）
+function adLoopHtml311(p){
+  const INP='style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"';
+  let h='<p><label>'+esc(t("下次复查日期"))+'<br><input type="date" id="ad-follow" value="'+esc(p.followup||"")+'" onchange="adSaveNotes38()" '+INP+'></label></p>';
+  if(p.recorded){
+    h+='<p><button type="button" class="bigbtn" disabled style="opacity:.55">'+esc(t("已记入健康树"))+" ✓</button></p>";
+  } else if(String(p.notes||"").trim()||p.followup){
+    h+='<p><button type="button" class="bigbtn" onclick="adRecord311()">'+esc(t("记入健康树"))+"</button></p>";
+  } else {
+    h+='<p class="small">'+esc(t("存好医生说的话、填了复查日期，就能记入健康树。"))+"</p>";
+  }
+  return h;
+}
+const _adSheet38v311=adSheet38;
+adSheet38=function(p){
+  const h=_adSheet38v311(p);
+  const cut=h.lastIndexOf("</div>");
+  return h.slice(0,cut)+adLoopHtml311(p)+h.slice(cut);
+};
+// 记入健康树：医生的话 → 本人的一条记录；复查日期 → 一条「复查」提醒；单子标 recorded 防重复
+function adRecord311(){
+  const p=AD38.preps.find(x=>x.id===AD38.openId); if(!p||p.recorded) return;
+  const ta=$("#ad-notes"); if(ta) p.notes=ta.value;
+  const fd=$("#ad-follow"); if(fd) p.followup=fd.value||"";
+  const words=String(p.notes||"").trim();
+  if(!words&&!p.followup) return;
+  if(words){
+    const ps=adSysNorm39(String(p.problem||""));
+    S.records.push({member:p.memberId,dim:"体检生化",system:SYSTEMS.indexOf(ps)>=0?ps:"",name:p.problem?("看病记录："+p.problem):"看病记录",value:words,unit:"",ref:"",flag:"",date:p.date||adToday38(),source:"看病单",by:(member(S.meId)||{}).label||"家人",checked:true});
+  }
+  if(p.followup) S.reminders.push({id:"r"+Date.now(),member:p.memberId,kind:"复查",date:p.followup,note:"复查 — "+(p.memberName||"")});
+  p.recorded=true; p.recordedAt=adToday38();
+  adSave38(); save(); render();
+}
+</script>
+
+<script>
+// ================= v3.12_MUSE：每日体征（照护者的日常录入，放在用药页） =================
+// 为什么放用药页：照护者每天就在这一页给药、打勾——量体征和打勾是同一趟活，记完就进健康树。
+// 血压（两个数）/ 脉搏 / 血糖 / 体温 / 体重：填了哪项存哪项，每项一条记录（source「每日体征」，
+// checked 直接为真：照护者当场量、当场记）。系统照站内分法：血压、脉搏 → 心血管系统；
+// 血糖 → 内分泌与代谢；体重 → 骨骼肌肉系统；体温照站内字典 IND_BY_SYS（体温 → 呼吸系统）。
+// entered-by 照站内现行做法：by 写录入人称呼，entered_by_person_id 由 save() 按 S.meId 自动补。
+// 输入框里的字先收进 VT312.vals（oninput 就收），免得打勾刷新把没记下的数冲掉。
+try{ const ADD312={
+"en":{"每日体征":"Daily vitals","血压":"Blood pressure","脉搏":"Pulse","血糖":"Blood sugar","记下":"Save it","最近记的":"Recently recorded","量好了填进来，点记下，就存进他的健康树。":"Take the measurements, fill in the numbers, and tap Save — they go into their health tree.","先填一个数字，再点记下。":"Fill in at least one number first, then tap Save.","数字填得不对，请检查一下再记。":"One of the numbers doesn't look right — please check it and record again.","记好了。":"Saved."},
+"es":{"每日体征":"Signos vitales del día","血压":"Presión arterial","脉搏":"Pulso","血糖":"Azúcar en sangre","记下":"Guardar","最近记的":"Registrado hace poco","量好了填进来，点记下，就存进他的健康树。":"Tome las medidas, escriba los números y toque Guardar: quedan en su árbol de salud.","先填一个数字，再点记下。":"Escriba primero al menos un número y luego toque Guardar.","数字填得不对，请检查一下再记。":"Algún número no parece correcto: revíselo y vuelva a guardarlo.","记好了。":"Guardado."},
+"hi":{"每日体征":"रोज़ के शारीरिक माप","血压":"रक्तचाप","脉搏":"नाड़ी","血糖":"रक्त शर्करा","记下":"दर्ज करें","最近记的":"हाल में दर्ज","量好了填进来，点记下，就存进他的健康树。":"माप लें, संख्याएँ भरें और दर्ज करें दबाएँ — ये उनके स्वास्थ्य वृक्ष में चले जाते हैं।","先填一个数字，再点记下。":"पहले कम से कम एक संख्या भरें, फिर दर्ज करें दबाएँ।","数字填得不对，请检查一下再记。":"कोई संख्या ठीक नहीं लग रही — कृपया जाँचकर फिर से दर्ज करें।","记好了。":"दर्ज हो गया।"}};
+Object.keys(ADD312).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD312[l]); }); }catch(e){}
+const VT312={ mid:null, msg:"", ok:false, vals:{sys:"",dia:"",pulse:"",glu:"",temp:"",wt:""} };
+function vtMember312(){
+  const js=S.members.filter(m=>m.joined); if(!js.length) return null;
+  if(VT312.mid&&js.some(m=>m.id===VT312.mid)) return member(VT312.mid);
+  const me=member(S.meId);
+  VT312.mid=(me&&me.joined)?S.meId:js[0].id;
+  return member(VT312.mid);
+}
+function vtPick312(id){ VT312.mid=id; VT312.msg=""; VT312.ok=false; render(); }
+function vtSet312(k,v){ VT312.vals[k]=v; }
+function vtNumOk312(s){ return /^\d+(\.\d+)?$/.test(String(s||"").trim()); }
+function vtSave312(){
+  const m=vtMember312(); if(!m) return;
+  const v=VT312.vals, keys=["sys","dia","pulse","glu","temp","wt"];
+  const has=k=>String(v[k]||"").trim()!=="";
+  VT312.ok=false;
+  if(!keys.some(has)){ VT312.msg=t("先填一个数字，再点记下。"); render(); return; }
+  if((has("sys")!==has("dia"))||keys.some(k=>has(k)&&!vtNumOk312(v[k]))){ VT312.msg=t("数字填得不对，请检查一下再记。"); render(); return; }
+  const now=new Date(), p2=n=>String(n).padStart(2,"0");
+  const date=now.getFullYear()+"-"+p2(now.getMonth()+1)+"-"+p2(now.getDate());
+  const time=p2(now.getHours())+":"+p2(now.getMinutes());
+  const by=(member(S.meId)||{}).label||"家人";
+  const mk=(name,value,unit,system)=>{ S.records.push({member:m.id,dim:"体检生化",system:system,name:name,value:value,unit:unit,ref:"",flag:"",date:date,time:time,source:"每日体征",by:by,checked:true}); };
+  if(has("sys")) mk("血压",String(v.sys).trim()+"/"+String(v.dia).trim(),"mmHg","心血管系统");
+  if(has("pulse")) mk("脉搏",String(v.pulse).trim(),"次/分","心血管系统");
+  if(has("glu")) mk("血糖",String(v.glu).trim(),"mmol/L","内分泌与代谢");
+  if(has("temp")) mk("体温",String(v.temp).trim(),"℃","呼吸系统");
+  if(has("wt")) mk("体重",String(v.wt).trim(),"kg","骨骼肌肉系统");
+  VT312.vals={sys:"",dia:"",pulse:"",glu:"",temp:"",wt:""};
+  VT312.msg=t("记好了。"); VT312.ok=true;
+  save(); render();
+}
+function vtRecent312(mid){
+  return S.records.map((r,i)=>({r:r,i:i})).filter(x=>x.r.member===mid&&x.r.source==="每日体征")
+    .sort((a,b)=>String(b.r.date||"").localeCompare(String(a.r.date||""))||((b.r.addedAt||0)-(a.r.addedAt||0))||(b.i-a.i))
+    .slice(0,5).map(x=>x.r);
+}
+function vtHtml312(){
+  const m=vtMember312(); if(!m) return "";
+  const INP='style="flex:1;min-width:0;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"';
+  const v=VT312.vals;
+  const inp=(k,ph)=>'<input type="text" inputmode="decimal" id="vt-'+k+'" placeholder="'+esc(t(ph))+'" value="'+esc(v[k]||"")+'" oninput="vtSet312(\''+k+'\',this.value)" '+INP+">";
+  const row=(label,inner,unit)=>'<p style="display:flex;align-items:center;gap:8px;margin:10px 0"><span style="flex:0 0 58px"><b>'+esc(t(label))+"</b></span>"+inner+(unit?'<span class="small" style="flex:none">'+esc(unit)+"</span>":"")+"</p>";
+  let h='<div class="card"><h2>'+icon("heart",26)+" "+esc(t("每日体征"))+'</h2>'
+    +"<p>"+esc(t("量好了填进来，点记下，就存进他的健康树。"))+"</p>"
+    +'<div class="langgroup" role="group">'
+    +S.members.filter(x=>x.joined).map(x=>'<button type="button" class="langchip'+(x.id===m.id?" on":"")+'" onclick="vtPick312('+jsq(x.id)+')">'+esc(x.label)+"</button>").join("")
+    +"</div>"
+    +row("血压",inp("sys","收缩压")+'<span style="flex:none">/</span>'+inp("dia","舒张压"),"mmHg")
+    +row("脉搏",inp("pulse",""),"次/分")
+    +row("血糖",inp("glu",""),"mmol/L")
+    +row("体温",inp("temp",""),"℃")
+    +row("体重",inp("wt",""),"kg")
+    +(VT312.msg?'<p class="'+(VT312.ok?"":"notice")+'">'+esc(VT312.msg)+"</p>":"")
+    +'<p><button type="button" class="bigbtn" onclick="vtSave312()">'+esc(t("记下"))+"</button></p>"
+    +"<h3>"+esc(t("最近记的"))+"</h3>";
+  const rec=vtRecent312(m.id);
+  if(rec.length) h+=rec.map(r=>'<p style="margin:6px 0"><span class="small">'+esc(r.date||"")+(r.time?" "+esc(r.time):"")+"</span> · "+esc(t(r.name))+" <b>"+esc(r.value)+esc(r.unit)+"</b></p>").join("");
+  else h+='<p class="small">'+esc(t("没有记录。"))+"</p>";
+  h+="</div>";
+  return h;
+}
+const _medsHtml312=medsHtml;
+medsHtml=function(){ return _medsHtml312()+vtHtml312(); };
+</script>
+
 </body>
 </html>
