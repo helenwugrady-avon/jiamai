@@ -5216,16 +5216,46 @@ render();
 // 这一页就是帮全家在去医院之前把问题想好：选人 → 这次看什么 → 最近的变化（自动从健康树里挑最近 5 条）
 // → 现在吃的药（自动从用药名单里拿，只列正在服用的）→ 想问的问题（常用问题先勾好，也可以自己加）
 // → 生成一张「看病单」，见到医生照着说；看完回来，还能把医生说的话记在单子上。
+// v3.8.2：光有「问题清单」不够——诊室里家里人多半站着听、说不上话，所以改教现成的话：
+// 「我要说的话」分好组（问病情/问检查/问药/问平时/问危险信号/问复查/没听懂时/结尾确认），一句一句能照着说、
+// 能点「听一听」先听一遍；开场白按本人情况自动拼好。看病单第一部分就是这些话，字最大。
 // 这里没有医生、不能网上看病：小青只帮着准备问题，看病、开药还是听医生的。
 // 看病单只存在本机（jiamai-askdoc-v1），不进主数据 S，和家脉钱一个道理。
 try{ const ADD39={
-"en":{"一个幸福和睦的家，三扇门":"One happy, harmonious family — three doors","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"Here, together, build your family health tree, your family story tree, and look after the family's money — all in this one home.","怎么问医生":"How to Ask the Doctor","看病只有几分钟。先把要问的想好，见到医生就不慌。":"A visit to the doctor lasts only a few minutes. Think through what you want to ask first, and you won't feel rushed when you see the doctor.","小青帮您准备问题；看病、开药，还是听医生的。":"Xiaoqing helps you get your questions ready; for diagnosis and prescriptions, always follow your doctor.","这次看什么":"What this visit is for","这次主要看什么？例如：复查心脏、最近睡不好":"What is this visit mainly for? For example: a heart check-up, or not sleeping well lately","最近的变化":"Recent changes","还有什么想告诉医生的":"Anything else you want to tell the doctor","现在吃的药":"Medicines being taken now","还没有登记药物":"No medicines recorded yet","想问的问题":"Questions to ask","这是什么原因引起的？":"What is causing this?","需要做什么检查吗？":"Do any tests need to be done?","现在吃的药要不要调整？":"Do the current medicines need any change?","平时吃饭、活动要注意什么？":"What should we watch for with meals and activity day to day?","出现什么情况，要马上来医院？":"What signs mean we should come to the hospital right away?","下次什么时候复查？":"When should the next check-up be?","自己还想问的":"A question of your own","生成看病单":"Make the visit sheet","先写一写这次主要看什么":"First write what this visit is mainly for","看病单":"Visit sheet","先告诉医生":"Tell the doctor first","要问的问题":"Questions to ask","医生说的话":"What the doctor said","保存医生说的话":"Save what the doctor said","已保存":"Saved","以前准备的看病单":"Visit sheets made before","还没有准备过看病单。":"No visit sheets yet.","删除这张看病单？":"Delete this visit sheet?","本地老年科":"Local geriatrics department","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"Later, this is where we can help an older person reach a nearby geriatrics department and book a visit. For now, this spot is simply saved.","以后开通":"Coming later"},
-"es":{"一个幸福和睦的家，三扇门":"Una familia feliz y en armonía: tres puertas","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"Aquí, juntos, hagan crecer el árbol de salud de su familia y el árbol de historias de su familia, y cuiden el dinero de la familia: todo en este mismo hogar.","怎么问医生":"Cómo preguntar al médico","看病只有几分钟。先把要问的想好，见到医生就不慌。":"La visita al médico dura solo unos minutos. Piense antes lo que quiere preguntar, y al ver al médico no sentirá prisa.","小青帮您准备问题；看病、开药，还是听医生的。":"Xiaoqing le ayuda a preparar sus preguntas; para el diagnóstico y las recetas, siga siempre a su médico.","这次看什么":"Para qué es esta visita","这次主要看什么？例如：复查心脏、最近睡不好":"¿Para qué es principalmente esta visita? Por ejemplo: revisar el corazón, o que últimamente no duerme bien","最近的变化":"Cambios recientes","还有什么想告诉医生的":"Algo más que quiera contarle al médico","现在吃的药":"Medicamentos que toma ahora","还没有登记药物":"Aún no hay medicamentos registrados","想问的问题":"Preguntas para hacer","这是什么原因引起的？":"¿Qué está causando esto?","需要做什么检查吗？":"¿Hay que hacer alguna prueba?","现在吃的药要不要调整？":"¿Hay que cambiar los medicamentos actuales?","平时吃饭、活动要注意什么？":"¿Qué hay que cuidar en la comida y la actividad de cada día?","出现什么情况，要马上来医院？":"¿Qué señales significan que hay que ir al hospital enseguida?","下次什么时候复查？":"¿Cuándo debería ser la próxima revisión?","自己还想问的":"Una pregunta suya","生成看病单":"Crear la hoja de visita","先写一写这次主要看什么":"Primero escriba para qué es principalmente esta visita","看病单":"Hoja de visita","先告诉医生":"Cuéntele primero al médico","要问的问题":"Preguntas para hacer","医生说的话":"Lo que dijo el médico","保存医生说的话":"Guardar lo que dijo el médico","已保存":"Guardado","以前准备的看病单":"Hojas de visita anteriores","还没有准备过看病单。":"Aún no hay hojas de visita.","删除这张看病单？":"¿Borrar esta hoja de visita?","本地老年科":"Departamento de geriatría local","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"Más adelante, aquí podremos ayudar a una persona mayor a llegar a un departamento de geriatría cercano y reservar una visita. Por ahora, este espacio queda simplemente reservado.","以后开通":"Disponible más adelante"},
-"hi":{"一个幸福和睦的家，三扇门":"एक खुश, मेल-जोल वाला परिवार — तीन दरवाज़े","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"यहाँ, मिलकर अपने परिवार का स्वास्थ्य वृक्ष और परिवार की कहानियों का वृक्ष बनाएँ, और परिवार के पैसों की देखभाल करें — सब कुछ इसी एक घर में।","怎么问医生":"डॉक्टर से कैसे पूछें","看病只有几分钟。先把要问的想好，见到医生就不慌。":"डॉक्टर के पास समय सिर्फ़ कुछ मिनट का होता है। पहले से सोच लें कि क्या पूछना है, तो डॉक्टर के सामने घबराहट नहीं होगी।","小青帮您准备问题；看病、开药，还是听医生的。":"श्याओछिंग आपके सवाल तैयार करने में मदद करती है; जाँच और दवा के लिए हमेशा अपने डॉक्टर की बात मानें।","这次看什么":"इस बार क्या दिखाना है","这次主要看什么？例如：复查心脏、最近睡不好":"इस बार मुख्य रूप से क्या दिखाना है? उदाहरण: दिल की जाँच, या आजकल नींद ठीक नहीं आती","最近的变化":"हाल के बदलाव","还有什么想告诉医生的":"कुछ और जो डॉक्टर को बताना हो","现在吃的药":"अभी चल रही दवाएँ","还没有登记药物":"अभी कोई दवा दर्ज नहीं है","想问的问题":"पूछने वाले सवाल","这是什么原因引起的？":"यह किस कारण से हो रहा है?","需要做什么检查吗？":"क्या कोई जाँच करानी होगी?","现在吃的药要不要调整？":"क्या अभी की दवाओं में कोई बदलाव चाहिए?","平时吃饭、活动要注意什么？":"रोज़ के खाने और गतिविधि में क्या ध्यान रखना है?","出现什么情况，要马上来医院？":"कौन से लक्षण दिखें तो तुरंत अस्पताल आना चाहिए?","下次什么时候复查？":"अगली जाँच कब होनी चाहिए?","自己还想问的":"आपका अपना सवाल","生成看病单":"विज़िट शीट बनाएँ","先写一写这次主要看什么":"पहले लिखें कि इस बार मुख्य रूप से क्या दिखाना है","看病单":"विज़िट शीट","先告诉医生":"डॉक्टर को पहले यह बताएँ","要问的问题":"पूछने वाले सवाल","医生说的话":"डॉक्टर ने क्या कहा","保存医生说的话":"डॉक्टर की बात सहेजें","已保存":"सहेजा गया","以前准备的看病单":"पहले बनाई गई विज़िट शीट","还没有准备过看病单。":"अभी कोई विज़िट शीट नहीं बनी है।","删除这张看病单？":"यह विज़िट शीट मिटाएँ?","本地老年科":"स्थानीय जराचिकित्सा विभाग","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"आगे चलकर, यहाँ हम किसी बुज़ुर्ग को पास के जराचिकित्सा विभाग तक पहुँचने और मुलाक़ात तय करने में मदद कर सकेंगे। फ़िलहाल, यह जगह बस ऐसे ही रखी गई है।","以后开通":"बाद में आएगा"}};
+"en":{"一个幸福和睦的家，三扇门":"One happy, harmonious family — three doors","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"Here, together, build your family health tree, your family story tree, and look after the family's money — all in this one home.","怎么问医生":"How to Ask the Doctor","看病只有几分钟。先把要问的想好，见到医生就不慌。":"A visit to the doctor lasts only a few minutes. Think through what you want to ask first, and you won't feel rushed when you see the doctor.","小青帮您准备问题；看病、开药，还是听医生的。":"Xiaoqing helps you get your questions ready; for diagnosis and prescriptions, always follow your doctor.","这次看什么":"What this visit is for","这次主要看什么？例如：复查心脏、最近睡不好":"What is this visit mainly for? For example: a heart check-up, or not sleeping well lately","最近的变化":"Recent changes","还有什么想告诉医生的":"Anything else you want to tell the doctor","现在吃的药":"Medicines being taken now","还没有登记药物":"No medicines recorded yet","想问的问题":"Questions to ask","这是什么原因引起的？":"What is causing this?","需要做什么检查吗？":"Do any tests need to be done?","现在吃的药要不要调整？":"Do the current medicines need any change?","平时吃饭、活动要注意什么？":"What should we watch for with meals and activity day to day?","出现什么情况，要马上来医院？":"What signs mean we should come to the hospital right away?","下次什么时候复查？":"When should the next check-up be?","自己还想问的":"A question of your own","生成看病单":"Make the visit sheet","先写一写这次主要看什么":"First write what this visit is mainly for","看病单":"Visit sheet","先告诉医生":"Tell the doctor first","要问的问题":"Questions to ask","医生说的话":"What the doctor said","保存医生说的话":"Save what the doctor said","已保存":"Saved","以前准备的看病单":"Visit sheets made before","还没有准备过看病单。":"No visit sheets yet.","删除这张看病单？":"Delete this visit sheet?","本地老年科":"Local geriatrics department","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"Later, this is where we can help an older person reach a nearby geriatrics department and book a visit. For now, this spot is simply saved.","以后开通":"Coming later","我要说的话":"What I want to say","开场":"Opening","问病情":"About the illness","问检查":"About tests","问药":"About medicine","问平时":"About daily life","问危险信号":"Warning signs","问复查":"About the next visit","没听懂时":"If I don't understand","结尾确认":"Checking at the end","这个毛病是什么原因引起的？":"What is causing this problem?","是老毛病加重了，还是新问题？":"Is the old problem getting worse, or is this something new?","需要做什么检查吗？今天能做吗？":"Do any tests need to be done? Can they be done today?","检查结果出来，我们怎么看、找谁看？":"When the test results come back, how do we see them, and who should we ask about them?","现在吃的药，要不要改一改？":"Do the medicines he is taking now need any change?","新开的药，一天吃几次、吃多久？":"For the new medicine, how many times a day should he take it, and for how long?","这个药和他现在的药，能一起吃吗？":"Can this medicine be taken together with the ones he is already taking?","在家要量血压、血糖吗？多久量一次？":"Should we measure his blood pressure and blood sugar at home? How often?","下次什么时候来复查？挂哪个科？":"When should we come back for a check-up? Which department should we book?","医生，我没听懂，能再说一遍慢一点吗？":"Doctor, I didn't quite follow. Could you say it once more, a little slower?","能帮我写下来吗？":"Could you write that down for me?","我再跟您对一下：……我这样理解对吗？":"Let me say it back to check I understood: … Is that right?","医生您好，我陪{name}来看病。这次主要是{problem}。":"Hello, doctor. I've brought {name} to see you. The main reason for today's visit is {problem}.","最近{change}。":"Recently, {change}.","他现在吃着{n}种药，都在这张单子上。":"He is taking {n} kinds of medicine — they are all on this sheet."},
+"es":{"一个幸福和睦的家，三扇门":"Una familia feliz y en armonía: tres puertas","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"Aquí, juntos, hagan crecer el árbol de salud de su familia y el árbol de historias de su familia, y cuiden el dinero de la familia: todo en este mismo hogar.","怎么问医生":"Cómo preguntar al médico","看病只有几分钟。先把要问的想好，见到医生就不慌。":"La visita al médico dura solo unos minutos. Piense antes lo que quiere preguntar, y al ver al médico no sentirá prisa.","小青帮您准备问题；看病、开药，还是听医生的。":"Xiaoqing le ayuda a preparar sus preguntas; para el diagnóstico y las recetas, siga siempre a su médico.","这次看什么":"Para qué es esta visita","这次主要看什么？例如：复查心脏、最近睡不好":"¿Para qué es principalmente esta visita? Por ejemplo: revisar el corazón, o que últimamente no duerme bien","最近的变化":"Cambios recientes","还有什么想告诉医生的":"Algo más que quiera contarle al médico","现在吃的药":"Medicamentos que toma ahora","还没有登记药物":"Aún no hay medicamentos registrados","想问的问题":"Preguntas para hacer","这是什么原因引起的？":"¿Qué está causando esto?","需要做什么检查吗？":"¿Hay que hacer alguna prueba?","现在吃的药要不要调整？":"¿Hay que cambiar los medicamentos actuales?","平时吃饭、活动要注意什么？":"¿Qué hay que cuidar en la comida y la actividad de cada día?","出现什么情况，要马上来医院？":"¿Qué señales significan que hay que ir al hospital enseguida?","下次什么时候复查？":"¿Cuándo debería ser la próxima revisión?","自己还想问的":"Una pregunta suya","生成看病单":"Crear la hoja de visita","先写一写这次主要看什么":"Primero escriba para qué es principalmente esta visita","看病单":"Hoja de visita","先告诉医生":"Cuéntele primero al médico","要问的问题":"Preguntas para hacer","医生说的话":"Lo que dijo el médico","保存医生说的话":"Guardar lo que dijo el médico","已保存":"Guardado","以前准备的看病单":"Hojas de visita anteriores","还没有准备过看病单。":"Aún no hay hojas de visita.","删除这张看病单？":"¿Borrar esta hoja de visita?","本地老年科":"Departamento de geriatría local","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"Más adelante, aquí podremos ayudar a una persona mayor a llegar a un departamento de geriatría cercano y reservar una visita. Por ahora, este espacio queda simplemente reservado.","以后开通":"Disponible más adelante","我要说的话":"Lo que quiero decir","开场":"Para empezar","问病情":"Sobre la enfermedad","问检查":"Sobre las pruebas","问药":"Sobre los medicamentos","问平时":"Sobre la vida diaria","问危险信号":"Señales de peligro","问复查":"Sobre la próxima revisión","没听懂时":"Si no entiendo","结尾确认":"Confirmar al final","这个毛病是什么原因引起的？":"¿Qué está causando este problema?","是老毛病加重了，还是新问题？":"¿Es el problema de siempre que ha empeorado, o es algo nuevo?","需要做什么检查吗？今天能做吗？":"¿Hay que hacer alguna prueba? ¿Se puede hacer hoy?","检查结果出来，我们怎么看、找谁看？":"Cuando salgan los resultados, ¿cómo los vemos y a quién se los mostramos?","现在吃的药，要不要改一改？":"¿Hay que cambiar algo de los medicamentos que toma ahora?","新开的药，一天吃几次、吃多久？":"El medicamento nuevo, ¿cuántas veces al día hay que tomarlo y durante cuánto tiempo?","这个药和他现在的药，能一起吃吗？":"¿Este medicamento se puede tomar junto con los que ya toma?","在家要量血压、血糖吗？多久量一次？":"¿Hay que medir en casa la presión y el azúcar? ¿Cada cuánto tiempo?","下次什么时候来复查？挂哪个科？":"¿Cuándo hay que volver a la revisión? ¿En qué departamento pedimos la cita?","医生，我没听懂，能再说一遍慢一点吗？":"Doctor, no lo entendí bien. ¿Podría repetirlo una vez más, un poco más despacio?","能帮我写下来吗？":"¿Podría escribírmelo, por favor?","我再跟您对一下：……我这样理解对吗？":"Déjeme repetirlo para comprobar que lo entendí: … ¿Es así?","医生您好，我陪{name}来看病。这次主要是{problem}。":"Buenos días, doctor. Acompaño a {name} a la consulta. El motivo principal de hoy es {problem}.","最近{change}。":"Últimamente, {change}.","他现在吃着{n}种药，都在这张单子上。":"Ahora toma {n} tipos de medicamentos; están todos en esta hoja."},
+"hi":{"一个幸福和睦的家，三扇门":"एक खुश, मेल-जोल वाला परिवार — तीन दरवाज़े","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"यहाँ, मिलकर अपने परिवार का स्वास्थ्य वृक्ष और परिवार की कहानियों का वृक्ष बनाएँ, और परिवार के पैसों की देखभाल करें — सब कुछ इसी एक घर में।","怎么问医生":"डॉक्टर से कैसे पूछें","看病只有几分钟。先把要问的想好，见到医生就不慌。":"डॉक्टर के पास समय सिर्फ़ कुछ मिनट का होता है। पहले से सोच लें कि क्या पूछना है, तो डॉक्टर के सामने घबराहट नहीं होगी।","小青帮您准备问题；看病、开药，还是听医生的。":"श्याओछिंग आपके सवाल तैयार करने में मदद करती है; जाँच और दवा के लिए हमेशा अपने डॉक्टर की बात मानें।","这次看什么":"इस बार क्या दिखाना है","这次主要看什么？例如：复查心脏、最近睡不好":"इस बार मुख्य रूप से क्या दिखाना है? उदाहरण: दिल की जाँच, या आजकल नींद ठीक नहीं आती","最近的变化":"हाल के बदलाव","还有什么想告诉医生的":"कुछ और जो डॉक्टर को बताना हो","现在吃的药":"अभी चल रही दवाएँ","还没有登记药物":"अभी कोई दवा दर्ज नहीं है","想问的问题":"पूछने वाले सवाल","这是什么原因引起的？":"यह किस कारण से हो रहा है?","需要做什么检查吗？":"क्या कोई जाँच करानी होगी?","现在吃的药要不要调整？":"क्या अभी की दवाओं में कोई बदलाव चाहिए?","平时吃饭、活动要注意什么？":"रोज़ के खाने और गतिविधि में क्या ध्यान रखना है?","出现什么情况，要马上来医院？":"कौन से लक्षण दिखें तो तुरंत अस्पताल आना चाहिए?","下次什么时候复查？":"अगली जाँच कब होनी चाहिए?","自己还想问的":"आपका अपना सवाल","生成看病单":"विज़िट शीट बनाएँ","先写一写这次主要看什么":"पहले लिखें कि इस बार मुख्य रूप से क्या दिखाना है","看病单":"विज़िट शीट","先告诉医生":"डॉक्टर को पहले यह बताएँ","要问的问题":"पूछने वाले सवाल","医生说的话":"डॉक्टर ने क्या कहा","保存医生说的话":"डॉक्टर की बात सहेजें","已保存":"सहेजा गया","以前准备的看病单":"पहले बनाई गई विज़िट शीट","还没有准备过看病单。":"अभी कोई विज़िट शीट नहीं बनी है।","删除这张看病单？":"यह विज़िट शीट मिटाएँ?","本地老年科":"स्थानीय जराचिकित्सा विभाग","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"आगे चलकर, यहाँ हम किसी बुज़ुर्ग को पास के जराचिकित्सा विभाग तक पहुँचने और मुलाक़ात तय करने में मदद कर सकेंगे। फ़िलहाल, यह जगह बस ऐसे ही रखी गई है।","以后开通":"बाद में आएगा","我要说的话":"मुझे जो कहना है","开场":"शुरुआत","问病情":"बीमारी के बारे में","问检查":"जाँच के बारे में","问药":"दवा के बारे में","问平时":"रोज़मर्रा के बारे में","问危险信号":"ख़तरे के संकेत","问复查":"अगली जाँच के बारे में","没听懂时":"अगर समझ न आए","结尾确认":"अंत में दोहराकर पुष्टि करें","这个毛病是什么原因引起的？":"यह तकलीफ़ किस कारण से हो रही है?","是老毛病加重了，还是新问题？":"क्या पुरानी बीमारी बढ़ गई है, या यह कोई नई समस्या है?","需要做什么检查吗？今天能做吗？":"क्या कोई जाँच करानी होगी? क्या वह आज हो सकती है?","检查结果出来，我们怎么看、找谁看？":"जाँच की रिपोर्ट आने पर हम उसे कैसे देखेंगे और किसे दिखाएँगे?","现在吃的药，要不要改一改？":"क्या अभी चल रही दवाओं में कुछ बदलाव करना होगा?","新开的药，一天吃几次、吃多久？":"नई दवा दिन में कितनी बार लेनी है और कितने दिनों तक?","这个药和他现在的药，能一起吃吗？":"क्या यह दवा उनकी चल रही दवाओं के साथ ली जा सकती है?","在家要量血压、血糖吗？多久量一次？":"क्या घर पर बीपी और शुगर नापना चाहिए? कितनी बार नापें?","下次什么时候来复查？挂哪个科？":"अगली जाँच के लिए कब आना होगा? किस विभाग में नंबर लगेगा?","医生，我没听懂，能再说一遍慢一点吗？":"डॉक्टर साहब, मुझे ठीक से समझ नहीं आया। क्या आप एक बार फिर, थोड़ा धीरे-धीरे बता सकते हैं?","能帮我写下来吗？":"क्या आप यह लिखकर दे सकते हैं?","我再跟您对一下：……我这样理解对吗？":"मैं दोहराकर सुनाता हूँ: … क्या मैंने ठीक समझा?","医生您好，我陪{name}来看病。这次主要是{problem}。":"नमस्ते डॉक्टर, मैं {name} को दिखाने आया हूँ। आज की मुख्य बात है: {problem}।","最近{change}。":"हाल ही में, {change}।","他现在吃着{n}种药，都在这张单子上。":"वे अभी {n} तरह की दवाएँ ले रहे हैं — सारी इस शीट पर लिखी हैं।"}};
 Object.keys(ADD39).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD39[l]); }); }catch(e){}
 // ---------- 看病单：本机保存（jiamai-askdoc-v1），不进主数据 ----------
 const AD_KEY38="jiamai-askdoc-v1";
-const AD_QS38=["这是什么原因引起的？","需要做什么检查吗？","现在吃的药要不要调整？","平时吃饭、活动要注意什么？","出现什么情况，要马上来医院？","下次什么时候复查？"];
+// ---------- v3.8.2：不再是「问题清单」，是「我要说的话」——一句句能照着说出口、或指给医生看的话 ----------
+// Helen 的话：真到了诊室，家里人多半是站着听两三分钟、然后去排队拿药，几乎说不上话。
+// 所以这里教的是现成的话：分好组，每组第一句先勾好；「没听懂时」整组勾好；最后一句是结尾对一遍。
+// 开场白不用勾：生成看病单时按本人情况自动拼（姓名＋这次看什么＋最近一条变化＋几种药）。
+const AD_GROUPS38=[
+  {g:"问病情",qs:["这个毛病是什么原因引起的？","是老毛病加重了，还是新问题？"]},
+  {g:"问检查",qs:["需要做什么检查吗？今天能做吗？","检查结果出来，我们怎么看、找谁看？"]},
+  {g:"问药",qs:["现在吃的药，要不要改一改？","新开的药，一天吃几次、吃多久？","这个药和他现在的药，能一起吃吗？"]},
+  {g:"问平时",qs:["平时吃饭、活动，要注意什么？","在家要量血压、血糖吗？多久量一次？"]},
+  {g:"问危险信号",qs:["出现什么情况，要马上来医院？"]},
+  {g:"问复查",qs:["下次什么时候来复查？挂哪个科？"]},
+  {g:"没听懂时",qs:["医生，我没听懂，能再说一遍慢一点吗？","能帮我写下来吗？"]},
+  {g:"结尾确认",qs:["我再跟您对一下：……我这样理解对吗？"]}
+];
+function adAllSent38(){ const out=[]; AD_GROUPS38.forEach(gr=>gr.qs.forEach(q=>out.push(q))); return out; }
+function adDefaultSel38(){ const out=[]; AD_GROUPS38.forEach(gr=>{ if(gr.g==="没听懂时"){ gr.qs.forEach(q=>out.push(q)); } else if(gr.qs.length) out.push(gr.qs[0]); }); return out; }
+function adOrder38(list){ const all=adAllSent38(); return list.slice().sort((a,b)=>{ const ia=all.indexOf(a), ib=all.indexOf(b); return (ia<0?999+list.indexOf(a):ia)-(ib<0?999+list.indexOf(b):ib); }); }
+// 开场白：分句都走 t()，换语言就是当地能照着说的话；存单时另存一份中文原稿（opening）和拼句用的料（openingParts）
+function adFill38(tpl,parts){ return String(tpl).replace("{name}",parts.name||"").replace("{problem}",parts.problem||"").replace("{change}",parts.change||"").replace("{n}",String(parts.medCount==null?"":parts.medCount)); }
+function adOpeningFrom38(parts,zh){
+  if(!parts) return "";
+  const f=zh?(s=>s):(s=>t(s));
+  let s=adFill38(f("医生您好，我陪{name}来看病。这次主要是{problem}。"),parts);
+  if(parts.change) s+=adFill38(f("最近{change}。"),parts);
+  if(parts.medCount>0) s+=adFill38(f("他现在吃着{n}种药，都在这张单子上。"),parts);
+  return s;
+}
+function adOpeningParts38(m,problem,changes,medCount){ return { name:(m&&m.label)||"", problem:problem||"", change:(changes&&changes.length)?changes[0]:"", medCount:medCount||0 }; }
 const AD38={ preps:[], memberId:null, openId:null, msg:"", savedNote:false, problem:"", extra:"", ownQs:[], qsSel:null, recSel:null };
 try{ const ax=JSON.parse(localStorage.getItem(AD_KEY38)||"null"); if(ax&&Array.isArray(ax.preps)) AD38.preps=ax.preps; }catch(e){}
 function adSave38(){ try{ localStorage.setItem(AD_KEY38,JSON.stringify({preps:AD38.preps})); }catch(e){} }
@@ -5251,7 +5281,7 @@ function adAddQ38(){
   const inp=$("#ad-ownq"); const v=inp?String(inp.value||"").trim():"";
   if(!v) return;
   if(AD38.ownQs.indexOf(v)<0) AD38.ownQs.push(v);
-  if(!Array.isArray(AD38.qsSel)) AD38.qsSel=AD_QS38.slice(0,3);
+  if(!Array.isArray(AD38.qsSel)) AD38.qsSel=adDefaultSel38();
   if(AD38.qsSel.indexOf(v)<0) AD38.qsSel.push(v);
   render();
 }
@@ -5263,10 +5293,13 @@ function adMake38(){
   AD38.msg="";
   const changes=Array.isArray(AD38.recSel)?AD38.recSel.slice():adRecent38(m.id).map(adRecText38);
   const extra=String(AD38.extra||"").trim(); if(extra) changes.push(extra);
+  const medsNow=adMeds38(m.id);
+  const opParts=adOpeningParts38(m,problem,changes,medsNow.length);
   const prep={ id:"a"+Date.now().toString(36)+Math.floor(Math.random()*999), memberId:m.id, memberName:m.label, date:adToday38(), problem:problem,
     changes:changes,
-    meds:adMeds38(m.id).map(d=>({name:d.name,dose:d.dose||"",when:d.when,time:d.time||""})),
-    questions:(Array.isArray(AD38.qsSel)?AD38.qsSel:AD_QS38.slice(0,3)).slice(), notes:"" };
+    meds:medsNow.map(d=>({name:d.name,dose:d.dose||"",when:d.when,time:d.time||""})),
+    sentences:adOrder38(Array.isArray(AD38.qsSel)?AD38.qsSel:adDefaultSel38()),
+    opening:adOpeningFrom38(opParts,true), openingParts:opParts, notes:"" };
   AD38.preps.unshift(prep); adSave38();
   AD38.openId=prep.id; AD38.savedNote=false;
   render();
@@ -5279,12 +5312,22 @@ function adSaveNotes38(){
   const ta=$("#ad-notes"); if(ta) p.notes=ta.value;
   adSave38(); AD38.savedNote=true; render();
 }
-// ---------- 看病单（一张纸：先告诉医生 / 现在吃的药 / 要问的问题 / 医生说的话） ----------
+// ---------- 看病单（一张纸：我要说的话 / 先告诉医生 / 现在吃的药 / 医生说的话） ----------
+// 「我要说的话」放最前、字最大：开场白在先，勾好的话一句一行，照着念或指给医生看都行。
+// 老单子（v3.8/v3.8.1，只有 questions[]）照样打开：那些问题就列在这一节里。
 function adSheet38(p){
   let h='<p class="backbtn"><button type="button" class="btn-pill" onclick="adBack38()">'+icon("back",22)+esc(t("返回"))+"</button></p>";
   h+='<div class="card"><h2>'+icon("chat",26)+" "+esc(t("看病单"))+'</h2>'
     +'<p style="font-size:24px;margin:6px 0 2px"><b>'+esc(p.memberName||"")+'</b></p>'
     +'<p class="small">'+esc(t("日期"))+" · "+esc(p.date||"")+"</p></div>";
+  const sents=(Array.isArray(p.sentences)&&p.sentences.length)?p.sentences:((Array.isArray(p.questions)&&p.questions.length)?p.questions:[]);
+  const opening=p.openingParts?adOpeningFrom38(p.openingParts,false):(p.opening||"");
+  h+='<div class="card"><h3>'+esc(t("我要说的话"))+'</h3>';
+  if(opening) h+='<p class="small" style="margin:2px 0 0">'+esc(t("开场"))+'</p>'
+    +'<p style="font-size:23px;line-height:1.55;margin:4px 0 8px">'+esc(opening)+"</p>"
+    +(ttsOK()?'<p style="margin:0 0 8px">'+speakBtn("adopen",opening,t("听一听"))+"</p>":"");
+  if(sents.length) h+='<ol style="margin:6px 0 6px 26px;padding:0;font-size:23px;line-height:1.55">'+sents.map(q=>"<li>"+esc(t(q))+"</li>").join("")+"</ol>";
+  h+="</div>";
   h+='<div class="card"><h3>'+esc(t("先告诉医生"))+'</h3>'
     +'<p style="font-size:20px">'+esc(p.problem||"")+"</p>";
   if(p.changes&&p.changes.length) h+='<ul style="margin:6px 0 6px 22px;padding:0;font-size:19px">'+p.changes.map(c=>"<li>"+esc(c)+"</li>").join("")+"</ul>";
@@ -5292,9 +5335,6 @@ function adSheet38(p){
   h+='<div class="card"><h3>'+esc(t("现在吃的药"))+'</h3>';
   if(p.meds&&p.meds.length) h+='<ul style="margin:6px 0 6px 22px;padding:0;font-size:19px">'+p.meds.map(d=>"<li>"+esc(adMedLine38(d.name,d.dose,d.when,d.time))+"</li>").join("")+"</ul>";
   else h+='<p>'+esc(t("还没有登记药物"))+"</p>";
-  h+="</div>";
-  h+='<div class="card"><h3>'+esc(t("要问的问题"))+'</h3>';
-  if(p.questions&&p.questions.length) h+='<ol style="margin:6px 0 6px 24px;padding:0;font-size:19px">'+p.questions.map(q=>"<li>"+esc(t(q))+"</li>").join("")+"</ol>";
   h+="</div>";
   h+='<div class="card"><h3>'+esc(t("医生说的话"))+'</h3>'
     +'<p><textarea id="ad-notes" rows="4" style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)">'+esc(p.notes||"")+"</textarea></p>"
@@ -5340,17 +5380,34 @@ function askdocHtml38(){
   if(meds.length) h+='<ul style="margin:6px 0 6px 22px;padding:0;font-size:19px">'+meds.map(d=>"<li>"+esc(adMedLine38(d.name,d.dose,d.when,d.time))+"</li>").join("")+"</ul>";
   else h+='<p>'+esc(t("还没有登记药物"))+"</p>";
   h+="</div>";
-  // 想问的问题
-  const allQ=AD_QS38.concat(AD38.ownQs.filter(q=>AD_QS38.indexOf(q)<0));
-  h+='<div class="card"><h3>'+esc(t("想问的问题"))+"</h3>";
-  allQ.forEach((q,i)=>{ const on=AD38.qsSel===null?(i<3):AD38.qsSel.indexOf(q)>=0;
-    h+='<div style="padding:5px 0"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" class="ad-q38" value="'+esc(q)+'" style="width:28px;height:28px;flex:none"'+(on?" checked":"")+'><span>'+esc(t(q))+"</span></label></div>"; });
+  // 我要说的话（v3.8.2）：分好组的现成话，每句能勾、能点「听一听」先听一遍
+  const defSel=adDefaultSel38();
+  let qi38=0;
+  const row38=q=>{ const on=AD38.qsSel===null?(defSel.indexOf(q)>=0):AD38.qsSel.indexOf(q)>=0; const k="adq"+(qi38++);
+    return '<div style="padding:5px 0;display:flex;align-items:center;gap:8px"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" class="ad-q38" value="'+esc(q)+'" style="width:28px;height:28px;flex:none"'+(on?" checked":"")+'><span>'+esc(t(q))+"</span></label>"
+      +(ttsOK()?speakBtn(k,t(q),t("听一听"),"ghost"):"")+"</div>"; };
+  h+='<div class="card"><h3>'+esc(t("我要说的话"))+"</h3>";
+  AD_GROUPS38.forEach(gr=>{
+    h+='<p class="small" style="margin:12px 0 2px;font-weight:700">'+esc(t(gr.g))+"</p>";
+    gr.qs.forEach(q=>{ h+=row38(q); });
+  });
+  AD38.ownQs.filter(q=>adAllSent38().indexOf(q)<0).forEach(q=>{ h+=row38(q); });
   h+='<p><label>'+esc(t("自己还想问的"))+'<br><input type="text" id="ad-ownq" '+INP+'></label></p>'
     +'<p><button type="button" class="ghost" onclick="adAddQ38()">'+esc(t("添加"))+"</button></p></div>";
   // 生成
   h+='<div class="card">'
     +(AD38.msg?'<p class="notice">'+esc(AD38.msg)+"</p>":"")
     +'<p><button type="button" class="bigbtn" onclick="adMake38()">'+esc(t("生成看病单"))+"</button></p></div>";
+  // 开场白预览：选了人、写了看什么，就先把开场那句话拼出来给家里人看（生成时用的就是这一句）
+  const pvProblem=String(AD38.problem||"").trim();
+  if(pvProblem){
+    const pvChanges=(Array.isArray(AD38.recSel)?AD38.recSel.slice():rec.map(adRecText38));
+    const pvExtra=String(AD38.extra||"").trim(); if(pvExtra) pvChanges.push(pvExtra);
+    const pvOpen=adOpeningFrom38(adOpeningParts38(m,pvProblem,pvChanges,meds.length),false);
+    h+='<div class="card" style="border:2px solid var(--pine,#3e5c7a)">'
+      +'<p class="small" style="margin:2px 0 0">'+esc(t("开场"))+'</p>'
+      +'<p style="font-size:21px;line-height:1.55;margin:4px 0 2px">'+esc(pvOpen)+"</p></div>";
+  }
   // 以前准备的
   h+='<div class="card"><h3>'+esc(t("以前准备的看病单"))+"</h3>";
   if(AD38.preps.length){
