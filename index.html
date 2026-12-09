@@ -5036,10 +5036,10 @@ body.dark .househead36 p{color:#d8c096}
 .hwall36{background:linear-gradient(180deg,#f2dfba,#e9d0a2);border:3px solid #b0824c;border-top:none;border-radius:0 0 16px 16px;padding:20px 16px 14px;box-shadow:0 10px 24px rgba(122,82,48,.25)}
 body.dark .hwall36{background:linear-gradient(180deg,#7d6240,#6b5232);border-color:#54401f}
 .hdoors36{display:flex;gap:12px}
-.door36{flex:1 1 0;min-width:0;height:212px;border-radius:104px 104px 10px 10px;position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 6px 12px;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),inset 0 -14px 24px rgba(0,0,0,.12)}
+.door36{flex:1 1 0;min-width:0;margin:0;height:212px;border-radius:104px 104px 10px 10px;position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 6px 12px;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),inset 0 -14px 24px rgba(0,0,0,.12)}
 .door36:active{transform:translateY(1px)}
-.door36 .plaque36{font-size:22px;font-weight:700;line-height:1.25;text-align:center;padding:6px 10px;border-radius:10px}
-.door36 .dsub36{margin-top:8px;font-size:16px;font-weight:600;padding:2px 10px;border-radius:8px}
+.door36 .plaque36{font-size:22px;font-weight:700;line-height:1.25;text-align:center;padding:6px 10px;border-radius:10px;width:100%;height:68px;display:flex;align-items:center;justify-content:center}
+.door36 .dsub36{margin-top:8px;font-size:16px;font-weight:600;padding:2px 10px;border-radius:8px;width:100%;height:30px;display:flex;align-items:center;justify-content:center}
 .door36 .knob36{position:absolute;right:12px;top:56%;width:13px;height:13px;border-radius:50%;background:rgba(0,0,0,.38);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .door36.d-story{background:linear-gradient(180deg,#f2ba82,#e9a96b 55%,#dc9347);border:5px solid #3d5541}
 .door36.d-story .plaque36{background:#3d5541;color:#ffe9c9}
@@ -5049,7 +5049,7 @@ body.dark .hwall36{background:linear-gradient(180deg,#7d6240,#6b5232);border-col
 .door36.d-money .plaque36{background:rgba(66,45,8,.88);color:#ffd873}
 .door36.d-money .dsub36{background:rgba(255,248,225,.85);color:#6b4a12}
 .hcaps36{display:flex;gap:12px;margin-top:10px}
-.hcaps36 span{flex:1 1 0;min-width:0;text-align:center;font-size:16px;color:#5a4632}
+.hcaps36 span{flex:1 1 0;min-width:0;text-align:center;font-size:16px;line-height:1.5;min-height:72px;color:#5a4632}
 body.dark .hcaps36 span{color:#ecd9ae}
 .househint36{text-align:center;font-size:18px;color:#6b5232;margin:10px 0 0}
 body.dark .househint36{color:#d8c096}
@@ -5069,7 +5069,7 @@ body.dark .househint36{color:#d8c096}
 body.dark .fincat36{background:#54401f;color:#ffd873}
 .findel36{flex:none;min-height:44px}
 .fin36 input[type="month"]{font-size:19px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-@media (max-width:480px){ .door36{height:188px;padding-top:24px} .door36 .plaque36{font-size:19px} .hroof36{height:56px} }
+@media (max-width:480px){ .door36{height:188px;padding-top:24px} .door36 .plaque36{font-size:19px;height:60px} .hroof36{height:56px} }
 </style>
 
 <script>
@@ -5080,20 +5080,20 @@ body.dark .fincat36{background:#54401f;color:#ffd873}
 // 等姐姐的账目表示例到了再照着调整）。注册还是一次：一个账号，三扇门都开。
 // 语言顺序（Helen 2026-12-09）：新内容先中文 + 英文；es/hi 暂用英文顶着（下面的 es/hi 值就是英文），等后续补译——旧文字四种语言不动。
 try{ const ADD38={
-"en":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One house, three doors","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
-"es":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One house, three doors","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
-"hi":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One house, three doors","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."}};
+"en":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
+"es":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."},
+"hi":{"家脉 · 全家":"Jiamai · One Family House","一个家，三扇门":"One family, three doors","家庭健康、家庭人生故事、家里的钱，都在这个家里。":"Family health, family life stories, and the family money — all in this one home.","故事、健康、家里的钱，都收在这个家里。":"Family stories, health, and the family's money — all kept in this one house.","点一扇门，就进去了。":"Tap a door to go in.","家庭故事":"Family Story","写下你和家人的故事":"Write down the stories of you and your family","全家人的健康记录，一棵树看变化":"Everyone's health records — one tree, see the changes","记下家里的每一笔开销，按月看清楚":"Note down every family expense, and see each month clearly","家脉钱":"Jiamai Money","家庭财务":"Family Finance","▶ 看一看：三扇门怎么用":"▶ Watch: how the three doors work","视频马上就来":"The video is coming soon","有不懂的，问小青":"Questions? Ask Xiaoqing","问小青":"Ask Xiaoqing","怎么注册":"How to sign up","一次注册，三扇门都开":"Sign up once — all three doors open","同一个账号，故事、健康、财务都能进。":"One account opens the story, health, and finance doors.","大人用自己的手机号注册（也可以用邮箱）。":"Adults sign up with their own phone number (email works too).","邀请家人":"Invite family","会有自己账号的大人（兄弟姐妹、照护者），收到邀请后注册并点确认，就能看到分享给他们的部分。":"Adults who will have their own account (siblings, caretakers) open the invite, sign up, and tap confirm — then they see what was shared with them.","替家人报名":"Sign up for your family","去注册或登录":"Go to sign up / sign in","记一笔":"Add an expense","买了什么":"What was it for","金额（元）":"Amount (¥)","分类":"Category","餐饮":"Food","住房":"Housing","交通":"Transport","医疗":"Medical","日用品":"Daily goods","其他":"Other","本月总花费":"Total spent this month","按分类看":"By category","这个月还没有记录。":"No expenses recorded for this month yet.","删除":"Delete","请填写买了什么和金额。":"Please enter what it was for and the amount.","分类先照常用的来；等家里的账目表示例到了，再照着示例调整。":"The categories are the common ones for now; when the family's example sheets arrive, they'll be adjusted to match.","回到家":"Back to the house","进入健康树":"Enter the Health Tree","月份":"Month","这些账只有您自己能看；以后分享，也是选好家里的人，一个一个分享。":"Only you can see these money notes; sharing, when it comes, will be with family members you choose, one by one."}};
 Object.keys(ADD38).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD38[l]); }); }catch(e){}
 // ---------- 家页：房子 + 三扇门（门本身就是入口）+ 视频位 + 小青 + 三种注册方式 ----------
 function houseHtml36(){
   const storyHref=STORY_URL+prefQuery();
   let h='<div class="housewrap36">';
-  h+='<div class="househead36"><h2>'+esc(t("家脉 · 全家"))+'</h2><p>'+esc(t("一个家，三扇门"))+" · "+esc(t("故事、健康、家里的钱，都收在这个家里。"))+"</p></div>";
+  h+='<div class="househead36"><h2>'+esc(t("一个幸福和睦的家，三扇门"))+'</h2><p>'+esc(t("在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。"))+"</p></div>";
   h+='<div class="house36" role="group" aria-label="'+esc(t("家脉 · 全家"))+'"><div class="hroof36"></div><div class="hwall36"><div class="hdoors36">'
-    +'<a class="door36 d-story" href="'+esc(storyHref)+'"><span class="plaque36">'+esc(t("家庭故事"))+'</span><span class="knob36" aria-hidden="true"></span></a>'
-    +'<button type="button" class="door36 d-health" onclick="go(\'welcome\')"><span class="plaque36">'+esc(t("健康树"))+'</span><span class="knob36" aria-hidden="true"></span></button>'
+    +'<button type="button" class="door36 d-health" onclick="go(\'welcome\')"><span class="plaque36">'+esc(t("健康树"))+'</span><span class="dsub36 dsub36-none" aria-hidden="true"></span><span class="knob36" aria-hidden="true"></span></button>'
+    +'<a class="door36 d-story" href="'+esc(storyHref)+'"><span class="plaque36">'+esc(t("家庭故事"))+'</span><span class="dsub36 dsub36-none" aria-hidden="true"></span><span class="knob36" aria-hidden="true"></span></a>'
     +'<button type="button" class="door36 d-money" onclick="go(\'finance\')"><span class="plaque36">'+esc(t("家脉钱"))+'</span><span class="dsub36">'+esc(t("家庭财务"))+'</span><span class="knob36" aria-hidden="true"></span></button>'
-    +'</div><div class="hcaps36"><span>'+esc(t("写下你和家人的故事"))+"</span><span>"+esc(t("全家人的健康记录，一棵树看变化"))+"</span><span>"+esc(t("记下家里的每一笔开销，按月看清楚"))+"</span></div></div></div>";
+    +'</div><div class="hcaps36"><span>'+esc(t("全家人的健康记录，一棵树看变化"))+"</span><span>"+esc(t("写下你和家人的故事"))+"</span><span>"+esc(t("记下家里的每一笔开销，按月看清楚"))+"</span></div></div></div>";
   h+='<p class="househint36">'+esc(t("点一扇门，就进去了。"))+"</p>";
   h+='<div class="video36" role="note"><div class="vtitle">'+esc(t("▶ 看一看：三扇门怎么用"))+'</div><div class="vsoon">'+esc(t("视频马上就来"))+"</div></div>";
   h+='<section class="helpercard" aria-label="'+esc(XQ_NAME())+'"><div class="helperhead"><span class="helperavatar" aria-hidden="true">'+esc(XQ_NAME().charAt(0))+'</span><span class="helpername">'+esc(XQ_NAME())+'</span><span class="xq-ai">'+esc(t("小助手"))+'</span></div>'
@@ -5180,14 +5180,226 @@ renderInner=function(){
     const app=$("#app");
     app.innerHTML=(view.tab==="house")?houseHtml36():financeHtml36();
     if(STATE_RESET&&!$("#reset-note")) app.insertAdjacentHTML("afterbegin",'<div class="notice" id="reset-note">'+esc(t("存储的数据无法读取，已换回示例数据。"))+"</div>");
-    topbarRender(); navRender(); updSpeakBtns();
+    topbarRender(); houseChrome36(); navRender(); updSpeakBtns();
     window.scrollTo(0,0);
     return;
   }
   _renderInner36();
 };
+// ---------- 家页的标题与底部标签栏（v3.6.1）：家页只是一页——标题是全家的，不带「健康树」；底部标签栏是健康树那边的，家页不显示 ----------
+function houseChrome36(){
+  if(view.tab!=="house") return;
+  const sn=$("#topbar .sitename"); if(sn) sn.textContent=t("家脉 · 全家");
+  document.title=t("家脉 · 全家");
+}
+const _navRender36=navRender;
+navRender=function(){
+  if(view.tab==="house"){
+    let nv=$("#bottomnav"); if(!nv){ nv=document.createElement("nav"); nv.id="bottomnav"; document.body.appendChild(nv); }
+    nv.style.display="none"; nv.innerHTML="";
+    document.documentElement.style.setProperty("--nav","0px");
+    const ap=$("#app"); if(ap) ap.style.paddingBottom="104px";
+    fabRender();
+    return;
+  }
+  _navRender36();
+};
+window.addEventListener("resize",()=>{ if(view.tab==="house"){ const ap=$("#app"); if(ap) ap.style.paddingBottom="104px"; } });
 // ---------- 起始页：直接带 ?tab= / ?invite= 的链接照旧直达；否则先进「家」页 ----------
 try{ const q36=new URLSearchParams(window.location.search); if(!q36.get("tab")&&!q36.get("invite")) view.tab="house"; }catch(e){ view.tab="house"; }
+render();
+</script>
+
+<script>
+// ================= v3.8_MUSE：家页新标题 + 新标签「怎么问医生」（看病前准备问题，不是网上问医生） =================
+// Helen 的话：家里人帮爸妈看病，最难的是中国医生看病只有几分钟、家里人不知道要问什么。
+// 这一页就是帮全家在去医院之前把问题想好：选人 → 这次看什么 → 最近的变化（自动从健康树里挑最近 5 条）
+// → 现在吃的药（自动从用药名单里拿，只列正在服用的）→ 想问的问题（常用问题先勾好，也可以自己加）
+// → 生成一张「看病单」，见到医生照着说；看完回来，还能把医生说的话记在单子上。
+// 这里没有医生、不能网上看病：小青只帮着准备问题，看病、开药还是听医生的。
+// 看病单只存在本机（jiamai-askdoc-v1），不进主数据 S，和家脉钱一个道理。
+try{ const ADD39={
+"en":{"一个幸福和睦的家，三扇门":"One happy, harmonious family — three doors","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"Here, together, build your family health tree, your family story tree, and look after the family's money — all in this one home.","怎么问医生":"How to Ask the Doctor","看病只有几分钟。先把要问的想好，见到医生就不慌。":"A visit to the doctor lasts only a few minutes. Think through what you want to ask first, and you won't feel rushed when you see the doctor.","小青帮您准备问题；看病、开药，还是听医生的。":"Xiaoqing helps you get your questions ready; for diagnosis and prescriptions, always follow your doctor.","这次看什么":"What this visit is for","这次主要看什么？例如：复查心脏、最近睡不好":"What is this visit mainly for? For example: a heart check-up, or not sleeping well lately","最近的变化":"Recent changes","还有什么想告诉医生的":"Anything else you want to tell the doctor","现在吃的药":"Medicines being taken now","还没有登记药物":"No medicines recorded yet","想问的问题":"Questions to ask","这是什么原因引起的？":"What is causing this?","需要做什么检查吗？":"Do any tests need to be done?","现在吃的药要不要调整？":"Do the current medicines need any change?","平时吃饭、活动要注意什么？":"What should we watch for with meals and activity day to day?","出现什么情况，要马上来医院？":"What signs mean we should come to the hospital right away?","下次什么时候复查？":"When should the next check-up be?","自己还想问的":"A question of your own","生成看病单":"Make the visit sheet","先写一写这次主要看什么":"First write what this visit is mainly for","看病单":"Visit sheet","先告诉医生":"Tell the doctor first","要问的问题":"Questions to ask","医生说的话":"What the doctor said","保存医生说的话":"Save what the doctor said","已保存":"Saved","以前准备的看病单":"Visit sheets made before","还没有准备过看病单。":"No visit sheets yet.","删除这张看病单？":"Delete this visit sheet?","本地老年科":"Local geriatrics department","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"Later, this is where we can help an older person reach a nearby geriatrics department and book a visit. For now, this spot is simply saved.","以后开通":"Coming later"},
+"es":{"一个幸福和睦的家，三扇门":"Una familia feliz y en armonía: tres puertas","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"Aquí, juntos, hagan crecer el árbol de salud de su familia y el árbol de historias de su familia, y cuiden el dinero de la familia: todo en este mismo hogar.","怎么问医生":"Cómo preguntar al médico","看病只有几分钟。先把要问的想好，见到医生就不慌。":"La visita al médico dura solo unos minutos. Piense antes lo que quiere preguntar, y al ver al médico no sentirá prisa.","小青帮您准备问题；看病、开药，还是听医生的。":"Xiaoqing le ayuda a preparar sus preguntas; para el diagnóstico y las recetas, siga siempre a su médico.","这次看什么":"Para qué es esta visita","这次主要看什么？例如：复查心脏、最近睡不好":"¿Para qué es principalmente esta visita? Por ejemplo: revisar el corazón, o que últimamente no duerme bien","最近的变化":"Cambios recientes","还有什么想告诉医生的":"Algo más que quiera contarle al médico","现在吃的药":"Medicamentos que toma ahora","还没有登记药物":"Aún no hay medicamentos registrados","想问的问题":"Preguntas para hacer","这是什么原因引起的？":"¿Qué está causando esto?","需要做什么检查吗？":"¿Hay que hacer alguna prueba?","现在吃的药要不要调整？":"¿Hay que cambiar los medicamentos actuales?","平时吃饭、活动要注意什么？":"¿Qué hay que cuidar en la comida y la actividad de cada día?","出现什么情况，要马上来医院？":"¿Qué señales significan que hay que ir al hospital enseguida?","下次什么时候复查？":"¿Cuándo debería ser la próxima revisión?","自己还想问的":"Una pregunta suya","生成看病单":"Crear la hoja de visita","先写一写这次主要看什么":"Primero escriba para qué es principalmente esta visita","看病单":"Hoja de visita","先告诉医生":"Cuéntele primero al médico","要问的问题":"Preguntas para hacer","医生说的话":"Lo que dijo el médico","保存医生说的话":"Guardar lo que dijo el médico","已保存":"Guardado","以前准备的看病单":"Hojas de visita anteriores","还没有准备过看病单。":"Aún no hay hojas de visita.","删除这张看病单？":"¿Borrar esta hoja de visita?","本地老年科":"Departamento de geriatría local","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"Más adelante, aquí podremos ayudar a una persona mayor a llegar a un departamento de geriatría cercano y reservar una visita. Por ahora, este espacio queda simplemente reservado.","以后开通":"Disponible más adelante"},
+"hi":{"一个幸福和睦的家，三扇门":"एक खुश, मेल-जोल वाला परिवार — तीन दरवाज़े","在这里，一起建起你的家庭健康树、家庭故事树，家里的财务管理，都在这个家里。":"यहाँ, मिलकर अपने परिवार का स्वास्थ्य वृक्ष और परिवार की कहानियों का वृक्ष बनाएँ, और परिवार के पैसों की देखभाल करें — सब कुछ इसी एक घर में।","怎么问医生":"डॉक्टर से कैसे पूछें","看病只有几分钟。先把要问的想好，见到医生就不慌。":"डॉक्टर के पास समय सिर्फ़ कुछ मिनट का होता है। पहले से सोच लें कि क्या पूछना है, तो डॉक्टर के सामने घबराहट नहीं होगी।","小青帮您准备问题；看病、开药，还是听医生的。":"श्याओछिंग आपके सवाल तैयार करने में मदद करती है; जाँच और दवा के लिए हमेशा अपने डॉक्टर की बात मानें।","这次看什么":"इस बार क्या दिखाना है","这次主要看什么？例如：复查心脏、最近睡不好":"इस बार मुख्य रूप से क्या दिखाना है? उदाहरण: दिल की जाँच, या आजकल नींद ठीक नहीं आती","最近的变化":"हाल के बदलाव","还有什么想告诉医生的":"कुछ और जो डॉक्टर को बताना हो","现在吃的药":"अभी चल रही दवाएँ","还没有登记药物":"अभी कोई दवा दर्ज नहीं है","想问的问题":"पूछने वाले सवाल","这是什么原因引起的？":"यह किस कारण से हो रहा है?","需要做什么检查吗？":"क्या कोई जाँच करानी होगी?","现在吃的药要不要调整？":"क्या अभी की दवाओं में कोई बदलाव चाहिए?","平时吃饭、活动要注意什么？":"रोज़ के खाने और गतिविधि में क्या ध्यान रखना है?","出现什么情况，要马上来医院？":"कौन से लक्षण दिखें तो तुरंत अस्पताल आना चाहिए?","下次什么时候复查？":"अगली जाँच कब होनी चाहिए?","自己还想问的":"आपका अपना सवाल","生成看病单":"विज़िट शीट बनाएँ","先写一写这次主要看什么":"पहले लिखें कि इस बार मुख्य रूप से क्या दिखाना है","看病单":"विज़िट शीट","先告诉医生":"डॉक्टर को पहले यह बताएँ","要问的问题":"पूछने वाले सवाल","医生说的话":"डॉक्टर ने क्या कहा","保存医生说的话":"डॉक्टर की बात सहेजें","已保存":"सहेजा गया","以前准备的看病单":"पहले बनाई गई विज़िट शीट","还没有准备过看病单。":"अभी कोई विज़िट शीट नहीं बनी है।","删除这张看病单？":"यह विज़िट शीट मिटाएँ?","本地老年科":"स्थानीय जराचिकित्सा विभाग","以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。":"आगे चलकर, यहाँ हम किसी बुज़ुर्ग को पास के जराचिकित्सा विभाग तक पहुँचने और मुलाक़ात तय करने में मदद कर सकेंगे। फ़िलहाल, यह जगह बस ऐसे ही रखी गई है।","以后开通":"बाद में आएगा"}};
+Object.keys(ADD39).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD39[l]); }); }catch(e){}
+// ---------- 看病单：本机保存（jiamai-askdoc-v1），不进主数据 ----------
+const AD_KEY38="jiamai-askdoc-v1";
+const AD_QS38=["这是什么原因引起的？","需要做什么检查吗？","现在吃的药要不要调整？","平时吃饭、活动要注意什么？","出现什么情况，要马上来医院？","下次什么时候复查？"];
+const AD38={ preps:[], memberId:null, openId:null, msg:"", savedNote:false, problem:"", extra:"", ownQs:[], qsSel:null, recSel:null };
+try{ const ax=JSON.parse(localStorage.getItem(AD_KEY38)||"null"); if(ax&&Array.isArray(ax.preps)) AD38.preps=ax.preps; }catch(e){}
+function adSave38(){ try{ localStorage.setItem(AD_KEY38,JSON.stringify({preps:AD38.preps})); }catch(e){} }
+function adToday38(){ const d=new Date(); const p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function adMember38(){ const m=AD38.memberId?member(AD38.memberId):null; if(m) return m; const f=S.members[0]||null; AD38.memberId=f?f.id:null; return f; }
+function adRecent38(mid){ const dk=r=>/^\d/.test(String(r.date||""))?String(r.date):""; return recs(mid).slice().sort((a,b)=>dk(b).localeCompare(dk(a))).slice(0,5); }
+function adRecText38(r){ return String(r.date||"")+" · "+String(r.name||"")+" · "+String(r.value||"")+(r.unit||""); }
+function adSystems38(mid){ const seen=[]; recs(mid).forEach(r=>{ if(r.system&&seen.indexOf(r.system)<0) seen.push(r.system); }); return seen; }
+function adMeds38(mid){ return (medList(mid)||[]).filter(d=>medIsCurrent(d)); }
+function adMedLine38(name,dose,when,time){ return String(name||"")+" "+String(dose||"")+" · "+t(medLabelOf(when))+(time?" "+time:""); }
+// 表单上的东西先收好（换人、加问题、生成之前都要先收，免得一刷新就丢了）
+function adCapture38(){
+  if(!$("#ad-problem")) return;
+  AD38.problem=($("#ad-problem").value||"");
+  const x=$("#ad-extra"); if(x) AD38.extra=x.value||"";
+  AD38.recSel=[...document.querySelectorAll(".ad-rec38")].filter(c=>c.checked).map(c=>c.getAttribute("data-text"));
+  AD38.qsSel=[...document.querySelectorAll(".ad-q38")].filter(c=>c.checked).map(c=>c.value);
+}
+function adPick38(id){ adCapture38(); AD38.memberId=id; AD38.recSel=null; AD38.msg=""; AD38.savedNote=false; render(); }
+function adSys38(sys){ adCapture38(); AD38.problem=sys; render(); }
+function adAddQ38(){
+  adCapture38();
+  const inp=$("#ad-ownq"); const v=inp?String(inp.value||"").trim():"";
+  if(!v) return;
+  if(AD38.ownQs.indexOf(v)<0) AD38.ownQs.push(v);
+  if(!Array.isArray(AD38.qsSel)) AD38.qsSel=AD_QS38.slice(0,3);
+  if(AD38.qsSel.indexOf(v)<0) AD38.qsSel.push(v);
+  render();
+}
+function adMake38(){
+  adCapture38();
+  const m=adMember38(); if(!m) return;
+  const problem=String(AD38.problem||"").trim();
+  if(!problem){ AD38.msg=t("先写一写这次主要看什么"); render(); return; }
+  AD38.msg="";
+  const changes=Array.isArray(AD38.recSel)?AD38.recSel.slice():adRecent38(m.id).map(adRecText38);
+  const extra=String(AD38.extra||"").trim(); if(extra) changes.push(extra);
+  const prep={ id:"a"+Date.now().toString(36)+Math.floor(Math.random()*999), memberId:m.id, memberName:m.label, date:adToday38(), problem:problem,
+    changes:changes,
+    meds:adMeds38(m.id).map(d=>({name:d.name,dose:d.dose||"",when:d.when,time:d.time||""})),
+    questions:(Array.isArray(AD38.qsSel)?AD38.qsSel:AD_QS38.slice(0,3)).slice(), notes:"" };
+  AD38.preps.unshift(prep); adSave38();
+  AD38.openId=prep.id; AD38.savedNote=false;
+  render();
+}
+function adOpen38(id){ AD38.openId=id; AD38.savedNote=false; render(); }
+function adBack38(){ AD38.openId=null; AD38.savedNote=false; render(); }
+function adDel38(id){ if(!confirm(t("删除这张看病单？"))) return; AD38.preps=AD38.preps.filter(p=>p.id!==id); if(AD38.openId===id) AD38.openId=null; adSave38(); render(); }
+function adSaveNotes38(){
+  const p=AD38.preps.find(x=>x.id===AD38.openId); if(!p) return;
+  const ta=$("#ad-notes"); if(ta) p.notes=ta.value;
+  adSave38(); AD38.savedNote=true; render();
+}
+// ---------- 看病单（一张纸：先告诉医生 / 现在吃的药 / 要问的问题 / 医生说的话） ----------
+function adSheet38(p){
+  let h='<p class="backbtn"><button type="button" class="btn-pill" onclick="adBack38()">'+icon("back",22)+esc(t("返回"))+"</button></p>";
+  h+='<div class="card"><h2>'+icon("chat",26)+" "+esc(t("看病单"))+'</h2>'
+    +'<p style="font-size:24px;margin:6px 0 2px"><b>'+esc(p.memberName||"")+'</b></p>'
+    +'<p class="small">'+esc(t("日期"))+" · "+esc(p.date||"")+"</p></div>";
+  h+='<div class="card"><h3>'+esc(t("先告诉医生"))+'</h3>'
+    +'<p style="font-size:20px">'+esc(p.problem||"")+"</p>";
+  if(p.changes&&p.changes.length) h+='<ul style="margin:6px 0 6px 22px;padding:0;font-size:19px">'+p.changes.map(c=>"<li>"+esc(c)+"</li>").join("")+"</ul>";
+  h+="</div>";
+  h+='<div class="card"><h3>'+esc(t("现在吃的药"))+'</h3>';
+  if(p.meds&&p.meds.length) h+='<ul style="margin:6px 0 6px 22px;padding:0;font-size:19px">'+p.meds.map(d=>"<li>"+esc(adMedLine38(d.name,d.dose,d.when,d.time))+"</li>").join("")+"</ul>";
+  else h+='<p>'+esc(t("还没有登记药物"))+"</p>";
+  h+="</div>";
+  h+='<div class="card"><h3>'+esc(t("要问的问题"))+'</h3>';
+  if(p.questions&&p.questions.length) h+='<ol style="margin:6px 0 6px 24px;padding:0;font-size:19px">'+p.questions.map(q=>"<li>"+esc(t(q))+"</li>").join("")+"</ol>";
+  h+="</div>";
+  h+='<div class="card"><h3>'+esc(t("医生说的话"))+'</h3>'
+    +'<p><textarea id="ad-notes" rows="4" style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)">'+esc(p.notes||"")+"</textarea></p>"
+    +'<p><button type="button" class="bigbtn" onclick="adSaveNotes38()">'+esc(t("保存医生说的话"))+"</button>"
+    +(AD38.savedNote?' <span style="font-weight:700">'+esc(t("已保存"))+"</span>":"")+"</p></div>";
+  return h;
+}
+// ---------- 准备页：选人 → 看什么 → 最近的变化 → 现在吃的药 → 想问的问题 → 生成 ----------
+function askdocHtml38(){
+  const open=AD38.openId?AD38.preps.find(p=>p.id===AD38.openId):null;
+  if(open) return adSheet38(open);
+  const m=adMember38();
+  const INP='style="width:100%;font-size:19px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"';
+  let h='<div class="card"><h2>'+icon("chat",26)+" "+esc(t("怎么问医生"))+'</h2>'
+    +"<p>"+esc(t("看病只有几分钟。先把要问的想好，见到医生就不慌。"))+"</p>"
+    +'<p class="small">'+esc(t("小青帮您准备问题；看病、开药，还是听医生的。"))+"</p></div>";
+  // 本地老年科（v3.8.1 预留位）：以后帮老人联系附近的老年科、预约看病；现在不预约、不联系，只是留着这个位置
+  h+='<div class="card" style="opacity:.6"><h3>'+esc(t("本地老年科"))
+    +' <span class="small" style="background:var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap">'+esc(t("以后开通"))+"</span></h3>"
+    +"<p>"+esc(t("以后可以在这里，帮老人联系附近的老年科、预约看病。现在先留着这个位置。"))+"</p></div>";
+  if(!m){ h+='<div class="card"><p>'+esc(t("没有记录。"))+"</p></div>"; return h; }
+  // 选人
+  h+='<div class="card"><h3>'+esc(t("选人"))+'</h3><div class="langgroup" role="group">'
+    +S.members.map(x=>'<button type="button" class="langchip'+(x.id===m.id?" on":"")+'" onclick="adPick38('+jsq(x.id)+')">'+esc(x.label)+"</button>").join("")
+    +"</div></div>";
+  // 这次看什么
+  const sys=adSystems38(m.id);
+  h+='<div class="card"><h3>'+esc(t("这次看什么"))+'</h3>'
+    +'<p><input type="text" id="ad-problem" '+INP+' placeholder="'+esc(t("这次主要看什么？例如：复查心脏、最近睡不好"))+'" value="'+esc(AD38.problem||"")+'"></p>';
+  if(sys.length) h+='<div class="langgroup" role="group">'+sys.map(s=>'<button type="button" class="langchip" onclick="adSys38('+jsq(s)+')">'+esc(t(s))+"</button>").join("")+"</div>";
+  h+="</div>";
+  // 最近的变化
+  const rec=adRecent38(m.id);
+  h+='<div class="card"><h3>'+esc(t("最近的变化"))+'</h3>';
+  if(rec.length){
+    rec.forEach(r=>{ const txt=adRecText38(r); const on=AD38.recSel===null?true:AD38.recSel.indexOf(txt)>=0;
+      h+='<div style="padding:5px 0"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" class="ad-rec38" data-text="'+esc(txt)+'" style="width:28px;height:28px;flex:none"'+(on?" checked":"")+'><span>'+esc(txt)+"</span></label></div>"; });
+  } else h+='<p class="small">'+esc(t("没有记录。"))+"</p>";
+  h+='<p><label>'+esc(t("还有什么想告诉医生的"))+'<br><textarea id="ad-extra" rows="3" '+INP+">"+esc(AD38.extra||"")+"</textarea></label></p></div>";
+  // 现在吃的药
+  const meds=adMeds38(m.id);
+  h+='<div class="card"><h3>'+esc(t("现在吃的药"))+'</h3>';
+  if(meds.length) h+='<ul style="margin:6px 0 6px 22px;padding:0;font-size:19px">'+meds.map(d=>"<li>"+esc(adMedLine38(d.name,d.dose,d.when,d.time))+"</li>").join("")+"</ul>";
+  else h+='<p>'+esc(t("还没有登记药物"))+"</p>";
+  h+="</div>";
+  // 想问的问题
+  const allQ=AD_QS38.concat(AD38.ownQs.filter(q=>AD_QS38.indexOf(q)<0));
+  h+='<div class="card"><h3>'+esc(t("想问的问题"))+"</h3>";
+  allQ.forEach((q,i)=>{ const on=AD38.qsSel===null?(i<3):AD38.qsSel.indexOf(q)>=0;
+    h+='<div style="padding:5px 0"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" class="ad-q38" value="'+esc(q)+'" style="width:28px;height:28px;flex:none"'+(on?" checked":"")+'><span>'+esc(t(q))+"</span></label></div>"; });
+  h+='<p><label>'+esc(t("自己还想问的"))+'<br><input type="text" id="ad-ownq" '+INP+'></label></p>'
+    +'<p><button type="button" class="ghost" onclick="adAddQ38()">'+esc(t("添加"))+"</button></p></div>";
+  // 生成
+  h+='<div class="card">'
+    +(AD38.msg?'<p class="notice">'+esc(AD38.msg)+"</p>":"")
+    +'<p><button type="button" class="bigbtn" onclick="adMake38()">'+esc(t("生成看病单"))+"</button></p></div>";
+  // 以前准备的
+  h+='<div class="card"><h3>'+esc(t("以前准备的看病单"))+"</h3>";
+  if(AD38.preps.length){
+    AD38.preps.forEach(p=>{
+      h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)">'
+        +'<span class="grow" style="flex:1"><span class="small">'+esc(p.date||"")+'</span> · <b>'+esc(p.memberName||"")+'</b> · '+esc(p.problem||"")+"</span>"
+        +'<button type="button" class="ghost" onclick="adOpen38('+jsq(p.id)+')">'+esc(t("看看"))+"</button>"
+        +'<button type="button" class="ghost" onclick="adDel38('+jsq(p.id)+')">'+esc(t("删除"))+"</button></div>";
+    });
+  } else h+='<p class="small">'+esc(t("还没有准备过看病单。"))+"</p>";
+  h+="</div>";
+  return h;
+}
+// ---------- 渲染：新增 askdoc 视图，其余照旧 ----------
+const _renderInner38=renderInner;
+renderInner=function(){
+  if(view.tab==="askdoc"){
+    ensureMe();
+    renderInner0();
+    document.body.classList.toggle("big",BIG); document.body.classList.toggle("dark",DARK);
+    const app=$("#app");
+    app.innerHTML=askdocHtml38();
+    if(STATE_RESET&&!$("#reset-note")) app.insertAdjacentHTML("afterbegin",'<div class="notice" id="reset-note">'+esc(t("存储的数据无法读取，已换回示例数据。"))+"</div>");
+    topbarRender(); navRender(); updSpeakBtns();
+    window.scrollTo(0,0);
+    return;
+  }
+  _renderInner38();
+};
+// ---------- 导航高亮：「怎么问医生」页亮自己的标签 ----------
+const _activeNav38=activeNav;
+activeNav=function(){ if(view.tab==="askdoc") return "askdoc"; return _activeNav38(); };
+// ---------- 底部导航：6 个标签，「怎么问医生」紧跟在「用药」后面（家页照旧不显示标签栏） ----------
+const _navRender38=navRender;
+navRender=function(){
+  if(view.tab==="house"){ _navRender38(); return; }
+  const NAVT=[["welcome","首页","home"],["myhealth","我的健康","heart"],["family","家人健康","users"],["meds","用药","pill"],["askdoc","怎么问医生","chat"],["upload","数据录入","pen"]];
+  let nav=$("#bottomnav"); if(!nav){ nav=document.createElement("nav"); nav.id="bottomnav"; document.body.appendChild(nav); }
+  const app=$("#app");
+  const tbh=($("#topbar")||{}).offsetHeight||60; document.documentElement.style.setProperty("--tb",tbh+"px");
+  nav.style.display="";
+  nav.setAttribute("aria-label",t("主要页面"));
+  const act=activeNav();
+  nav.innerHTML='<div class="inner">'+NAVT.map(x=>'<button type="button" data-nav="'+x[0]+'" class="'+(act===x[0]?"on":"")+'"'+(act===x[0]?' aria-current="page"':"")+' onclick="go(\''+x[0]+'\')">'+icon(x[2],30)+"<span>"+esc(t(x[1]))+"</span></button>").join("")+"</div>";
+  const nh=nav.offsetHeight||74; if(app) app.style.paddingBottom=(nh+96)+"px";
+  document.documentElement.style.setProperty("--nav",nh+"px");
+  fabRender();
+};
+navRender();
 render();
 </script>
 
