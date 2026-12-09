@@ -1543,7 +1543,11 @@ function normalizeState(x){
   if(!x.meds||typeof x.meds!=="object") x.meds={};
   if(!x.medlist||typeof x.medlist!=="object"||Array.isArray(x.medlist)) x.medlist={};
   Object.keys(x.medlist).forEach(k=>{ if(!ids[k]||!Array.isArray(x.medlist[k])){ delete x.medlist[k]; return; }
-    x.medlist[k]=x.medlist[k].filter(d=>d&&typeof d==="object"&&d.name!=null&&["am","mid","pm","bed","bid","tid","qid","eod","weekly","prn"].indexOf(d.when)>=0).map(d=>({name:str(d.name).slice(0,40),dose:str(d.dose).slice(0,20),when:d.when,time:/^[0-9]{1,2}:[0-9]{2}$/.test(str(d.time))?str(d.time):""})); });
+    x.medlist[k]=x.medlist[k].filter(d=>d&&typeof d==="object"&&d.name!=null&&["am","mid","pm","bed","bid","tid","qid","eod","weekly","prn"].indexOf(d.when)>=0).map(d=>{ const o={name:str(d.name).slice(0,40),dose:str(d.dose).slice(0,20),when:d.when,time:/^[0-9]{1,2}:[0-9]{2}$/.test(str(d.time))?str(d.time):""};
+      if(/^\d{4}-\d{2}-\d{2}$/.test(str(d.start))) o.start=str(d.start);
+      if(/^\d{4}-\d{2}-\d{2}$/.test(str(d.end))) o.end=str(d.end);
+      if(d.stopped) o.stopped=true;
+      return o; }); });
   if(x.freq&&(typeof x.freq!=="object"||Array.isArray(x.freq))) x.freq={};
   if(["health","story","both"].indexOf(x.mode)<0) x.mode="both";
   return x;
@@ -4341,6 +4345,133 @@ function welcomeHtml(){
   h+='<div class="card"><h2>'+t("怎么用")+'</h2><ol style="margin:6px 0 6px 22px;padding:0"><li>'+t("选人")+"</li><li>"+t("读报告或填写")+"</li><li>"+t("核对")+"</li></ol></div>";
   return h;
 }
+render();
+</script>
+
+<script>
+// ================= v3.4_MUSE：添加药物（开始/结束日期 · 正在服用/以前用过 · 结束日期已过要确认） =================
+// 每个人都能在用药页自己加药：药名 / 剂量 / 什么时候吃 / 钟点 / 开始日期 / 结束日期（不填 = 还在服用）。
+// 正在服用 = 没有停用；结束日期已过但还没确认的药，先照常留在今日表里，并在本人名单上方问一句「还在服用吗？」
+// 点「已停用」→ 进「以前用过」，离开今日表；点「继续服用」→ 清掉结束日期，继续留在正在服用，不再重复问。
+// 只记录医生开好的药，不改剂量、不给用药建议——和 v3.2 的规矩一样。
+try{ const ADD35={
+"en":{"＋ 添加药物":"＋ Add a medicine","药名":"Medicine name","剂量":"Dose","什么时候吃":"When to take it","具体时间（可以不填）":"Exact time (optional)","开始日期":"Start date","结束日期":"End date","不填 = 还在服用":"Leave empty = still taking it","正在服用":"Currently taking","以前用过":"Taken before","{name} 的结束日期已过（{date}），还在服用吗？":"The end date for {name} ({date}) has passed. Is it still being taken?","已停用":"Stopped","继续服用":"Still taking it","起":"from","至":"to","请先填药名。":"Please enter the medicine name first."},
+"es":{"＋ 添加药物":"＋ Añadir un medicamento","药名":"Nombre del medicamento","剂量":"Dosis","什么时候吃":"Cuándo tomarlo","具体时间（可以不填）":"Hora exacta (opcional)","开始日期":"Fecha de inicio","结束日期":"Fecha de fin","不填 = 还在服用":"Déjelo vacío = aún lo está tomando","正在服用":"Tomando ahora","以前用过":"Tomado antes","{name} 的结束日期已过（{date}），还在服用吗？":"La fecha de fin de {name} ({date}) ya pasó. ¿Se sigue tomando?","已停用":"Suspendido","继续服用":"Se sigue tomando","起":"desde","至":"hasta","请先填药名。":"Primero escriba el nombre del medicamento."},
+"hi":{"＋ 添加药物":"＋ दवा जोड़ें","药名":"दवा का नाम","剂量":"खुराक","什么时候吃":"कब लेनी है","具体时间（可以不填）":"सही समय (वैकल्पिक)","开始日期":"शुरू करने की तारीख","结束日期":"समाप्ति की तारीख","不填 = 还在服用":"खाली छोड़ें = अभी भी ले रहे हैं","正在服用":"अभी ले रहे हैं","以前用过":"पहले ली गई","{name} 的结束日期已过（{date}），还在服用吗？":"{name} की समाप्ति तारीख ({date}) बीत गई है। क्या यह अभी भी ली जा रही है?","已停用":"बंद कर दी गई","继续服用":"अभी भी ले रहे हैं","起":"से","至":"तक","请先填药名。":"कृपया पहले दवा का नाम लिखें।"}};
+Object.keys(ADD35).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD35[l]); }); }catch(e){}
+// ---------- 当前 / 历史 / 待确认 ----------
+function medIsCurrent(d){ return !!d&&!d.stopped; }
+function medIsHistory(d){ return !!d&&!!d.stopped; }
+function medAwaiting(d){ return !!d&&!d.stopped&&!!d.end&&d.end<medToday(); }
+function medArr(mid){
+  if(!S.medlist||typeof S.medlist!=="object"||Array.isArray(S.medlist)) S.medlist={};
+  if(!Array.isArray(S.medlist[mid])){ const l=medList(mid); S.medlist[mid]=l?JSON.parse(JSON.stringify(l)):[]; }
+  return S.medlist[mid];
+}
+function medDatesHtml(d){
+  let s="";
+  if(d.start) s+=esc(d.start)+" "+esc(t("起"));
+  if(d.start&&d.end) s+=" · ";
+  if(d.end) s+=esc(t("至"))+" "+esc(d.end);
+  return s?' <span class="small">('+s+")</span>":"";
+}
+// ---------- 添加药物表单（沿用 openAddMember 的 openModal 样子） ----------
+let MED_FORM_MID=null;
+function openMedForm(mid){
+  if(!member(mid)) return;
+  MED_FORM_MID=mid;
+  const whenOpts=MED_LABELS32.map(w=>'<option value="'+w[0]+'">'+esc(t(w[1]))+"</option>").join("");
+  openModal('<h2>'+esc(t("＋ 添加药物"))+'</h2>'
+   +'<label>'+esc(t("药名"))+'</label><input id="med-name" maxlength="40" autocomplete="off">'
+   +'<label>'+esc(t("剂量"))+'</label><input id="med-dose" maxlength="20" autocomplete="off">'
+   +'<label>'+esc(t("什么时候吃"))+'</label><select id="med-when">'+whenOpts+"</select>"
+   +'<label>'+esc(t("具体时间（可以不填）"))+'</label><input id="med-time" maxlength="5" placeholder="7:00" autocomplete="off">'
+   +'<label>'+esc(t("开始日期"))+'</label><input id="med-start" type="date">'
+   +'<label>'+esc(t("结束日期"))+'</label><input id="med-end" type="date">'
+   +'<p class="small">'+esc(t("结束日期"))+"："+esc(t("不填 = 还在服用"))+"</p>"
+   +'<p><button type="button" class="bigbtn" onclick="saveMedForm()">'+esc(t("保存"))+'</button> <button type="button" class="ghost bigbtn" onclick="closeModal()">'+esc(t("取消"))+"</button></p>");
+}
+function medDateVal(id){ const v=String((($("#"+id)||{}).value)||"").trim(); return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:""; }
+function saveMedForm(){
+  const mid=MED_FORM_MID; if(!mid||!member(mid)) return;
+  const name=String((($("#med-name")||{}).value)||"").trim(); if(!name){ xqSay(t("请先填药名。")); return; }
+  let when=(($("#med-when")||{}).value)||"am";
+  if(!MED_LABELS32.some(w=>w[0]===when)) when="am";
+  const timeRaw=String((($("#med-time")||{}).value)||"").trim();
+  const d={name:name.slice(0,40),dose:String((($("#med-dose")||{}).value)||"").trim().slice(0,20),when:when,time:/^[0-9]{1,2}:[0-9]{2}$/.test(timeRaw)?timeRaw:""};
+  const st=medDateVal("med-start"), en=medDateVal("med-end");
+  if(st) d.start=st;
+  if(en) d.end=en;
+  medArr(mid).push(d);
+  MED_FORM_MID=null;
+  save(); closeModal(); render();
+}
+// ---------- 结束日期已过：已停用 / 继续服用 ----------
+function medStop(mid,i){ const l=medArr(mid); if(!l[i]) return; l[i].stopped=true; save(); render(); }
+function medContinue(mid,i){ const l=medArr(mid); if(!l[i]) return; delete l[i].end; save(); render(); }
+// ---------- 用药管理页 v3.4：今日表只列正在服用的药（待确认的先留着）；每人名单分「正在服用 / 以前用过」；每人都有「＋ 添加药物」 ----------
+medsHtml=function(){
+  const ticks=medTicks();
+  const joined=S.members.filter(m=>m.joined);
+  const listOf=m=>medList(m.id)||[];
+  const withCur=joined.filter(m=>listOf(m).some(d=>medIsCurrent(d)));
+  function row(m,d,i,slot){
+    const k=m.id+"|"+slot+"|"+i;
+    let lab=esc(d.name)+" <b>"+esc(d.dose)+"</b>";
+    if(d.when!==slot) lab+=" · "+esc(t(medLabelOf(d.when)));
+    if(d.time) lab+=" · "+esc(d.time);
+    lab+=medDatesHtml(d);
+    return '<div style="padding:6px 0"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:28px;height:28px;flex:none" data-k="'+esc(k)+'" onchange="medTick(this)"'+(ticks[k]?" checked":"")+'><span>'+lab+"</span></label></div>";
+  }
+  function group(heading,rows,slot){
+    if(!rows.length) return "";
+    let g='<div class="card"><h3>'+esc(t(heading))+"</h3>";
+    let curMid=null;
+    rows.forEach(r=>{ if(r.m.id!==curMid){ curMid=r.m.id; g+='<p style="margin:12px 0 2px"><b>'+esc(r.m.label)+"</b></p>"; } g+=row(r.m,r.d,r.i,slot); });
+    return g+"</div>";
+  }
+  let h='<div class="card"><h2>'+icon("pill",26)+" "+esc(t("用药管理"))+'</h2>'
+   +'<p class="small">'+esc(t("今天"))+" · "+esc(medToday())+"</p>"
+   +"<p>"+esc(t("今天全家人要吃的药都在这里。吃完一样，就在方框里打个勾。"))+"</p></div>";
+  MED_SLOTS32.forEach(s=>{
+    const rows=[];
+    withCur.forEach(m=>{ listOf(m).forEach((d,i)=>{ if(!medIsCurrent(d)) return; const sl=MED_FREQ_SLOTS32[d.when]||[]; if(sl.indexOf(s[0])>=0) rows.push({m:m,d:d,i:i}); }); });
+    h+=group(s[1],rows,s[0]);
+  });
+  ["eod","weekly","prn"].forEach(w=>{
+    const rows=[];
+    withCur.forEach(m=>{ listOf(m).forEach((d,i)=>{ if(d.when===w&&medIsCurrent(d)) rows.push({m:m,d:d,i:i}); }); });
+    h+=group(medLabelOf(w),rows,w);
+  });
+  if(!joined.some(m=>listOf(m).length)) h+='<div class="card"><p>'+esc(t("无用药记录"))+"</p></div>";
+  h+='<div class="card"><h2>'+esc(t("每个人的全部用药"))+"</h2>";
+  joined.forEach(m=>{
+    const l=listOf(m);
+    h+="<h3>"+esc(m.label)+"</h3>";
+    l.forEach((d,i)=>{ if(!medAwaiting(d)) return;
+      h+='<div style="border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0"><p style="margin:2px 0">'+esc(tf("{name} 的结束日期已过（{date}），还在服用吗？",{name:d.name,date:d.end}))+"</p>"
+       +'<p style="margin:6px 0 2px"><button type="button" class="bigbtn" onclick="medStop(\''+m.id+"',"+i+')">'+esc(t("已停用"))+'</button> <button type="button" class="ghost bigbtn" onclick="medContinue(\''+m.id+"',"+i+')">'+esc(t("继续服用"))+"</button></p></div>";
+    });
+    const cur=l.filter(d=>medIsCurrent(d)), his=l.filter(d=>medIsHistory(d));
+    if(cur.length){
+      h+='<p style="margin:10px 0 2px"><b>'+esc(t("正在服用"))+"</b></p>";
+      MED_LABELS32.forEach(w=>{ const ds=cur.filter(d=>d.when===w[0]); if(!ds.length) return;
+        h+='<p style="margin:4px 0"><b>'+esc(t(w[1]))+"</b>："+ds.map(d=>esc(d.name)+" "+esc(d.dose)+(d.time?" "+esc(d.time):"")+medDatesHtml(d)).join("；")+"</p>"; });
+    }
+    if(his.length){
+      h+='<p style="margin:10px 0 2px"><b>'+esc(t("以前用过"))+"</b></p>";
+      his.forEach(d=>{ h+='<p style="margin:4px 0">'+esc(d.name)+" "+esc(d.dose)+" · "+esc(t(medLabelOf(d.when)))+(d.time?" "+esc(d.time):"")+medDatesHtml(d)+"</p>"; });
+    }
+    if(!l.length){
+      if(S.meds&&S.meds[m.id]) h+='<p class="small">'+esc(t("用药清单待补"))+"</p>";
+      else h+='<p class="small">'+esc(t("无用药记录"))+"</p>";
+    }
+    h+='<p style="margin:8px 0"><button type="button" class="ghost" onclick="openMedForm(\''+m.id+'\')">'+esc(t("＋ 添加药物"))+"</button></p>";
+  });
+  h+="</div>";
+  h+='<div class="notice">'+esc(t("这里只记录医生开好的药，吃了就打勾；不改剂量、不给用药建议。"))+"<br>"+esc(t("信息性建议：这些建议只是信息，不是医疗意见；如果您自己管理，请先与自己的医生沟通确认后再做。任何建议都不涉及开始、停用或更改药物。"))+"</div>";
+  return h;
+};
 render();
 </script>
 </body>
