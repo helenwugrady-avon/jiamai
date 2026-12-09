@@ -3981,5 +3981,35 @@ function resetDemo(){ confirmBox(t("恢复成最初的演示数据？您测试�
   render();
 })();
 </script>
+
+<script>
+// ================= v2.9_MUSE：底部导航加「首页」标签，共 4 个（首页 / 我的健康 / 家人健康 / 数据录入，同人生故事） =================
+// ---------- 当前标签高亮：欢迎页（首页）高亮「首页」，其余同 v2.7 ----------
+function activeNav(){
+  const v=view.tab;
+  if(v==="welcome"||v==="home") return "welcome";
+  if(v==="person") return view.personFrom251==="myhealth"?"myhealth":"family";
+  if(v==="freq"||v==="entry") return "upload";
+  if(v==="dash"||v==="tree"||v==="archive"||v==="setup") return "family";
+  if(v==="me"||v==="xq") return "myhealth";
+  if(v==="myhealth"||v==="family"||v==="upload") return v;
+  return "";
+}
+// ---------- 底部导航：正好 4 个带字标签（图标 + 文字，点中高亮） ----------
+function navRender(){
+  const NAVT=[["welcome","首页","home"],["myhealth","我的健康","heart"],["family","家人健康","users"],["upload","数据录入","pen"]];
+  let nav=$("#bottomnav"); if(!nav){ nav=document.createElement("nav"); nav.id="bottomnav"; document.body.appendChild(nav); }
+  const app=$("#app");
+  const tbh=($("#topbar")||{}).offsetHeight||60; document.documentElement.style.setProperty("--tb",tbh+"px");
+  nav.style.display="";
+  nav.setAttribute("aria-label",t("主要页面"));
+  const act=activeNav();
+  nav.innerHTML='<div class="inner">'+NAVT.map(x=>'<button type="button" data-nav="'+x[0]+'" class="'+(act===x[0]?"on":"")+'"'+(act===x[0]?' aria-current="page"':"")+' onclick="go(\''+x[0]+'\')">'+icon(x[2],30)+"<span>"+esc(t(x[1]))+"</span></button>").join("")+"</div>";
+  const nh=nav.offsetHeight||74; if(app) app.style.paddingBottom=(nh+96)+"px";
+  document.documentElement.style.setProperty("--nav",nh+"px");
+  fabRender();
+}
+navRender();
+</script>
 </body>
 </html>
