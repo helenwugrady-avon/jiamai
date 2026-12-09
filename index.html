@@ -3921,5 +3921,76 @@ function renderInner(){
 S=loadState(); ensureMe();
 render();
 </script>
+
+<script>
+// ================= v2.7_MUSE：底部导航改回 3 个标签（我的健康 / 家人健康 / 数据录入，同人生故事的标签栏样式） =================
+// ---------- 当前标签高亮：3 个标签，其余页面归到所属标签 ----------
+function activeNav(){
+  const v=view.tab;
+  if(v==="person") return view.personFrom251==="myhealth"?"myhealth":"family";
+  if(v==="freq"||v==="entry") return "upload";
+  if(v==="dash"||v==="tree"||v==="archive"||v==="setup") return "family";
+  if(v==="me"||v==="xq") return "myhealth";
+  if(v==="myhealth"||v==="family"||v==="upload") return v;
+  return "";
+}
+// ---------- 底部导航：正好 3 个带字标签（图标 + 文字，点中高亮）；欢迎页上隐藏 ----------
+function navRender(){
+  const NAVT=[["myhealth","我的健康","heart"],["family","家人健康","users"],["upload","数据录入","pen"]];
+  let nav=$("#bottomnav"); if(!nav){ nav=document.createElement("nav"); nav.id="bottomnav"; document.body.appendChild(nav); }
+  const app=$("#app");
+  const tbh=($("#topbar")||{}).offsetHeight||60; document.documentElement.style.setProperty("--tb",tbh+"px");
+  if(view.tab==="welcome"){
+    nav.style.display="none"; nav.innerHTML="";
+    document.documentElement.style.setProperty("--nav","0px");
+    if(app) app.style.paddingBottom="104px";
+    fabRender();
+    return;
+  }
+  nav.style.display="";
+  nav.setAttribute("aria-label",t("主要页面"));
+  const act=activeNav();
+  nav.innerHTML='<div class="inner">'+NAVT.map(x=>'<button type="button" data-nav="'+x[0]+'" class="'+(act===x[0]?"on":"")+'"'+(act===x[0]?' aria-current="page"':"")+' onclick="go(\''+x[0]+'\')">'+icon(x[2],30)+"<span>"+esc(t(x[1]))+"</span></button>").join("")+"</div>";
+  const nh=nav.offsetHeight||74; if(app) app.style.paddingBottom=(nh+96)+"px";
+  document.documentElement.style.setProperty("--nav",nh+"px");
+  fabRender();
+}
+// ---------- 跳转：旧名字归到新家（home 回欢迎页） ----------
+function go(tab){
+  const map={dash:"family",tree:"family",archive:"family",setup:"family",entry:"upload",me:"myhealth",home:"welcome"};
+  view.tab=map[tab]||tab;
+  render();
+}
+function leaveDemo(){ S.demo=false; save(); view.tab="welcome"; render(); }
+// ---------- 欢迎页：同 v2.6，只在「先看看演示」旁边加一个「我的故事」入口 ----------
+function welcomeHtml(){
+  const greet=t("您好，我是小青，家脉的小助手。");
+  const notdoc=t("我不是医生：不做诊断，不给用药或治疗建议。");
+  let h='<div class="hero"><div class="in"><h2 class="ht">'+t("一家人，一起种一棵健康树")+'</h2><p>'+t("把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒")+'</p></div></div>';
+  h+='<section class="helpercard" aria-label="'+esc(XQ_NAME())+'"><div class="helperhead"><span class="helperavatar" aria-hidden="true">'+esc(XQ_NAME().charAt(0))+'</span><span class="helpername">'+esc(XQ_NAME())+'</span><span class="xq-ai">'+esc(t("小助手"))+'</span></div>'
+    +'<p class="helperline">'+esc(greet)+'</p><p class="helperline">'+esc(notdoc)+'</p>'
+    +(ttsOK()?'<div class="helperbtns">'+speakBtn("welcome",greet+" "+notdoc,t("🔊 点这里，听小青说话"),"btn-big")+"</div>":"")
+    +"</section>";
+  h+='<div class="card welcomebtns">'
+    +'<p><button type="button" class="btn-big" onclick="go(\'myhealth\')">'+esc(t("我的健康"))+"</button></p>"
+    +'<p><button type="button" class="btn-big" onclick="go(\'family\')">'+esc(t("家人健康"))+"</button></p>"
+    +'<p><button type="button" class="btn-big" onclick="go(\'upload\')">'+esc(t("数据录入"))+"</button></p></div>";
+  h+=accountHtml();
+  h+='<p style="text-align:center"><button class="ghost" onclick="go(\'demo\')">'+t("先看看演示")+'</button> <button class="ghost" onclick="go(\'mystory\')">'+t("我的故事")+'</button></p>';
+  h+='<div class="card"><h2>'+t("显示")+'</h2><p><button type="button" class="ghost" onclick="toggleBig()">'+esc(t(BIG?"字变小":"字更大"))+'</button> <button type="button" class="ghost" onclick="toggleDark()">'+esc(t(DARK?"浅色":"深色"))+"</button></p></div>";
+  h+='<div class="card"><h2>'+t("怎么用")+'</h2><ol style="margin:6px 0 6px 22px;padding:0"><li>'+t("选人")+"</li><li>"+t("读报告或填写")+"</li><li>"+t("核对")+"</li></ol></div>";
+  return h;
+}
+// ---------- 恢复演示数据后回到欢迎页 ----------
+function resetDemo(){ confirmBox(t("恢复成最初的演示数据？您测试时加的内容会被清掉。"),t("确定恢复"),t("不恢复了"),()=>{ S=seed(); save(); FILES={}; saveFiles(); view={tab:"welcome",person:null,sysFilter:null,sysTab:null,freqMember:null,scrollSys:false}; render(); }); }
+// ---------- 起始页：?tab= 按新家归位；没有参数时先看欢迎页 ----------
+(function(){
+  let tp=null; try{ tp=new URLSearchParams(window.location.search).get("tab"); }catch(e){}
+  const m={me:"myhealth",myhealth:"myhealth",family:"family",entry:"upload",upload:"upload",home:"welcome",welcome:"welcome",demo:"demo",mystory:"mystory",settings:"settings",dash:"family",tree:"family",archive:"family",setup:"family"};
+  if(tp&&m[tp]) view.tab=m[tp];
+  else if(view.tab==="home") view.tab="welcome";
+  render();
+})();
+</script>
 </body>
 </html>
