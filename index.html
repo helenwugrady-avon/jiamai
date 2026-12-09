@@ -4011,5 +4011,35 @@ function navRender(){
 }
 navRender();
 </script>
+
+<script>
+// ================= v3.0_MUSE：欢迎页也展示演示（两位示范患者卡片，与演示页共用同一份渲染） =================
+// ---------- 演示区：标题卡 + 两位示范患者卡片（欢迎页与演示页共用，保证数值、标记、用药行完全一致） ----------
+function demoSectionHtml(){
+  const demo=S.members.filter(m=>m.id==="p1"||m.id==="p2");
+  const list=demo.length?demo:S.members.filter(m=>m.joined).slice(0,2);
+  return '<div class="card"><h2>'+t("演示（示范）")+'</h2><p>'+t("下面是两位示范患者的示例数据。")+" "+t("您自己的家人加入后，他们的健康页也会像这样显示。")+"</p></div>"
+  +list.map(personCard).join("");
+}
+// ---------- 演示页：同 v2.5.1，改为共用演示区 ----------
+function demoHtml(){ return demoSectionHtml(); }
+// ---------- 欢迎页：同 v2.7，在「先看看演示」按钮之后、显示卡之前插入同一份演示区 ----------
+function welcomeHtml(){
+  const greet=t("您好，我是小青，家脉的小助手。");
+  const notdoc=t("我不是医生：不做诊断，不给用药或治疗建议。");
+  let h='<div class="hero"><div class="in"><h2 class="ht">'+t("一家人，一起种一棵健康树")+'</h2><p>'+t("把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒")+'</p></div></div>';
+  h+='<section class="helpercard" aria-label="'+esc(XQ_NAME())+'"><div class="helperhead"><span class="helperavatar" aria-hidden="true">'+esc(XQ_NAME().charAt(0))+'</span><span class="helpername">'+esc(XQ_NAME())+'</span><span class="xq-ai">'+esc(t("小助手"))+'</span></div>'
+    +'<p class="helperline">'+esc(greet)+'</p><p class="helperline">'+esc(notdoc)+'</p>'
+    +(ttsOK()?'<div class="helperbtns">'+speakBtn("welcome",greet+" "+notdoc,t("🔊 点这里，听小青说话"),"btn-big")+"</div>":"")
+    +"</section>";
+  h+=accountHtml();
+  h+='<p style="text-align:center"><button class="ghost" onclick="go(\'demo\')">'+t("先看看演示")+'</button> <button class="ghost" onclick="go(\'mystory\')">'+t("我的故事")+'</button></p>';
+  h+=demoSectionHtml();
+  h+='<div class="card"><h2>'+t("显示")+'</h2><p><button type="button" class="ghost" onclick="toggleBig()">'+esc(t(BIG?"字变小":"字更大"))+'</button> <button type="button" class="ghost" onclick="toggleDark()">'+esc(t(DARK?"浅色":"深色"))+"</button></p></div>";
+  h+='<div class="card"><h2>'+t("怎么用")+'</h2><ol style="margin:6px 0 6px 22px;padding:0"><li>'+t("选人")+"</li><li>"+t("读报告或填写")+"</li><li>"+t("核对")+"</li></ol></div>";
+  return h;
+}
+render();
+</script>
 </body>
 </html>
