@@ -4296,5 +4296,52 @@ navRender=function(){
 navRender();
 render();
 </script>
+
+<style>
+/* ===== v3.3_MUSE：欢迎页顶部选择行 + 顶栏手机宽度（390px）收紧 ===== */
+.topchoices{margin:0 0 14px}
+.topchoices .langgroup{gap:8px}
+@media (max-width:480px){
+  #topbar .inner{padding:6px 10px;gap:4px 8px}
+  #topbar .sitename{font-size:18px;min-height:44px}
+  #topbar .sitename .en{font-size:11px}
+  #topbar .langgroup{gap:4px}
+  #topbar .langchip{font-size:15px!important;padding:0 9px!important;min-height:44px}
+}
+</style>
+
+<script>
+// ================= v3.3_MUSE：显示选择放到最上面——欢迎页内容第一行就是选择行（语言 · 深色/浅色 · 字更大），同人生故事首页；顶栏在手机宽度收紧（见上方样式） =================
+// ---------- 欢迎页顶部选择行：四种语言（setLang，立即换、记住 jiamai-lang-v1）＋ 深色/浅色（toggleDark / jiamai-dark）＋ 字更大/字变小（toggleBig / jiamai-big），全部沿用原来的开关，不新增状态 ----------
+function topChoicesHtml(){
+  let h='<section class="card topchoices" aria-label="'+esc(t("显示"))+'">'
+   +'<div class="langgroup" role="group" aria-label="'+esc(t("语言"))+'">'
+   +["zh","en","hi","es"].map(l=>'<button type="button" class="langchip'+(LANG===l?" on":"")+'" aria-pressed="'+(LANG===l)+'" onclick="setLang(\''+l+'\')">'+LANGNAME[l]+"</button>").join("")
+   +'<button type="button" class="langchip'+(DARK?" on":"")+'" onclick="toggleDark()" aria-pressed="'+DARK+'">🌙 '+esc(t(DARK?"浅色":"深色"))+'</button>'
+   +'<button type="button" class="langchip'+(BIG?" on":"")+'" onclick="toggleBig()" aria-pressed="'+BIG+'">A '+esc(t(BIG?"字变小":"字更大"))+'</button>'
+   +"</div></section>";
+  return h;
+}
+// ---------- 欢迎页：同 v3.1，只在最前面（标题栏正下方、横幅之上）加上面的选择行 ----------
+function welcomeHtml(){
+  const greet=t("您好，我是小青，家脉的小助手。");
+  const notdoc=t("我不是医生：不做诊断，不给用药或治疗建议。");
+  let h=topChoicesHtml()+'<div class="hero"><div class="in"><h2 class="ht">'+t("一家人，一起种一棵健康树")+'</h2><p>'+t("把全家人的健康记录，收进一棵树里：看变化 · 做汇总 · 到时提醒")+'</p></div></div>';
+  h+='<section class="helpercard" aria-label="'+esc(XQ_NAME())+'"><div class="helperhead"><span class="helperavatar" aria-hidden="true">'+esc(XQ_NAME().charAt(0))+'</span><span class="helpername">'+esc(XQ_NAME())+'</span><span class="xq-ai">'+esc(t("小助手"))+'</span></div>'
+    +'<p class="helperline">'+esc(greet)+'</p><p class="helperline">'+esc(notdoc)+'</p>'
+    +(ttsOK()?'<div class="helperbtns">'+speakBtn("welcome",greet+" "+notdoc,t("🔊 点这里，听小青说话"),"btn-big")+"</div>":"")
+    +"</section>";
+  h+=accountHtml();
+  h+='<p style="text-align:center"><button class="ghost" onclick="go(\'demo\')">'+t("先看看演示")+'</button> <button class="ghost" onclick="go(\'mystory\')">'+t("我的故事")+'</button></p>';
+  h+=demoSectionHtml();
+  h+='<div class="card"><h2>'+t("显示")+'</h2>'
+    +'<p style="margin:2px 0 6px">'+esc(t("语言"))+'</p>'
+    +'<div class="langgroup" role="group" aria-label="'+esc(t("语言"))+'">'+["zh","en","hi","es"].map(l=>'<button type="button" class="langchip'+(LANG===l?" on":"")+'" aria-pressed="'+(LANG===l)+'" onclick="setLang(\''+l+'\')">'+LANGNAME[l]+"</button>").join("")+"</div>"
+    +'<p><button type="button" class="ghost" onclick="toggleBig()">'+esc(t(BIG?"字变小":"字更大"))+'</button> <button type="button" class="ghost" onclick="toggleDark()">'+esc(t(DARK?"浅色":"深色"))+"</button></p></div>";
+  h+='<div class="card"><h2>'+t("怎么用")+'</h2><ol style="margin:6px 0 6px 22px;padding:0"><li>'+t("选人")+"</li><li>"+t("读报告或填写")+"</li><li>"+t("核对")+"</li></ol></div>";
+  return h;
+}
+render();
+</script>
 </body>
 </html>
