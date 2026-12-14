@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>家脉 · 家庭健康树（测试版 v3.14.10）</title>
+<title>家脉 · 家庭健康树（测试版 v3.14.11）</title>
 <meta name="description" content="家脉 · 家庭健康树 · 测试预览（示例数据）">
 <meta name="robots" content="noindex">
 <style>
@@ -368,7 +368,7 @@ body.dark .fnode.sel{background:#4a3a20}body.dark .consent,body.dark .hicard{bac
 <div class="langsw"><button data-l="zh" onclick="setLang('zh')">中文</button><button data-l="en" onclick="setLang('en')">English</button><button data-l="es" onclick="setLang('es')">Español</button><button data-l="hi" onclick="setLang('hi')">हिन्दी</button></div>
 </header>
 <main id="app"></main>
-<footer id="site-foot">家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。<br><span class="ver313">家脉 测试版 v3.14.10</span></footer>
+<footer id="site-foot">家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。<br><span class="ver313">家脉 测试版 v3.14.11</span></footer>
 <script src="demo-data.js"></script>
 <script>
 "use strict";
@@ -7939,6 +7939,784 @@ houseHtml36=function(){
 };
 try{ render(); }catch(e){}
 </script>
+<script>
+// ================= v3.14.11：多扇门，一份记录 =================
+// 家脉健康录入直接调用院后健康测试库（irnienajeojeuorimafh）的 yz_health_add。
+// 列表读 yz_health_records_v，身体图仍用原来的 holoHtml / twinHtml / openHolo / sysLevel / tierOf / autoTier，
+// 只把记录换成主库的行。全息分级的白话来自 yz_health_hologram，支柱来自 yz_health_by_pillar。
+// 体检没有单独的事件字段：同一次体检写在已有的 stage 上，形如 checkup:YYYY-MM-DD，再按这个和日期归组。没有改数据库。
+// 家庭故事和家谱仍只在家脉自己的存储里，不送出。没登录时，健康记录仍只在这台设备。
+"use strict";
+try{ const ADD31411={
+"en":{
+"家脉 测试版 v3.14.11":"Jiamai test version v3.14.11",
+"规划稿，待拍板":"Draft, not yet decided",
+"正式版待定":"The full version is not decided yet",
+"这个连接只开放给测试账号。":"This connection is only for test accounts.",
+"院后健康账号":"Yuanhou Health account",
+"连到院后健康":"Connect to Yuanhou Health",
+"连接我的健康记录":"Connect my health record",
+"还没登录时，健康记录先存在这台设备里。登录并连上以后，在这里录入会直接存进院后健康的同一份记录，家脉不再另存一份。":"Until you sign in, health records stay on this device. After you sign in and connect, what you enter here is saved straight into the same Yuanhou Health record. Jiamai does not keep a second copy.",
+"家庭故事和家谱只留在家脉，不会送出去。":"Family stories and the family tree stay in Jiamai and are never sent.",
+"筛查提示，不是诊断；只做就医协助。":"A screening hint, not a diagnosis. We only help with getting care.",
+"部分记录未授权":"Some records are not authorized",
+"退出院后健康账号":"Sign out of Yuanhou Health",
+"认领口令":"Claim code",
+"出生年份":"Year of birth",
+"连接":"Connect",
+"填入示例·孙奶奶":"Fill in the sample: Grandma Sun",
+"已连接":"Connected",
+"换一位":"Choose another person",
+"一次录入这次体检":"Enter this whole checkup",
+"保存这次体检":"Save this checkup",
+"全部记录":"All records",
+"按系统看":"By body system",
+"按一次体检看":"By checkup",
+"按生活方式与支柱看":"By lifestyle and pillars",
+"这次体检还没有化验记录。":"This checkup has no lab rows yet.",
+"还没有记录。":"No records yet.",
+"正在存进院后健康的同一份记录…":"Saving into the shared Yuanhou Health record…",
+"已存进院后健康的同一份记录。":"Saved into the shared Yuanhou Health record.",
+"现在没有网络，请联网后再保存。这条没有存上。":"No network right now. Please connect and save again. This was not saved.",
+"请先登录院后健康账号，再保存到主记录。":"Please sign in to Yuanhou Health before saving to the main record.",
+"请先点选要连接的人。":"Please choose the person to connect.",
+"示意图，不是照片":"An illustration, not a photo",
+"给已连接的人录入":"Enter data for the connected person",
+"常用指标":"Usual measures",
+"记下到已连接的人":"Save to the connected person",
+"看这台设备上的演示":"See the demo stored on this device",
+"回到已连接的记录":"Back to the connected record",
+"方示范（本人）":"Fang Shifan (the person)",
+"示例·王丽（家人）":"Wang Li (family)",
+"试用密码都是 Demo1234。点一下就进入。请只填虚构资料。":"The trial password is Demo1234. One tap signs you in. Please enter fictional data only.",
+"房子里已经有的记录，连上以后会出现在下面。":"Records a house already entered show up below once you connect.",
+"同一次体检用日期归在一起（记在已有的 stage 字段，没有另建表）。":"One checkup is grouped by its date (stored in the existing stage field; no new table).",
+"这条没有存上。":"This was not saved.",
+"没有这个认领口令。":"That claim code was not found.",
+"出生年份对不上，请再看一次。":"The year of birth does not match. Please check it.",
+"请先登录，再保存。":"Please sign in, then save."
+},
+"es":{
+"家脉 测试版 v3.14.11":"Jiamai, versión de prueba v3.14.11",
+"规划稿，待拍板":"Borrador, pendiente de decisión",
+"正式版待定":"La versión definitiva aún no está decidida",
+"这个连接只开放给测试账号。":"Esta conexión es solo para cuentas de prueba.",
+"院后健康账号":"Cuenta de Yuanhou Health",
+"连到院后健康":"Conectar con Yuanhou Health",
+"连接我的健康记录":"Conectar mi registro de salud",
+"还没登录时，健康记录先存在这台设备里。登录并连上以后，在这里录入会直接存进院后健康的同一份记录，家脉不再另存一份。":"Sin entrar, los registros de salud se quedan en este aparato. Al entrar y conectar, lo que anote aquí se guarda en el mismo registro de Yuanhou Health. Jiamai no guarda otra copia.",
+"家庭故事和家谱只留在家脉，不会送出去。":"Las historias y el árbol familiar se quedan en Jiamai y no se envían.",
+"筛查提示，不是诊断；只做就医协助。":"Aviso de cribado, no es un diagnóstico. Solo ayudamos a conseguir atención.",
+"部分记录未授权":"Parte de los registros no está autorizada",
+"退出院后健康账号":"Salir de Yuanhou Health",
+"认领口令":"Código de reclamación",
+"出生年份":"Año de nacimiento",
+"连接":"Conectar",
+"填入示例·孙奶奶":"Rellenar el ejemplo: abuela Sun",
+"已连接":"Conectado",
+"换一位":"Elegir a otra persona",
+"一次录入这次体检":"Anotar todo este chequeo",
+"保存这次体检":"Guardar este chequeo",
+"全部记录":"Todos los registros",
+"按系统看":"Por sistema del cuerpo",
+"按一次体检看":"Por chequeo",
+"按生活方式与支柱看":"Por hábitos y pilares",
+"这次体检还没有化验记录。":"Este chequeo aún no tiene análisis.",
+"还没有记录。":"Aún no hay registros.",
+"正在存进院后健康的同一份记录…":"Guardando en el mismo registro de Yuanhou Health…",
+"已存进院后健康的同一份记录。":"Guardado en el mismo registro de Yuanhou Health.",
+"现在没有网络，请联网后再保存。这条没有存上。":"Ahora no hay red. Conéctese y vuelva a guardar. Esto no se guardó.",
+"请先登录院后健康账号，再保存到主记录。":"Entre primero en Yuanhou Health antes de guardar en el registro principal.",
+"请先点选要连接的人。":"Elija primero a la persona que quiere conectar.",
+"示意图，不是照片":"Una ilustración, no una foto",
+"给已连接的人录入":"Anotar datos de la persona conectada",
+"常用指标":"Valores habituales",
+"记下到已连接的人":"Guardar en la persona conectada",
+"看这台设备上的演示":"Ver la demostración de este aparato",
+"回到已连接的记录":"Volver al registro conectado",
+"方示范（本人）":"Fang Shifan (la persona)",
+"示例·王丽（家人）":"Wang Li (familia)",
+"试用密码都是 Demo1234。点一下就进入。请只填虚构资料。":"La contraseña de prueba es Demo1234. Un toque y entra. Use solo datos ficticios.",
+"房子里已经有的记录，连上以后会出现在下面。":"Los registros que una casa ya anotó aparecen abajo al conectar.",
+"同一次体检用日期归在一起（记在已有的 stage 字段，没有另建表）。":"Un mismo chequeo se agrupa por fecha (en el campo stage que ya existe; no hay tabla nueva).",
+"这条没有存上。":"Esto no se guardó.",
+"没有这个认领口令。":"No existe ese código.",
+"出生年份对不上，请再看一次。":"El año de nacimiento no coincide. Revíselo.",
+"请先登录，再保存。":"Entre primero y luego guarde."
+},
+"hi":{
+"家脉 测试版 v3.14.11":"जियामाई परीक्षण संस्करण v3.14.11",
+"规划稿，待拍板":"मसौदा, अभी तय नहीं",
+"正式版待定":"असली संस्करण अभी तय नहीं",
+"这个连接只开放给测试账号。":"यह कनेक्शन केवल परीक्षण खातों के लिए है।",
+"院后健康账号":"युआनहोउ स्वास्थ्य खाता",
+"连到院后健康":"युआनहोउ स्वास्थ्य से जोड़ें",
+"连接我的健康记录":"मेरा स्वास्थ्य रिकॉर्ड जोड़ें",
+"还没登录时，健康记录先存在这台设备里。登录并连上以后，在这里录入会直接存进院后健康的同一份记录，家脉不再另存一份。":"साइन इन से पहले स्वास्थ्य रिकॉर्ड इसी डिवाइस पर रहते हैं। साइन इन और जोड़ने के बाद यहाँ दर्ज बात उसी युआनहोउ स्वास्थ्य रिकॉर्ड में जाती है। जियामाई दूसरी प्रति नहीं रखता।",
+"家庭故事和家谱只留在家脉，不会送出去。":"पारिवारिक कहानियाँ और वंश-वृक्ष जियामाई में ही रहते हैं, भेजे नहीं जाते।",
+"筛查提示，不是诊断；只做就医协助。":"यह जाँच का संकेत है, निदान नहीं। हम केवल इलाज तक पहुँचने में मदद करते हैं।",
+"部分记录未授权":"कुछ रिकॉर्ड अधिकृत नहीं हैं",
+"退出院后健康账号":"युआनहोउ स्वास्थ्य से साइन आउट",
+"认领口令":"दावा कोड",
+"出生年份":"जन्म वर्ष",
+"连接":"जोड़ें",
+"填入示例·孙奶奶":"नमूना भरें: दादी सुन",
+"已连接":"जुड़ गया",
+"换一位":"दूसरा व्यक्ति चुनें",
+"一次录入这次体检":"यह पूरी जाँच एक साथ दर्ज करें",
+"保存这次体检":"यह जाँच सहेजें",
+"全部记录":"सभी रिकॉर्ड",
+"按系统看":"शरीर के तंत्र के अनुसार",
+"按一次体检看":"जाँच के अनुसार",
+"按生活方式与支柱看":"आदत और स्तंभ के अनुसार",
+"这次体检还没有化验记录。":"इस जाँच में अभी कोई लैब पंक्ति नहीं है।",
+"还没有记录。":"अभी कोई रिकॉर्ड नहीं।",
+"正在存进院后健康的同一份记录…":"उसी युआनहोउ स्वास्थ्य रिकॉर्ड में सहेजा जा रहा है…",
+"已存进院后健康的同一份记录。":"उसी युआनहोउ स्वास्थ्य रिकॉर्ड में सहेज लिया गया।",
+"现在没有网络，请联网后再保存。这条没有存上。":"अभी नेटवर्क नहीं है। जुड़कर फिर सहेजें। यह सहेजा नहीं गया।",
+"请先登录院后健康账号，再保存到主记录。":"मुख्य रिकॉर्ड में सहेजने से पहले युआनहोउ स्वास्थ्य में साइन इन करें।",
+"请先点选要连接的人。":"पहले उस व्यक्ति को चुनें जिसे जोड़ना है।",
+"示意图，不是照片":"चित्रण है, फ़ोटो नहीं",
+"给已连接的人录入":"जुड़े व्यक्ति का डेटा दर्ज करें",
+"常用指标":"आम माप",
+"记下到已连接的人":"जुड़े व्यक्ति पर दर्ज करें",
+"看这台设备上的演示":"इस डिवाइस का डेमो देखें",
+"回到已连接的记录":"जुड़े रिकॉर्ड पर वापस",
+"方示范（本人）":"फांग शिफ़ान (स्वयं)",
+"示例·王丽（家人）":"वांग ली (परिवार)",
+"试用密码都是 Demo1234。点一下就进入。请只填虚构资料。":"परीक्षण पासवर्ड Demo1234 है। एक बार दबाने पर प्रवेश। केवल काल्पनिक जानकारी भरें।",
+"房子里已经有的记录，连上以后会出现在下面。":"घर में पहले से दर्ज रिकॉर्ड जुड़ने के बाद नीचे दिखते हैं।",
+"同一次体检用日期归在一起（记在已有的 stage 字段，没有另建表）。":"एक जाँच तारीख से एक साथ रहती है (मौजूदा stage फ़ील्ड में; नई तालिका नहीं)।",
+"这条没有存上。":"यह सहेजा नहीं गया।",
+"没有这个认领口令。":"यह दावा कोड नहीं मिला।",
+"出生年份对不上，请再看一次。":"जन्म वर्ष मेल नहीं खाता। फिर देखें।",
+"请先登录，再保存。":"पहले साइन इन करें, फिर सहेजें।"
+}};
+Object.keys(ADD31411).forEach(function(l){ if(I18N[l]) Object.assign(I18N[l], ADD31411[l]); }); }catch(e){}
+
+const YH_URL="https://irnienajeojeuorimafh.supabase.co";
+const YH_KEY="sb_publishable_0LNhU4J_kEWdpSyolmxVtQ_rHcRbu3f";
+const YH_PLAIN={high:"请尽快就医咨询",mid:"建议复查",low:"需要留意",ok:"正常",info:"仅记录",none:"暂无记录"};
+const YH_HOUSE={"INS-0005":"我的家","INS-0004":"健康驿站","INS-0003":"社区养老小院","INS-0002":"养老院","INS-0006":"养老院"};
+const YH_PNAME={nutrition:"营养",movement:"运动",sleep:"睡眠",stress:"减压",connection:"联结",avoid_risk:"避免危害",cognition:"认知·脑健康",other:"其他"};
+const YH_ALIAS={"脉搏":"心率","血糖":"空腹血糖","高压":"收缩压","低压":"舒张压"};
+const YH_ITEMS=[
+["sbp","收缩压","other","心血管系统","体检生化","vital"],
+["dbp","舒张压","other","心血管系统","体检生化","vital"],
+["fbg","空腹血糖","nutrition","内分泌与代谢","体检生化","lab"],
+["hba1c","糖化血红蛋白","nutrition","内分泌与代谢","体检生化","lab"],
+["weight","体重","nutrition","内分泌与代谢","身体成分","vital"],
+["waist","腰围","nutrition","内分泌与代谢","身体成分","vital"],
+["ldl","低密度脂蛋白","nutrition","心血管系统","体检生化","lab"],
+["tg","甘油三酯","nutrition","心血管系统","体检生化","lab"],
+["grip","握力","movement","骨骼肌肉系统","体能测试","vital"],
+["steps","步数","movement","骨骼肌肉系统","生活方式","lifestyle"],
+["phq9","PHQ-9","stress","心理与情绪","心理测评","scale"],
+["gad7","GAD-7","stress","心理与情绪","心理测评","scale"],
+["psqi","睡眠评估（PSQI）","sleep","睡眠","心理测评","scale"],
+["sleep_h","睡眠时长","sleep","睡眠","生活方式","lifestyle"],
+["smoke","吸烟","avoid_risk","呼吸系统","生活方式","lifestyle"],
+["alcohol","饮酒","avoid_risk","消化系统","生活方式","lifestyle"],
+["lonely","孤独感（UCLA-3）","connection","心理与情绪","心理测评","scale"],
+["social_act","每周社交活动","connection","心理与情绪","生活方式","lifestyle"],
+["minicog","Mini-Cog 认知筛查","cognition","神经与认知","心理测评","assessment"],
+["morse","Morse 跌倒风险","movement","骨骼肌肉系统","体能测试","assessment"],
+["barthel","Barthel 日常生活能力","other","骨骼肌肉系统","体能测试","assessment"],
+["b12","维生素B12","nutrition","营养","体检生化","lab"],
+["bmd","骨密度T值","movement","骨骼肌肉系统","体检生化","lab"],
+["bmi","BMI","nutrition","内分泌与代谢","身体成分","vital"],
+["hr","心率","other","心血管系统","体检生化","vital"],
+["temp","体温","other","呼吸系统","体检生化","vital"],
+["spo2","血氧饱和度","other","呼吸系统","体检生化","vital"],
+["ppg","餐后血糖","nutrition","内分泌与代谢","体检生化","lab"],
+["hba1c_a1c","糖化血红蛋白（A1C)","nutrition","内分泌与代谢","体检生化","lab"],
+["tc","总胆固醇","nutrition","心血管系统","体检生化","lab"],
+["hdl","高密度脂蛋白","nutrition","心血管系统","体检生化","lab"],
+["ua","尿酸","nutrition","内分泌与代谢","体检生化","lab"],
+["cr","肌酐","other","肾脏与泌尿系统","体检生化","lab"],
+["hb","血红蛋白","nutrition","血液系统","体检生化","lab"],
+["vitd","25-羟维生素D","nutrition","营养","体检生化","lab"]
+];
+const YH_BY_NAME={};
+YH_ITEMS.forEach(function(it){ YH_BY_NAME[it[1]]={code:it[0],pillar:it[2],system:it[3],dim:it[4],kind:it[5]}; });
+
+const YH={ sb:null, user:null, people:[], access:[], personId:"", person:null, recs:[], holo:null, pillars:null,
+  msg:"", msgOk:false, busy:false, showLocal:false, plain:false, plainBySys:{}, booted:false };
+function yhIsTestEmail(email){
+  const e=String(email||"").trim().toLowerCase();
+  return e.endsWith("@test.yuanhou.local")||e.endsWith("@test.local");
+}
+function yhRealFamily(){
+  const e=String((typeof JM35!=="undefined"&&JM35.user&&JM35.user.email)||"").trim().toLowerCase();
+  if(!e) return false;
+  return !yhIsTestEmail(e);
+}
+function yhTestUser(){ return !!(YH.user&&yhIsTestEmail(YH.user.email)&&!yhRealFamily()); }
+function yhAllowUi(){
+  if(yhRealFamily()) return false;
+  if(typeof JM35!=="undefined"&&JM35_ON&&JM35.loading&&!JM35.sbReady&&!JM35.sbFailed) return false;
+  return true;
+}
+function yhStoredEmail(){
+  try{
+    const raw=localStorage.getItem("jiamai-yh-auth-v1");
+    if(!raw) return "";
+    const o=JSON.parse(raw);
+    return (o&&o.user&&o.user.email)||(o&&o.currentSession&&o.currentSession.user&&o.currentSession.user.email)||"";
+  }catch(e){ return ""; }
+}
+function yhDropLink(){
+  YH.user=null; YH.people=[]; YH.person=null; YH.personId=""; YH.recs=[]; YH.holo=null; YH.pillars=null; YH.msg=""; YH.showLocal=false;
+  if(typeof view!=="undefined"&&view.person==="yhlink"){ view.tab="myhealth"; view.person=null; }
+}
+
+function yhVirtual(){
+  const p=YH.person; if(!p) return null;
+  const sex=p.sex==="f"?"女":(p.sex==="m"?"男":"");
+  const age=p.birth_year?(2026-Number(p.birth_year)):null;
+  return {id:"yhlink", label:p.display_name, sex:sex, age:(age>0&&age<130)?age:null, gen:2, joined:true, rel:"", side:"", yhNo:p.yh_no||""};
+}
+const _memberYh=member;
+member=function(id){ if(id==="yhlink") return yhVirtual(); return _memberYh(id); };
+
+function yhLinked(){ return !!(yhTestUser()&&YH.personId&&YH.person); }
+function yhRecsOf(id, checkedOnly){
+  const rows=(YH.recs||[]).filter(function(r){ return !checkedOnly||r.checked; });
+  return rows;
+}
+const _recsYh=recs;
+recs=function(id, checkedOnly){ if(id==="yhlink") return yhRecsOf(id, checkedOnly); return _recsYh(id, checkedOnly); };
+const _pendYh=pendRecs;
+pendRecs=function(id){
+  if(id==="yhlink") return (YH.recs||[]).filter(function(r){ return !r.checked&&!isUnreadable(r.value)&&String(r.value||"").trim(); });
+  return _pendYh(id);
+};
+
+const _tierTextYh=tierText;
+tierText=function(r){ if(r&&r.tierPlain&&(r.member==="yhlink"||r.yhFromDb)) return r.tierPlain; return _tierTextYh(r); };
+const _tierTagYh=tierTag;
+tierTag=function(tr, short){
+  if(YH.plain&&YH_PLAIN[tr]) return '<span class="ttag t-'+tr+'"><span class="tsym">'+(TIER_SYM[tr]||"")+"</span>"+esc(YH_PLAIN[tr])+"</span>";
+  return _tierTagYh(tr, short);
+};
+const _levelWordYh=levelWord;
+levelWord=function(lvl){ if(YH.plain&&YH_PLAIN[lvl]) return YH_PLAIN[lvl]; return _levelWordYh(lvl); };
+const _sysWordYh=sysWord314;
+sysWord314=function(id, sys, L){
+  if((id==="yhlink"||YH.plain)&&YH.plainBySys&&YH.plainBySys[sys]) return YH.plainBySys[sys];
+  if(YH.plain&&YH_PLAIN[L]) return YH_PLAIN[L];
+  return _sysWordYh(id, sys, L);
+};
+
+function yhScrub(s){
+  return String(s||"")
+    .split("AI 生成示意图 · 非真人").join("示意图，不是照片")
+    .split("AI-generated illustration · not a real person").join("An illustration, not a photo")
+    .split("Ilustración generada por IA · no es una persona real").join("Ilustración, no es una foto")
+    .split("AI से बना चित्र · असली व्यक्ति नहीं").join("चित्रण है, फ़ोटो नहीं")
+    .split("数字孪生").join("身体图")
+    .split("Digital Twin").join("Body picture")
+    .split("Gemelo digital").join("Figura del cuerpo")
+    .split("डिजिटल ट्विन").join("शरीर का चित्र");
+}
+const _holoHtmlYh=holoHtml;
+holoHtml=function(){ return yhScrub(_holoHtmlYh.apply(this, arguments)); };
+const _openHoloYh=openHolo;
+openHolo=function(id, s){
+  const prev=YH.plain; YH.plain=(id==="yhlink");
+  _openHoloYh(id, s);
+  YH.plain=prev;
+  try{
+    const say=document.querySelector("#modal .holo-say");
+    if(say&&say.textContent.indexOf("筛查提示")<0) say.textContent=say.textContent.replace(/\s*$/,"")+" "+t("筛查提示，不是诊断；只做就医协助。");
+  }catch(e){}
+};
+
+function yhErr(e){
+  const m=String((e&&(e.message||e.details||e.hint))||e||"");
+  if(/Failed to fetch|NetworkError|network|Load failed/i.test(m)) return t("现在没有网络，请联网后再保存。这条没有存上。");
+  const map={
+    not_signed_in:t("请先登录，再保存。"),
+    claim_not_found:t("没有这个认领口令。"),
+    identity_check_failed:t("出生年份对不上，请再看一次。"),
+    no_access:t("没有查看权限。"),
+    role_not_allowed:t("这个身份不能做这件事。"),
+    unknown_item:t("这条没有存上。")
+  };
+  const key=m.replace(/^.*?(not_signed_in|claim_not_found|identity_check_failed|no_access|role_not_allowed|unknown_item).*$/,"$1");
+  if(map[key]) return map[key];
+  if(map[m]) return map[m];
+  return t("这条没有存上。");
+}
+
+function yhMapRow(row){
+  const date=row.recorded_on?String(row.recorded_on).slice(0,10):"";
+  return {
+    member:"yhlink", yhId:row.id, yhFromDb:true, seedRec:false,
+    name:row.name||"", value:row.value==null?"":String(row.value), unit:row.unit||"", ref:row.ref||"", flag:row.flag||"",
+    dim:row.dim||"", system:(SYSTEMS.indexOf(row.system)>=0?row.system:(row.system||"")),
+    date:date, source:row.source_label||row.source||"", by:row.entered_by_name||row.source_label||"",
+    checked:row.checked!==false, tierSet:row.tier||"", tierPlain:row.tier_plain||"",
+    pillar:row.pillar||"other", pillarName:row.pillar_name||YH_PNAME[row.pillar]||"其他",
+    stage:row.stage||"", record_type:row.record_type||"", time:""
+  };
+}
+
+function yhApplyHolo(h){
+  YH.holo=h||null; YH.plainBySys={};
+  const systems=(h&&h.systems)||[];
+  systems.forEach(function(s){
+    if(s&&s.system) YH.plainBySys[s.system]=s.level_plain||s.label||"";
+  });
+}
+
+async function yhRefresh(){
+  if(!yhTestUser()||!YH.sb||!YH.personId){ YH.recs=[]; YH.person=null; return; }
+  YH.person=(YH.people||[]).filter(function(p){ return p.id===YH.personId; })[0]||YH.person;
+  const rec=await YH.sb.from("yz_health_records_v").select("*").eq("person_id", YH.personId);
+  if(rec.error) throw rec.error;
+  YH.recs=(rec.data||[]).map(yhMapRow);
+  const holo=await YH.sb.rpc("yz_health_hologram",{person:YH.personId});
+  if(holo.error) throw holo.error;
+  yhApplyHolo(holo.data);
+  const pil=await YH.sb.rpc("yz_health_by_pillar",{person:YH.personId});
+  if(pil.error) throw pil.error;
+  YH.pillars=pil.data||null;
+}
+
+async function yhLoadPeople(){
+  if(!yhTestUser()||!YH.sb){ YH.people=[]; return; }
+  const acc=await YH.sb.from("yz_access").select("person_id,kind");
+  if(acc.error) throw acc.error;
+  YH.access=acc.data||[];
+  const ids=YH.access.map(function(a){ return a.person_id; }).filter(Boolean);
+  if(!ids.length){ YH.people=[]; return; }
+  const pe=await YH.sb.from("yz_people").select("id,yh_no,display_name,sex,birth_year,institution_id").in("id", ids).is("deleted_at", null);
+  if(pe.error) throw pe.error;
+  YH.people=pe.data||[];
+  let saved=""; try{ saved=localStorage.getItem("jiamai-yh-person")||""; }catch(e){}
+  if(saved&&YH.people.some(function(p){ return p.id===saved; })) YH.personId=saved;
+  else if(YH.people.length===1) YH.personId=YH.people[0].id;
+  else YH.personId="";
+  YH.person=YH.people.filter(function(p){ return p.id===YH.personId; })[0]||null;
+  if(YH.personId) await yhRefresh();
+}
+
+function yhEnsureClient(done){
+  if(yhRealFamily()) return;
+  function start(){
+    try{
+      if(!YH.sb) YH.sb=window.supabase.createClient(YH_URL, YH_KEY, {auth:{persistSession:true, storageKey:"jiamai-yh-auth-v1", autoRefreshToken:true}});
+    }catch(e){ YH.msg=t("现在没有网络，请联网后再保存。这条没有存上。"); YH.msgOk=false; render(); return; }
+    done();
+  }
+  if(window.supabase&&window.supabase.createClient) start();
+  else {
+    const existing=document.querySelector('script[src="lib/supabase.min.js"]');
+    const fail=function(){ YH.msg=t("现在没有网络，请联网后再保存。这条没有存上。"); YH.msgOk=false; render(); };
+    if(existing){ existing.addEventListener("load", start); existing.addEventListener("error", fail); }
+    else {
+      const s=document.createElement("script"); s.src="lib/supabase.min.js"; s.async=true;
+      s.onload=start; s.onerror=fail; document.head.appendChild(s);
+    }
+  }
+}
+function yhMaybeBoot(){
+  if(YH.booted||yhRealFamily()) return;
+  if(typeof JM35!=="undefined"&&JM35_ON&&JM35.loading&&!JM35.sbReady&&!JM35.sbFailed) return;
+  const email=yhStoredEmail();
+  if(!yhIsTestEmail(email)){
+    if(email){ try{ localStorage.removeItem("jiamai-yh-auth-v1"); localStorage.removeItem("jiamai-yh-person"); }catch(e){} }
+    YH.booted=true;
+    return;
+  }
+  YH.booted=true;
+  yhEnsureClient(function(){
+    YH.sb.auth.getSession().then(function(r){
+      if(yhRealFamily()) return;
+      const user=r&&r.data&&r.data.session?r.data.session.user:null;
+      if(!user||!yhIsTestEmail(user.email)){ YH.user=null; return; }
+      YH.user=user;
+      yhLoadPeople().then(function(){ render(); }).catch(function(e){ YH.msg=yhErr(e); YH.msgOk=false; render(); });
+    }).catch(function(){});
+  });
+}
+
+function yhSignIn(login){
+  if(yhRealFamily()) return;
+  const email=login.indexOf("@")>0?login:(login+"@test.yuanhou.local");
+  if(!yhIsTestEmail(email)){
+    YH.msg=t("这个连接只开放给测试账号。"); YH.msgOk=false; render(); return;
+  }
+  const passEl=document.getElementById("yh-pass");
+  const pass=(login==="patient"||login==="family1")?"Demo1234":String((passEl&&passEl.value)||"");
+  yhEnsureClient(function(){
+    YH.busy=true; YH.msg=""; YH.msgOk=true; render();
+    YH.sb.auth.signInWithPassword({email:email, password:pass||"Demo1234"}).then(function(res){
+      YH.busy=false;
+      if(yhRealFamily()){ yhDropLink(); render(); return; }
+      if(res.error){ YH.msg=t("请先登录，再保存。"); YH.msgOk=false; render(); return; }
+      const user=res.data&&res.data.session?res.data.session.user:null;
+      if(!user||!yhIsTestEmail(user.email)){
+        YH.user=null;
+        if(YH.sb) YH.sb.auth.signOut().catch(function(){});
+        YH.msg=t("这个连接只开放给测试账号。"); YH.msgOk=false; render(); return;
+      }
+      YH.user=user; YH.showLocal=false; YH.booted=true;
+      yhLoadPeople().then(function(){ YH.msg=t("已连接"); YH.msgOk=true; render(); }).catch(function(e){ YH.msg=yhErr(e); YH.msgOk=false; render(); });
+    }).catch(function(e){ YH.busy=false; YH.msg=yhErr(e); YH.msgOk=false; render(); });
+  });
+}
+function yhSignInForm(){
+  const email=String((document.getElementById("yh-email")||{}).value||"").trim();
+  if(!email){ yhSignIn("patient"); return; }
+  yhSignIn(email);
+}
+function yhSignOut(){
+  YH.user=null; YH.people=[]; YH.person=null; YH.personId=""; YH.recs=[]; YH.holo=null; YH.pillars=null; YH.msg="";
+  try{ localStorage.removeItem("jiamai-yh-person"); }catch(e){}
+  if(YH.sb) YH.sb.auth.signOut().catch(function(){});
+  if(view.person==="yhlink") view.tab="myhealth";
+  render();
+}
+function yhPick(id){
+  if(!yhTestUser()) return;
+  YH.personId=id; YH.showLocal=false;
+  try{ localStorage.setItem("jiamai-yh-person", id); }catch(e){}
+  YH.busy=true; YH.msg="";
+  yhRefresh().then(function(){ YH.busy=false; YH.person=YH.people.filter(function(p){ return p.id===id; })[0]||YH.person; YH.msg=t("已连接"); YH.msgOk=true; if(view.tab!=="upload"&&view.tab!=="meds") view.tab="myhealth"; render(); })
+    .catch(function(e){ YH.busy=false; YH.msg=yhErr(e); YH.msgOk=false; render(); });
+}
+function yhFillSun(){
+  const tok=document.getElementById("yh-token"), yr=document.getElementById("yh-year");
+  if(tok) tok.value="YZ-DEMO-XY01";
+  if(yr) yr.value="1945";
+}
+function yhClaim(){
+  if(!yhTestUser()){ YH.msg=t("请先登录，再保存。"); YH.msgOk=false; render(); return; }
+  const token=String((document.getElementById("yh-token")||{}).value||"").trim();
+  const year=parseInt(String((document.getElementById("yh-year")||{}).value||"").trim(),10);
+  if(!token){ YH.msg=t("没有这个认领口令。"); YH.msgOk=false; render(); return; }
+  if(!(year>1900&&year<2100)){ YH.msg=t("出生年份对不上，请再看一次。"); YH.msgOk=false; render(); return; }
+  YH.busy=true;
+  YH.sb.rpc("yz_claim",{token:token, birth_year:year}).then(function(res){
+    if(res.error){ YH.busy=false; YH.msg=yhErr(res.error); YH.msgOk=false; render(); return; }
+    const id=res.data&&res.data.id;
+    yhLoadPeople().then(function(){
+      YH.busy=false;
+      if(id) yhPick(id); else { YH.msg=t("已连接"); YH.msgOk=true; render(); }
+    }).catch(function(e){ YH.busy=false; YH.msg=yhErr(e); YH.msgOk=false; render(); });
+  }).catch(function(e){ YH.busy=false; YH.msg=yhErr(e); YH.msgOk=false; render(); });
+}
+function yhShowLocal(on){ YH.showLocal=!!on; view.tab="myhealth"; render(); }
+
+function yhCardHtml(){
+  if(!yhAllowUi()) return "";
+  let h='<div class="card yh-card"><p class="kicker">'+esc(t("规划稿，待拍板"))+"</p><h2>"+esc(t("院后健康账号"))+"</h2>";
+  h+='<p class="small">'+esc(t("还没登录时，健康记录先存在这台设备里。登录并连上以后，在这里录入会直接存进院后健康的同一份记录，家脉不再另存一份。"))+"</p>";
+  h+='<p class="small">'+esc(t("家庭故事和家谱只留在家脉，不会送出去。"))+"</p>";
+  h+='<p><b>'+esc(t("筛查提示，不是诊断；只做就医协助。"))+"</b></p>";
+  if(YH.msg) h+='<p class="'+(YH.msgOk?"":"notice")+'">'+esc(YH.msg)+"</p>";
+  if(!YH.user){
+    h+='<p class="small">'+esc(t("试用密码都是 Demo1234。点一下就进入。请只填虚构资料。"))+"</p>";
+    h+='<p><button type="button" class="btn-big" onclick="yhSignIn(\'patient\')">'+esc(t("方示范（本人）"))+'</button> <button type="button" class="btn-big" onclick="yhSignIn(\'family1\')">'+esc(t("示例·王丽（家人）"))+"</button></p>";
+    h+='<label>'+esc(t("邮箱"))+'</label><input id="yh-email" autocomplete="username" placeholder="patient@test.yuanhou.local">';
+    h+='<label>'+esc(t("密码"))+'</label><input id="yh-pass" type="password" autocomplete="current-password" value="Demo1234">';
+    h+='<p><button type="button" class="bigbtn" onclick="yhSignInForm()">'+esc(t("连到院后健康"))+"</button></p>";
+  } else {
+    h+='<h3>'+esc(t("连接我的健康记录"))+"</h3>";
+    h+='<p class="small">'+esc(t("房子里已经有的记录，连上以后会出现在下面。"))+"</p>";
+    if(YH.people&&YH.people.length){
+      h+="<p>"+YH.people.map(function(p){
+        const house=YH_HOUSE[p.institution_id]||"";
+        const on=p.id===YH.personId;
+        return '<button type="button" class="'+(on?"":"soft")+'" onclick="yhPick('+jsq(p.id)+')">'+(on?esc(t("已连接"))+" · ":"")+esc(p.display_name)+(p.yh_no?" "+esc(p.yh_no):"")+(house?" · "+esc(house):"")+"</button>";
+      }).join(" ")+"</p>";
+    } else h+='<p class="small">'+esc(t("请先点选要连接的人。"))+"</p>";
+    h+='<h3>'+esc(t("正式版待定"))+"</h3>";
+    h+='<label>'+esc(t("认领口令"))+'</label><input id="yh-token" autocomplete="off">';
+    h+='<label>'+esc(t("出生年份"))+'</label><input id="yh-year" inputmode="numeric" autocomplete="off">';
+    h+='<p><button type="button" class="bigbtn" onclick="yhClaim()">'+esc(t("连接"))+'</button> <button type="button" class="ghost" onclick="yhFillSun()">'+esc(t("填入示例·孙奶奶"))+"</button></p>";
+    if(yhLinked()){
+      h+='<p><button type="button" class="btn-big" onclick="startEntry(\'yhlink\')">'+esc(t("给已连接的人录入"))+'</button> <button type="button" class="ghost" onclick="openFreq(\'yhlink\')">'+esc(t("常用指标"))+"</button></p>";
+      h+='<p><button type="button" class="ghost" onclick="yhShowLocal(true)">'+esc(t("看这台设备上的演示"))+"</button></p>";
+    }
+    if(YH.showLocal) h+='<p><button type="button" class="ghost" onclick="yhShowLocal(false)">'+esc(t("回到已连接的记录"))+"</button></p>";
+    h+='<p><button type="button" class="ghost" onclick="yhSignOut()">'+esc(t("退出院后健康账号"))+"</button></p>";
+  }
+  return h+"</div>";
+}
+
+function yhIsLab(r){
+  if(!r) return false;
+  if(r.source==="每日体征") return false;
+  if(r.record_type==="lifestyle"||r.record_type==="vital"&&r.dim==="生活方式") return false;
+  if(r.record_type==="lab"||r.record_type==="hospital_doc"||r.dim==="体检生化") return true;
+  const it=YH_BY_NAME[YH_ALIAS[r.name]||r.name];
+  return !!(it&&(it.kind==="lab"||it.dim==="体检生化"));
+}
+function yhGroups(rows){
+  const g={};
+  (rows||[]).forEach(function(r){
+    let key="";
+    if(r.stage&&String(r.stage).indexOf("checkup:")===0) key=String(r.stage);
+    else if(yhIsLab(r)) key="checkup:"+(r.date||"");
+    if(!key) return;
+    (g[key]=g[key]||[]).push(r);
+  });
+  return Object.keys(g).sort().reverse().map(function(k){ return {key:k, date:k.replace(/^checkup:/,""), rows:g[k]}; });
+}
+function yhPillarBlocks(id){
+  if(id==="yhlink"&&YH.pillars&&Array.isArray(YH.pillars.pillars)){
+    return YH.pillars.pillars.map(function(p){
+      const rows=(p.records||[]).filter(function(r){ return (r.type||r.record_type)!=="med_link"; });
+      return {name:p.name||YH_PNAME[p.pillar]||p.pillar, rows:rows, fromRpc:true};
+    }).filter(function(b){ return b.rows.length; });
+  }
+  const rows=id==="yhlink"?yhRecsOf(id,false):recs(id,false);
+  const g={};
+  rows.forEach(function(r){
+    const it=YH_BY_NAME[YH_ALIAS[r.name]||r.name];
+    const code=r.pillar||(it&&it.pillar)||"other";
+    const name=r.pillarName||YH_PNAME[code]||"其他";
+    (g[name]=g[name]||[]).push(r);
+  });
+  return Object.keys(g).map(function(name){ return {name:name, rows:g[name], fromRpc:false}; });
+}
+function yhRowLine(r, fromRpc){
+  if(fromRpc){
+    return '<div class="hrec"><span>'+esc(r.name||"")+' <b>'+esc(r.value||"")+'</b>'+esc(r.unit||"")+'</span><span>'+esc(r.label||"")+'</span><span class="small">'+esc(r.date||"")+(r.source_label?" · "+esc(r.source_label):"")+"</span></div>";
+  }
+  return '<div class="hrec"><span>'+esc(r.name||"")+' <b>'+esc(dispVal(r))+'</b>'+esc(r.unit||"")+'</span><span>'+esc(tierText(r))+'</span><span class="small">'+esc(r.date||"")+(r.source?" · "+esc(r.source):"")+"</span></div>";
+}
+function yhViewsHtml(id){
+  const rows=id==="yhlink"?yhRecsOf(id,false):recs(id,false).concat(pendRecs(id));
+  const groups=yhGroups(rows);
+  const pills=yhPillarBlocks(id);
+  let h='<div class="card" id="yh-views"><h2>'+esc(t("全部记录"))+"</h2>";
+  h+='<p class="small"><b>'+esc(t("筛查提示，不是诊断；只做就医协助。"))+"</b></p>";
+  if(id==="yhlink"&&YH.holo&&YH.holo.has_hidden) h+='<p class="notice">'+esc(t("部分记录未授权"))+"</p>";
+  h+='<p class="small">'+esc(t("按系统看"))+" · "+esc(t("按一次体检看"))+" · "+esc(t("按生活方式与支柱看"))+"</p>";
+  h+='<p class="small">'+esc(t("同一次体检用日期归在一起（记在已有的 stage 字段，没有另建表）。"))+"</p>";
+  h+='<details open><summary><b>'+esc(t("全部记录"))+"（"+rows.length+"）</b></summary>";
+  h+=rows.length?rows.slice().sort(function(a,b){ return String(b.date||"").localeCompare(String(a.date||"")); }).map(function(r){ return yhRowLine(r,false); }).join(""):'<p class="small">'+esc(t("还没有记录。"))+"</p>";
+  h+="</details>";
+  h+="<h3>"+esc(t("按一次体检看"))+"</h3>";
+  if(!groups.length) h+='<p class="small">'+esc(t("这次体检还没有化验记录。"))+"</p>";
+  groups.forEach(function(g,i){
+    h+='<details'+(i===0?" open":"")+'><summary><b>'+esc(g.date||g.key)+"</b> · "+g.rows.length+"</summary>";
+    h+=g.rows.map(function(r){ return yhRowLine(r,false); }).join("");
+    h+="</details>";
+  });
+  h+="<h3>"+esc(t("按生活方式与支柱看"))+"</h3>";
+  if(!pills.length) h+='<p class="small">'+esc(t("还没有记录。"))+"</p>";
+  pills.forEach(function(p){
+    h+='<details open><summary><b>'+esc(p.name)+"</b> · "+p.rows.length+"</summary>";
+    h+=p.rows.map(function(r){ return yhRowLine(r, !!p.fromRpc); }).join("");
+    h+="</details>";
+  });
+  h+="<h3>"+esc(t("一次录入这次体检"))+"</h3>";
+  h+='<p class="small">'+esc(t("筛查提示，不是诊断；只做就医协助。"))+"</p>";
+  const today=new Date().toISOString().slice(0,10);
+  h+='<label>'+esc(t("日期"))+'</label><input id="yh-ck-date" type="date" value="'+today+'">';
+  [["yh-ck-sbp","收缩压","mmHg"],["yh-ck-dbp","舒张压","mmHg"],["yh-ck-fbg","空腹血糖","mmol/L"],["yh-ck-wt","体重","kg"],["yh-ck-tc","总胆固醇","mmol/L"]].forEach(function(f){
+    h+='<label>'+esc(t(f[1]))+" ("+esc(f[2])+')</label><input id="'+f[0]+'" inputmode="decimal">';
+  });
+  h+='<p><button type="button" class="btn-big" onclick="yhSaveCheckup('+jsq(id)+')">'+esc(t("保存这次体检"))+"</button></p>";
+  h+="</div>";
+  return h;
+}
+
+function yhPayloads(r){
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(String(r.date||""))?String(r.date):"";
+  const stage=(r.stage&&String(r.stage).indexOf("checkup:")===0)?r.stage:(r._checkup?("checkup:"+(date||new Date().toISOString().slice(0,10))):"");
+  const base={
+    person_id:YH.personId,
+    site_id:"INS-0005",
+    source:"self",
+    recorded_on:date||undefined,
+    flag:(r.flag&&r.flag!=="—"&&r.flag!=="无法识别")?r.flag:undefined,
+    ref:r.ref||undefined,
+    entered_by_name:String(r.by||"").slice(0,40)||undefined,
+    stage:stage||undefined,
+    data:{jm_source:r.source||"", jm_time:r.time||""}
+  };
+  const raw=String(r.value||"").trim();
+  if((r.name==="血压")&&/^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(raw)){
+    const parts=raw.split("/");
+    return [
+      Object.assign({}, base, {item_code:"sbp", value:parts[0].trim()}),
+      Object.assign({}, base, {item_code:"dbp", value:parts[1].trim()})
+    ];
+  }
+  const name=YH_ALIAS[r.name]||r.name;
+  const it=YH_BY_NAME[name];
+  const p=Object.assign({}, base, {name:r.name, value:raw, unit:r.unit||undefined});
+  if(it){ p.item_code=it.code; if(it.kind==="assessment") p.record_type="scale"; }
+  if(!p.stage){
+    const lab=it&&(it.kind==="lab"||it.dim==="体检生化");
+    if(lab&&r.source!=="每日体征") p.stage="checkup:"+(date||new Date().toISOString().slice(0,10));
+  }
+  return [p];
+}
+function yhTakePending(){
+  const pending=[];
+  if(!S||!Array.isArray(S.records)) return pending;
+  S.records=S.records.filter(function(r){
+    if(r&&r.member==="yhlink"&&!r.yhFromDb){ pending.push(r); return false; }
+    return true;
+  });
+  if(Array.isArray(S.batches)) S.batches=S.batches.filter(function(b){ return !b||b.member!=="yhlink"; });
+  return pending;
+}
+async function yhUpload(list){
+  if(!yhTestUser()) return;
+  YH.busy=true;
+  try{
+    if(!YH.personId) throw new Error("not_signed_in");
+    for(let i=0;i<list.length;i++){
+      const payloads=yhPayloads(list[i]);
+      for(let j=0;j<payloads.length;j++){
+        const res=await YH.sb.rpc("yz_health_add",{payload:payloads[j]});
+        if(res.error) throw res.error;
+      }
+    }
+    await yhRefresh();
+    YH.msg=t("已存进院后健康的同一份记录。");
+    YH.msgOk=true;
+  }catch(e){
+    YH.msg=yhErr(e); YH.msgOk=false;
+    if(typeof VT312!=="undefined"&&VT312.mid==="yhlink") VT312.msg=YH.msg;
+  }
+  YH.busy=false;
+  try{ render(); }catch(err){}
+}
+const _startEntryYh=startEntry;
+startEntry=function(id){
+  if(id==="yhlink"){
+    const acc=(YH.access||[]).filter(function(a){ return a.person_id===YH.personId; })[0];
+    if(acc&&acc.kind==="self") UP.by="yhlink";
+  }
+  _startEntryYh(id);
+};
+const _entryWhoYh=entryWhoHtml;
+entryWhoHtml=function(){
+  let h=_entryWhoYh();
+  if(UP.member==="yhlink"&&YH.person){
+    const opt='<option value="yhlink"'+(UP.by==="yhlink"?" selected":"")+">"+esc(YH.person.display_name)+"</option>";
+    h=h.replace("</select>", opt+"</select>");
+  }
+  return h;
+};
+const _saveYh=save;
+save=function(){
+  const pending=(yhTestUser()&&!yhRealFamily())?yhTakePending():[];
+  _saveYh();
+  if(pending.length){
+    if(!yhTestUser()||!YH.personId){ YH.msg=t("请先登录院后健康账号，再保存到主记录。"); YH.msgOk=false; return; }
+    YH.msg=t("正在存进院后健康的同一份记录…"); YH.msgOk=true;
+    yhUpload(pending);
+  }
+};
+const _xqSayYh=xqSay;
+xqSay=function(msg){
+  if(yhLinked()&&typeof msg==="string"&&msg.indexOf("保存好了")>=0) msg=t("正在存进院后健康的同一份记录…");
+  _xqSayYh(msg);
+};
+
+function yhSaveCheckup(id){
+  const date=String((document.getElementById("yh-ck-date")||{}).value||"").trim()||new Date().toISOString().slice(0,10);
+  const fields=[["yh-ck-sbp","收缩压","mmHg"],["yh-ck-dbp","舒张压","mmHg"],["yh-ck-fbg","空腹血糖","mmol/L"],["yh-ck-wt","体重","kg"],["yh-ck-tc","总胆固醇","mmol/L"]];
+  const rows=[];
+  fields.forEach(function(f){
+    const v=String((document.getElementById(f[0])||{}).value||"").trim();
+    if(!v) return;
+    rows.push({name:f[1], value:v, unit:f[2]});
+  });
+  if(!rows.length){ YH.msg=t("请先填至少一行。"); YH.msgOk=false; render(); return; }
+  const stage="checkup:"+date;
+  const by=(member(S.meId)||{}).label||"家人";
+  if(id==="yhlink"||yhLinked()){
+    if(!yhTestUser()||!yhLinked()){ YH.msg=t("请先登录院后健康账号，再保存到主记录。"); YH.msgOk=false; render(); return; }
+    rows.forEach(function(r){
+      const it=YH_BY_NAME[r.name]||{};
+      S.records.push({member:"yhlink", dim:it.dim||"体检生化", system:it.system||"", name:r.name, value:r.value, unit:r.unit, ref:"", flag:"", date:date, source:"手工录入", by:by, checked:false, stage:stage, _checkup:true});
+    });
+    save();
+    view.tab="myhealth"; view.person="yhlink";
+    render();
+    return;
+  }
+  const mid=id&&member(id)?id:(S.meId||(S.members[0]&&S.members[0].id));
+  if(!mid) return;
+  rows.forEach(function(r){
+    const it=YH_BY_NAME[r.name]||{};
+    S.records.push({member:mid, dim:it.dim||"体检生化", system:SYSTEMS.indexOf(it.system)>=0?it.system:"", name:r.name, value:r.value, unit:r.unit, ref:"", flag:"", date:date, source:"手工录入", by:by, checked:false, stage:stage});
+  });
+  save();
+  YH.msg=t("还没登录时，健康记录先存在这台设备里。登录并连上以后，在这里录入会直接存进院后健康的同一份记录，家脉不再另存一份。");
+  YH.msgOk=true;
+  render();
+}
+
+const _personHtmlYh=personHtml;
+personHtml=function(id){
+  const prev=YH.plain; YH.plain=(id==="yhlink");
+  let h=_personHtmlYh(id);
+  YH.plain=prev;
+  h=yhScrub(h);
+  if(id==="yhlink"&&yhLinked()){
+    const p=YH.person;
+    h='<div class="card"><h2>'+esc(p?p.display_name:"")+(p&&p.yh_no?' <span class="pill">'+esc(p.yh_no)+"</span>":"")+'</h2><p class="small">'+esc(t("已连接"))+" · "+esc(t("筛查提示，不是诊断；只做就医协助。"))+"</p></div>"+h;
+    h+=yhViewsHtml(id);
+  }
+  return h;
+};
+const _myHealthYh=myHealthHtml;
+myHealthHtml=function(){
+  if(yhLinked()&&!YH.showLocal) return personHtml("yhlink");
+  return _myHealthYh();
+};
+const _vtMemberYh=vtMember312;
+vtMember312=function(){
+  if(VT312.mid==="yhlink"&&yhLinked()) return member("yhlink");
+  return _vtMemberYh();
+};
+const _vtHtmlYh=vtHtml312;
+vtHtml312=function(){
+  let h=_vtHtmlYh();
+  if(!yhLinked()) return h;
+  const chip='<button type="button" class="langchip'+(VT312.mid==="yhlink"?" on":"")+'" onclick="vtPick312(\'yhlink\')">'+esc(YH.person.display_name)+"</button>";
+  const mark='role="group">';
+  if(h.indexOf(mark)>=0) h=h.replace(mark, mark+chip);
+  return h;
+};
+
+const _renderInnerYh=renderInner;
+renderInner=function(){
+  _renderInnerYh();
+  try{
+    const app=document.getElementById("app");
+    const health=["myhealth","upload","entry","meds","person","freq","askdoc"].indexOf(view.tab)>=0||(view.tab==="person");
+    if(app&&yhAllowUi()&&health&&!app.querySelector(".yh-card")) app.insertAdjacentHTML("afterbegin", yhCardHtml());
+    if(app&&!yhAllowUi()) app.querySelectorAll(".yh-card,#yh-views").forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); });
+    if(app) app.innerHTML=yhScrub(app.innerHTML);
+    const vs=document.querySelector("#site-foot .ver313");
+    if(vs) vs.textContent=t("家脉 测试版 v3.14.11");
+    const foot=document.getElementById("site-foot");
+    if(foot&&!foot.querySelector(".ver313")) foot.insertAdjacentHTML("beforeend",'<br><span class="ver313">'+esc(t("家脉 测试版 v3.14.11"))+"</span>");
+  }catch(e){}
+};
+
+const _jm35ApplyYh=jm35ApplySession;
+jm35ApplySession=function(session){
+  _jm35ApplyYh(session);
+  if(yhRealFamily()) yhDropLink();
+  yhMaybeBoot();
+};
+yhMaybeBoot();
+</script>
+
 </body>
 </html>
 
