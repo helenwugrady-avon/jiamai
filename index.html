@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>家脉 · 家庭健康树（测试版 v3.14.11）</title>
+<title>家脉 · 家庭健康树（测试版 v3.14.12）</title>
 <meta name="description" content="家脉 · 家庭健康树 · 测试预览（示例数据）">
 <meta name="robots" content="noindex">
 <style>
@@ -368,7 +368,7 @@ body.dark .fnode.sel{background:#4a3a20}body.dark .consent,body.dark .hicard{bac
 <div class="langsw"><button data-l="zh" onclick="setLang('zh')">中文</button><button data-l="en" onclick="setLang('en')">English</button><button data-l="es" onclick="setLang('es')">Español</button><button data-l="hi" onclick="setLang('hi')">हिन्दी</button></div>
 </header>
 <main id="app"></main>
-<footer id="site-foot">家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。<br><span class="ver313">家脉 测试版 v3.14.11</span></footer>
+<footer id="site-foot">家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。<br><span class="ver313">家脉 测试版 v3.14.12</span></footer>
 <script src="demo-data.js"></script>
 <script>
 "use strict";
@@ -7903,7 +7903,7 @@ try{ render(); }catch(e){}
 //   播放）+ 一行小字说明。包住现有的 houseHtml36()，把卡片插进 housewrap36 的末尾；
 //   三扇门、大标题、口号行、说明行都没动。视频文件 intro-video.mp4 以后和 index.html
 //   放在同一目录，本版不含视频文件本身。
-try{ const ADD31410={"en":{"家脉介绍视频":"Watch: a short tour of 家脉","约一分半 · 无声，带字幕":"About 90 seconds · silent, with captions"},"es":{"家脉介绍视频":"Video: un recorrido breve por 家脉","约一分半 · 无声，带字幕":"Unos 90 segundos · sin sonido, con subtítulos"},"hi":{"家脉介绍视频":"वीडियो: 家脉 का छोटा परिचय","约一分半 · 无声，带字幕":"लगभग 90 सेकंड · बिना आवाज़, उपशीर्षक के साथ"}};
+try{ const ADD31410={"en":{"家脉介绍视频":"Watch: a short tour of 家脉","约两分半 · 有旁白，带中文字幕":"About two and a half minutes · narrated, with Chinese captions"},"es":{"家脉介绍视频":"Video: un recorrido breve por 家脉","约两分半 · 有旁白，带中文字幕":"Unos dos minutos y medio · narrado, con subtítulos en chino"},"hi":{"家脉介绍视频":"वीडियो: 家脉 का छोटा परिचय","约两分半 · 有旁白，带中文字幕":"लगभग ढाई मिनट · आवाज़ के साथ, चीनी उपशीर्षक के साथ"}};
 Object.keys(ADD31410).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADD31410[l]); }); }catch(e){}
 const FIN_MEN31410=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const FIN_MES31410=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -7933,7 +7933,7 @@ financeHtml36=function(){
 const _houseHtml36v31410=houseHtml36;
 houseHtml36=function(){
   const h=_houseHtml36v31410();
-  const card='<section class="card videocard31410"><h2>'+esc(t("家脉介绍视频"))+'</h2><video controls preload="metadata" playsinline src="intro-video.mp4"></video><p class="videocap31410">'+esc(t("约一分半 · 无声，带字幕"))+"</p></section>";
+  const card='<section class="card videocard31410"><h2>'+esc(t("家脉介绍视频"))+'</h2><video controls preload="metadata" playsinline src="intro-v5.mp4"></video><p class="videocap31410">'+esc(t("约两分半 · 有旁白，带中文字幕"))+"</p></section>";
   const i=h.lastIndexOf("</div>");
   return i>=0? (h.slice(0,i)+card+h.slice(i)) : (h+card);
 };
@@ -7950,6 +7950,7 @@ try{ render(); }catch(e){}
 try{ const ADD31411={
 "en":{
 "家脉 测试版 v3.14.11":"Jiamai test version v3.14.11",
+"家脉 测试版 v3.14.12":"Jiamai test version v3.14.12",
 "规划稿，待拍板":"Draft, not yet decided",
 "正式版待定":"The full version is not decided yet",
 "这个连接只开放给测试账号。":"This connection is only for test accounts.",
@@ -7998,6 +7999,7 @@ try{ const ADD31411={
 },
 "es":{
 "家脉 测试版 v3.14.11":"Jiamai, versión de prueba v3.14.11",
+"家脉 测试版 v3.14.12":"Jiamai, versión de prueba v3.14.12",
 "规划稿，待拍板":"Borrador, pendiente de decisión",
 "正式版待定":"La versión definitiva aún no está decidida",
 "这个连接只开放给测试账号。":"Esta conexión es solo para cuentas de prueba.",
@@ -8046,6 +8048,7 @@ try{ const ADD31411={
 },
 "hi":{
 "家脉 测试版 v3.14.11":"जियामाई परीक्षण संस्करण v3.14.11",
+"家脉 测试版 v3.14.12":"जियामाई परीक्षण संस्करण v3.14.12",
 "规划稿，待拍板":"मसौदा, अभी तय नहीं",
 "正式版待定":"असली संस्करण अभी तय नहीं",
 "这个连接只开放给测试账号。":"यह कनेक्शन केवल परीक्षण खातों के लिए है।",
@@ -8702,9 +8705,9 @@ renderInner=function(){
     if(app&&!yhAllowUi()) app.querySelectorAll(".yh-card,#yh-views").forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); });
     if(app) app.innerHTML=yhScrub(app.innerHTML);
     const vs=document.querySelector("#site-foot .ver313");
-    if(vs) vs.textContent=t("家脉 测试版 v3.14.11");
+    if(vs) vs.textContent=t("家脉 测试版 v3.14.12");
     const foot=document.getElementById("site-foot");
-    if(foot&&!foot.querySelector(".ver313")) foot.insertAdjacentHTML("beforeend",'<br><span class="ver313">'+esc(t("家脉 测试版 v3.14.11"))+"</span>");
+    if(foot&&!foot.querySelector(".ver313")) foot.insertAdjacentHTML("beforeend",'<br><span class="ver313">'+esc(t("家脉 测试版 v3.14.12"))+"</span>");
   }catch(e){}
 };
 
@@ -8715,6 +8718,7 @@ jm35ApplySession=function(session){
   yhMaybeBoot();
 };
 yhMaybeBoot();
+try{ render(); }catch(e){}
 </script>
 
 </body>
