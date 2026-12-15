@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>家脉 · 家庭健康树（测试版 v3.14.12）</title>
+<title>家脉 · 家庭健康树（测试版 v3.14.13）</title>
 <meta name="description" content="家脉 · 家庭健康树 · 测试预览（示例数据）">
 <meta name="robots" content="noindex">
 <style>
@@ -368,7 +368,7 @@ body.dark .fnode.sel{background:#4a3a20}body.dark .consent,body.dark .hicard{bac
 <div class="langsw"><button data-l="zh" onclick="setLang('zh')">中文</button><button data-l="en" onclick="setLang('en')">English</button><button data-l="es" onclick="setLang('es')">Español</button><button data-l="hi" onclick="setLang('hi')">हिन्दी</button></div>
 </header>
 <main id="app"></main>
-<footer id="site-foot">家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。<br><span class="ver313">家脉 测试版 v3.14.12</span></footer>
+<footer id="site-foot">家脉 · 家庭健康树（测试版）—— 本页为可测试原型；正式网站将由中国团队在中国建设，并全面遵守中国规则。<br><span class="ver313">家脉 测试版 v3.14.13</span></footer>
 <script src="demo-data.js"></script>
 <script>
 "use strict";
@@ -1343,6 +1343,8 @@ function member(id){ return S.members.find(m=>m.id===id); }
 //          ④ 参考范围（按偏离幅度：≤10% 一级、≤2 倍范围宽度 二级、更远 high）；⑤ 没有数值范围时按报告结论用词初判（先处理否定）。
 // 「情况」留空不会被当成正常：没有范围、没有规则、没有结论的记录只是「仅记录」。
 // ★ 所有切点、危急值都是示例，待医疗团队确认（中国标准、按医院危急值制度）。
+// ★ v3.14.13：血压（成人）和糖化血红蛋白（A1C）改用美国标准——血压：AHA/ACC 2017 高血压指南（2025 版沿用同样的分类）；A1C：ADA《Standards of Care》。见 bpTierAha() 和 TIER_RULES 里的 A1C 一行。
+//   这些只是「建议去看医生」的提醒，不是诊断，也不开药。
 const TIER_ORDER={high:4,mid:3,low:2,ok:1,info:0};
 const TIER_WORD={high:"高危 · 建议尽快咨询医生",mid:"二级预防",low:"一级预防",ok:"正常",info:"仅记录",none:"暂无记录"};
 const TIER_SHORT={high:"高危区",mid:"二级预防",low:"一级预防",ok:"正常",info:"仅记录",none:"暂无记录"};
@@ -1382,6 +1384,7 @@ const CRIT=[
 const PHQ9_ITEM9=/PHQ-?9.*(第\s*9|item\s*9|9\s*题|q9)/i;
 const PHQ9_TOTAL=/^PHQ-?9(\s*总分)?$/i;
 const TIER_RULES=[
+  // A1C：美国 ADA《Standards of Care》——正常 <5.7%，糖尿病前期 5.7–6.4%，糖尿病范围 ≥6.5%（5.4–5.6 只标「接近切点」）。只是提醒，不是诊断。
   {re:/糖化血红蛋白|hba1c/i, units:{"%":1,"mmol/mol":v=>v/10.929+2.15}, fn:v=> v>=6.5?["high","≥6.5%"] : v>=5.7?["mid","5.7–6.4%"] : v>=5.4?["low","接近切点"] : ["ok",""]},
   {re:/空腹血糖/, units:U_GLU, fn:v=> v>=7.0?["high","≥7.0 mmol/L"] : v>=6.1?["mid","6.1–6.9 mmol/L"] : v>=5.6?["low","5.6–6.0 mmol/L"] : null},
   {re:/低密度脂蛋白|^ldl/i, units:U_LIPID, fn:v=> v>=4.9?["high","≥4.9 mmol/L"] : v>=3.4?["mid","≥3.4 mmol/L"] : v>=3.0?["low","接近切点"] : ["ok",""]},
@@ -1427,8 +1430,30 @@ function parseRef(ref){
   return null;
 }
 function isUnreadable(v){ return /^(无法识别|看不清|[?？]+|unreadable|illegible|ilegible|अपठनीय)$/i.test(String(v==null?"":v).trim()); }
+// ---- 血压（成人）· 美国 AHA/ACC 2017 高血压指南（2025 版沿用同样的分类）----
+// 每日体征把血压存成一条「血压」，值写成 "收缩压/舒张压"（如 "135/85"，单位 mmHg）；这里把两个数一起判。
+//   正常      <120 且 <80            → ok
+//   血压升高  120–129 且 <80         → low  一级预防
+//   1 期      130–139 或 80–89       → mid  二级预防
+//   2 期      ≥140 或 ≥90            → high
+//   危急      >180 和/或 >120        → high（站内最高档，提示尽快就医）
+// 另：收缩压 <80 沿用原来的危急值（过低）。只是提醒去看医生，不是诊断。
+// 不是 "数/数" 的值返回 null，交回原来的规则。
+function bpTierAha(r){
+  const m=String(r.value==null?"":r.value).trim().match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+  if(!m) return null;
+  const u=normUnit(r.unit); if(u&&u!=="mmhg") return ["info","单位待核对"];
+  const sys=parseFloat(m[1]), dia=parseFloat(m[2]);
+  if(sys>180||dia>120) return ["high","美国 AHA/ACC：血压远超安全范围，请尽快就医（危急值，待核对）"];
+  if(sys<80) return ["high","远超安全范围，请尽快就医（危急值，待核对）"];
+  if(sys>=140||dia>=90) return ["high","美国 AHA/ACC：2 期高血压范围（≥140 或 ≥90），建议尽快与医生讨论"];
+  if(sys>=130||dia>=80) return ["mid","美国 AHA/ACC：1 期高血压范围（130–139 或 80–89），建议与医生讨论"];
+  if(sys>=120) return ["low","美国 AHA/ACC：血压升高（120–129 且低压 <80），建议与医生讨论"];
+  return ["ok",""];
+}
 function autoTier(r){
   if(isUnreadable(r.value)||r.flag==="无法识别") return ["info","无法识别"];
+  if(r.name==="血压"){ const bp=bpTierAha(r); if(bp) return bp; } // 合并的「血压」值（每日体征）
   const v=parseNum(r.value);
   let unitNote="";
   if(v!==null){
@@ -7950,7 +7975,7 @@ try{ render(); }catch(e){}
 try{ const ADD31411={
 "en":{
 "家脉 测试版 v3.14.11":"Jiamai test version v3.14.11",
-"家脉 测试版 v3.14.12":"Jiamai test version v3.14.12",
+"家脉 测试版 v3.14.13":"Jiamai test version v3.14.13",
 "规划稿，待拍板":"Draft, not yet decided",
 "正式版待定":"The full version is not decided yet",
 "这个连接只开放给测试账号。":"This connection is only for test accounts.",
@@ -7999,7 +8024,7 @@ try{ const ADD31411={
 },
 "es":{
 "家脉 测试版 v3.14.11":"Jiamai, versión de prueba v3.14.11",
-"家脉 测试版 v3.14.12":"Jiamai, versión de prueba v3.14.12",
+"家脉 测试版 v3.14.13":"Jiamai, versión de prueba v3.14.13",
 "规划稿，待拍板":"Borrador, pendiente de decisión",
 "正式版待定":"La versión definitiva aún no está decidida",
 "这个连接只开放给测试账号。":"Esta conexión es solo para cuentas de prueba.",
@@ -8048,7 +8073,7 @@ try{ const ADD31411={
 },
 "hi":{
 "家脉 测试版 v3.14.11":"जियामाई परीक्षण संस्करण v3.14.11",
-"家脉 测试版 v3.14.12":"जियामाई परीक्षण संस्करण v3.14.12",
+"家脉 测试版 v3.14.13":"जियामाई परीक्षण संस्करण v3.14.13",
 "规划稿，待拍板":"मसौदा, अभी तय नहीं",
 "正式版待定":"असली संस्करण अभी तय नहीं",
 "这个连接只开放给测试账号。":"यह कनेक्शन केवल परीक्षण खातों के लिए है।",
@@ -8705,9 +8730,9 @@ renderInner=function(){
     if(app&&!yhAllowUi()) app.querySelectorAll(".yh-card,#yh-views").forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); });
     if(app) app.innerHTML=yhScrub(app.innerHTML);
     const vs=document.querySelector("#site-foot .ver313");
-    if(vs) vs.textContent=t("家脉 测试版 v3.14.12");
+    if(vs) vs.textContent=t("家脉 测试版 v3.14.13");
     const foot=document.getElementById("site-foot");
-    if(foot&&!foot.querySelector(".ver313")) foot.insertAdjacentHTML("beforeend",'<br><span class="ver313">'+esc(t("家脉 测试版 v3.14.12"))+"</span>");
+    if(foot&&!foot.querySelector(".ver313")) foot.insertAdjacentHTML("beforeend",'<br><span class="ver313">'+esc(t("家脉 测试版 v3.14.13"))+"</span>");
   }catch(e){}
 };
 
