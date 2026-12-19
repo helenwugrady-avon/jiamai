@@ -1347,6 +1347,7 @@ const TIER_ORDER={high:4,mid:3,low:2,ok:1,info:0};
 const TIER_WORD={high:"高危 · 建议尽快咨询医生",mid:"二级预防",low:"一级预防",ok:"正常",info:"仅记录",none:"暂无记录"};
 const TIER_SHORT={high:"高危区",mid:"二级预防",low:"一级预防",ok:"正常",info:"仅记录",none:"暂无记录"};
 const TIER_SYM={high:"▲",mid:"◆",low:"●",ok:"✓",info:"·",none:"–"};
+const TIER314={}; ["high","mid","low"].forEach(k=>{ TIER314[k]={w:TIER_SHORT[k],s:TIER_SYM[k]}; });
 const BAND=0.10;  // 略超出参考范围：超出不到范围宽度的 10% 算一级预防（待医疗团队确认）
 const FAR=2.0;    // 超出超过范围宽度的 2 倍 → 远超参考范围，升为 high（待医疗团队确认）
 // 单位：统一成小写、去空格、μ→u
@@ -5738,7 +5739,7 @@ Object.keys(ADDI313).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],ADDI313[l]);
 houseHtml36=function(){
   const storyHref=STORY_URL+prefQuery();
   let h='<div class="housewrap36">';
-  h+='<div class="househead36"><h2>'+esc(t("一个家，三扇门"))+'</h2><p>'+esc(t("爸妈的健康、一辈子的故事、家里的开销——一家人在这里一起记、一起照应。"))+"</p></div>";
+  h+='<div class="househead36"><h2>'+esc(t("一个幸福和睦的家，三扇门"))+'</h2><p>'+esc(t("爸妈的健康、一辈子的故事、家里的开销——一家人在这里一起记、一起照应。"))+"</p></div>";
   h+='<div class="house36" role="group" aria-label="'+esc(t("家脉 · 全家"))+'"><div class="hroof36"></div><div class="hwall36"><div class="hdoors36">'
     +'<button type="button" class="door36 d-health" onclick="go(\'welcome\')"><span class="plaque36">'+esc(t("健康树"))+'</span><span class="knob36" aria-hidden="true"></span></button>'
     +'<a class="door36 d-story" href="'+esc(storyHref)+'"><span class="plaque36">'+esc(t("家庭故事"))+'</span><span class="knob36" aria-hidden="true"></span></a>'
